@@ -43,3 +43,7 @@ This branch is the dedicated human and LLM-agent reference for organizing the fu
 The current main contains only README.md. The accepted target layout does not assert any runtime folder or file exists. Option E is the approved organizational direction; materialization, exact filenames beyond those planned, dependency contracts, tooling and implementation require separate authorization.
 
 Open issues: exact dependency versions, license and asset rights, testing setup, distribution and price, hardware targets and architectural dependency contracts. Preserve earlier paid Steam intent and later frozen RE-Q07/08 freely playable builds/source access with conditional separately approved paid convenience/support. Exact distribution, pricing and rights remain undecided. The setting is minimal; Divine Child birth mechanics and blessing implementation are deferred, mage training design is frozen.
+
+## Current technology amendment
+
+[Language strategy compatibility amendment](docs/LANGUAGE-STRATEGY-COMPATIBILITY.md) — accepted technology constraints and proposed Rust layout adaptation; preserve Option E.
