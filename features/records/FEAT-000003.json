@@ -11,7 +11,7 @@
   ],
   "acceptance_criteria": [
     "Colonists can be assigned jobs using reusable task capabilities.",
-    "Job suitability responds to attributes, skills and equipment.",
+    "Job eligibility follows relevant capabilities and requirements, while effectiveness responds to applicable attributes, skills and equipment rather than profession labels alone.",
     "Occupation influences visible clothing or tools and can progress with experience."
   ],
   "testing": {

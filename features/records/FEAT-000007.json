@@ -11,7 +11,7 @@
   ],
   "acceptance_criteria": [
     "Dinosaur individuals possess common attributes and supported species-specific attributes.",
-    "Attributes affect relevant capabilities and trade-offs.",
+    "Attributes contribute to layered effectiveness and natural mechanical trade-offs, including applicable size, nutrition, energy, space and recovery constraints.",
     "Species-specific values and progression are defined without requiring every dinosaur to share every stat."
   ],
   "testing": {

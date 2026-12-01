@@ -11,8 +11,8 @@
   ],
   "acceptance_criteria": [
     "Multiple individuals of the same species can differ visibly in compatible characteristics.",
-    "Species anatomy constrains applicable visual parts.",
-    "Heritable appearance is distinguished from equipped or acquired visual changes; no blockchain required."
+    "Species-compatible anatomical families constrain applicable visual parts, proportions, limb counts and attachment compatibility.",
+    "Heritable appearance is distinguished from developmental, acquired, equipped, environmental, elemental and behavioral appearance; no blockchain is required."
   ],
   "testing": {
     "status": "untested"

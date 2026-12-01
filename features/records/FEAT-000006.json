@@ -11,7 +11,7 @@
   ],
   "acceptance_criteria": [
     "Dinosaur definitions support the five approved functional roles.",
-    "A dinosaur may perform multiple suitable roles through species, traits, training or equipment.",
+    "Dinosaurs may perform multiple suitable roles according to meaningful species capabilities, individual traits, training and compatible equipment, rather than rigid species categories.",
     "Special dinosaur requirements are distinguishable from ordinary species roles."
   ],
   "testing": {

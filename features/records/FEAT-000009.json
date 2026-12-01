@@ -11,7 +11,7 @@
   ],
   "acceptance_criteria": [
     "Offspring have traceable parents and bloodlines.",
-    "Inheritance can affect attributes, traits, appearance and dormant elemental compatibility under reviewed rules.",
+    "Inheritance can affect attributes, traits, appearance and dormant elemental compatibility under reviewed rules. Learned training and individual experience are not automatically inherited.",
     "Breeding offers meaningful choices and trade-offs rather than guaranteed stat inflation.",
     "Mutation, fertility, compatibility and diversity rules require separate design acceptance."
   ],

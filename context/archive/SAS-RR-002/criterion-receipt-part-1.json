@@ -1,0 +1,85 @@
+{
+  "document_id": "SAS-RR-002",
+  "part": 1,
+  "parent": "67764753177def13af5f15278e9f7eef4df38d27",
+  "criterion_replacements": [
+    {
+      "record": "FEAT-000001",
+      "position": 3,
+      "source": "D06",
+      "before": "Colonists consume resources and perform assigned work; exact needs and rates require design review.",
+      "after": "Colonists consume resources and perform work under civilization priorities, department and team organization, and direct individual intervention. Exact needs, rates and supervision policies require design review."
+    },
+    {
+      "record": "FEAT-000002",
+      "position": 2,
+      "source": "D02–D03",
+      "before": "Attributes influence relevant tasks or capabilities through defined rules.",
+      "after": "Individual attributes contribute to effectiveness alongside applicable capabilities, skills, equipment, elemental mastery, relationships, environment and condition. High attributes cannot substitute for missing essential capabilities."
+    },
+    {
+      "record": "FEAT-000003",
+      "position": 2,
+      "source": "D02–D03",
+      "before": "Job suitability responds to attributes, skills and equipment.",
+      "after": "Job eligibility follows relevant capabilities and requirements, while effectiveness responds to applicable attributes, skills and equipment rather than profession labels alone."
+    },
+    {
+      "record": "FEAT-000005",
+      "position": 1,
+      "source": "MP-11",
+      "before": "Humans display varied body, face, skin and hair characteristics.",
+      "after": "Humans display varied body, face, skin and hair characteristics through compatible modular illustrated components following the approved human sprite standards."
+    },
+    {
+      "record": "FEAT-000006",
+      "position": 2,
+      "source": "D02",
+      "before": "A dinosaur may perform multiple suitable roles through species, traits, training or equipment.",
+      "after": "Dinosaurs may perform multiple suitable roles according to meaningful species capabilities, individual traits, training and compatible equipment, rather than rigid species categories."
+    },
+    {
+      "record": "FEAT-000007",
+      "position": 2,
+      "source": "D03–D04",
+      "before": "Attributes affect relevant capabilities and trade-offs.",
+      "after": "Attributes contribute to layered effectiveness and natural mechanical trade-offs, including applicable size, nutrition, energy, space and recovery constraints."
+    },
+    {
+      "record": "FEAT-000008",
+      "position": 2,
+      "source": "MP-12",
+      "before": "Species anatomy constrains applicable visual parts.",
+      "after": "Species-compatible anatomical families constrain applicable visual parts, proportions, limb counts and attachment compatibility."
+    },
+    {
+      "record": "FEAT-000008",
+      "position": 3,
+      "source": "MP-13",
+      "before": "Heritable appearance is distinguished from equipped or acquired visual changes; no blockchain required.",
+      "after": "Heritable appearance is distinguished from developmental, acquired, equipped, environmental, elemental and behavioral appearance; no blockchain is required."
+    },
+    {
+      "record": "FEAT-000009",
+      "position": 2,
+      "source": "D05",
+      "before": "Inheritance can affect attributes, traits, appearance and dormant elemental compatibility under reviewed rules.",
+      "after": "Inheritance can affect attributes, traits, appearance and dormant elemental compatibility under reviewed rules. Learned training and individual experience are not automatically inherited."
+    }
+  ],
+  "summary_replacements": [
+    {
+      "record": "IDEA-000001",
+      "source": "D06",
+      "before": "Simulate individual colonists with needs, recruitment, growth, birth, aging, death, learning and occupational experience. The player assigns priorities rather than micromanaging everyone.",
+      "after": "Simulate individual colonists with needs, recruitment, growth, birth, aging, death, learning and occupational experience. The player sets civilization priorities, organizes departments and teams, and may directly intervene in individual management within the frozen hybrid hierarchical management model."
+    },
+    {
+      "record": "FEAT-000001",
+      "source": "D06",
+      "before": "Simulate individual colonists with needs, recruitment, growth, birth, aging, death, learning and occupational experience. The player assigns priorities rather than micromanaging everyone. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+      "after": "Simulate individual colonists with needs, recruitment, growth, birth, aging, death, learning and occupational experience. The player sets civilization priorities, organizes departments and teams, and may directly intervene in individual management within the frozen hybrid hierarchical management model. Draft feature requirements for later owner review; concept acceptance is not implementation authorization."
+    }
+  ],
+  "independent_schema_field_preflight": "Passed for 9 modified records; native validation not executed."
+}

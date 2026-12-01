@@ -11,7 +11,7 @@
   ],
   "acceptance_criteria": [
     "Each human has individual attributes including strength, endurance, wisdom and agility.",
-    "Attributes influence relevant tasks or capabilities through defined rules.",
+    "Individual attributes contribute to effectiveness alongside applicable capabilities, skills, equipment, elemental mastery, relationships, environment and condition. High attributes cannot substitute for missing essential capabilities.",
     "Attribute growth, bounds and trade-offs are documented before implementation."
   ],
   "testing": {

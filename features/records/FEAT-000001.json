@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000001",
   "title": "Human population",
-  "summary": "Simulate individual colonists with needs, recruitment, growth, birth, aging, death, learning and occupational experience. The player assigns priorities rather than micromanaging everyone. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "summary": "Simulate individual colonists with needs, recruitment, growth, birth, aging, death, learning and occupational experience. The player sets civilization priorities, organizes departments and teams, and may directly intervene in individual management within the frozen hybrid hierarchical management model. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -12,7 +12,7 @@
   "acceptance_criteria": [
     "Colonists have independent persistent identities and life states.",
     "Population changes through recruitment and a defined lifecycle.",
-    "Colonists consume resources and perform assigned work; exact needs and rates require design review."
+    "Colonists consume resources and perform work under civilization priorities, department and team organization, and direct individual intervention. Exact needs, rates and supervision policies require design review."
   ],
   "testing": {
     "status": "untested"

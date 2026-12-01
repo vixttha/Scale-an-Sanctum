@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "IDEA-000001",
   "title": "Human population",
-  "summary": "Simulate individual colonists with needs, recruitment, growth, birth, aging, death, learning and occupational experience. The player assigns priorities rather than micromanaging everyone.",
+  "summary": "Simulate individual colonists with needs, recruitment, growth, birth, aging, death, learning and occupational experience. The player sets civilization priorities, organizes departments and teams, and may directly intervene in individual management within the frozen hybrid hierarchical management model.",
   "kind": "feature",
   "origin": {
     "created_by": "joint",
