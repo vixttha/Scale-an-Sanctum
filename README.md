@@ -32,3 +32,7 @@ This branch is a documentation-only planning snapshot. It does not replace the c
 Canonical requirements: [Provenistem at closure revision](https://github.com/vixttha/Scale-an-Sanctum/tree/fb8b31eaafd1e5fd81d2b4a3919641df93195be3). Preserve the distinction between adopted ideas and proposed, unimplemented features. No publication of a game or merge to main is authorized.
 
 This documentation branch is intentionally constructed from a fresh file tree, with a main commit as its Git parent due to the available branch/commit interface. It contains no inherited application or Provenistem package files; it is not an orphan history.
+
+## Current technology amendment
+
+[Quality-First Full-Stack Language Strategy Revision 2](docs/TECHNOLOGY-STRATEGY-R2.md) — accepted technology amendment; overrides earlier C# simulation direction only.
