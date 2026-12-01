@@ -4,12 +4,12 @@
   "target_branch": "main",
   "target_sha": "ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e",
   "package_source_sha": "5c42f75de16f16070280847dd01cb5983400732b",
-  "status": "pending",
-  "next_action": "Execute pinned context-aware review; record supported explicit owner decisions and retain actual outputs. Remaining language responsibilities are governed by Issue #1; plan and review dependency/ABI/persistence contracts before implementation.",
+  "status": "idle",
+  "next_action": "Language strategy recorded. Review technical architecture and dependency candidates, ABI/persistence and PF/RL targets; no game implementation until exact planning acceptance.",
   "evidence_refs": [
     "https://github.com/vixttha/Scale-an-Sanctum/issues/1",
-    "https://github.com/vixttha/Scale-an-Sanctum/tree/5b778d8a054b969efd33d89e0fe76df78cf2a805",
-    "https://github.com/vixttha/Scale-an-Sanctum/tree/e73048d02c6d89a2bd7cab1d1f7d76a63899251a",
-    "https://github.com/vixttha/Scale-an-Sanctum/actions/runs/46580578763"
+    "https://github.com/vixttha/Scale-an-Sanctum/actions/runs/46587446097",
+    "https://github.com/vixttha/Scale-an-Sanctum/tree/15ce4dec52f406b7f1e2bb96568291a6fb771021",
+    "https://github.com/vixttha/Scale-an-Sanctum/tree/3ffa0b05b50c32bb676cf60879122899f686d8f1"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "evidence_paths_bound": 1,
+  "external_links_fetched": 0,
+  "outputs_sha256": {
+    "REPORT.md": "b177357937d8ffebfd4263eae200f9f3225e26000bd863c450e53076f52655a1",
+    "code-stack.json": "0128b40dd36441349217134955a9ae347b0a7945f0b8e76346ccae9aacdbfc90"
+  },
+  "package_version": "v0.0.3.2",
+  "receipt_version": 1,
+  "recommendations": 5,
+  "result": "pass",
+  "runtime_validated": false,
+  "source_commit": "ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e",
+  "source_ref": "ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e",
+  "source_repository": "vixttha/Scale-an-Sanctum",
+  "template_commit": "5c42f75de16f16070280847dd01cb5983400732b",
+  "template_version": "v0.0.3",
+  "tracked_entries": 1
+}

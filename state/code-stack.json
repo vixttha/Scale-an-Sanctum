@@ -1,0 +1,415 @@
+{
+  "approved_decisions": [
+    {
+      "action": "adopt",
+      "approved_at_source": "ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e",
+      "approved_evidence": "3ca9d9ed778b3c63b66168958ce72aabf912e61e51df74aba77a013036393c47",
+      "component": "game/presentation",
+      "language": "C#",
+      "reason": "Owner approved Godot C# frontend, language strategy D01 in Issue #1; planning only.",
+      "role": "dotnet",
+      "status": "current"
+    },
+    {
+      "action": "adopt",
+      "approved_at_source": "ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e",
+      "approved_evidence": "c362e5c7923281cc5aee715f8ed13d19f4a927cb27dd1abaf428d1b79ae20924",
+      "component": "game/simulation",
+      "language": "Rust",
+      "reason": "Owner locked authoritative Rust simulation backend in Issue #1, https://github.com/vixttha/Scale-an-Sanctum/issues/1; planning only.",
+      "role": "native",
+      "status": "current"
+    },
+    {
+      "action": "adopt",
+      "approved_at_source": "ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e",
+      "approved_evidence": "5628a0bac6bcd7d41ae21e3f5bbe5279eecf98a68ba51331c681d376ac985c4a",
+      "component": "tools/asset-pipeline",
+      "language": "Python",
+      "reason": "Owner approved Python asset tooling, language strategy D05 in Issue #1; planning only.",
+      "role": "python",
+      "status": "current"
+    }
+  ],
+  "catalog": {
+    "compared_profiles": [
+      "C#",
+      "C++",
+      "Cython",
+      "Python",
+      "Rust"
+    ],
+    "inventory_labels": [
+      "Assembly",
+      "Batch",
+      "C",
+      "C#",
+      "C++",
+      "CUDA C++",
+      "Clojure",
+      "ClojureScript",
+      "Cython",
+      "D",
+      "Dart",
+      "Elixir",
+      "Erlang",
+      "F#",
+      "Fortran",
+      "GDScript",
+      "GLSL",
+      "Go",
+      "HLSL",
+      "Haskell",
+      "Haxe",
+      "ISPC",
+      "Java",
+      "JavaScript",
+      "Julia",
+      "Kotlin",
+      "Lua",
+      "Metal Shading Language",
+      "Nim",
+      "OCaml",
+      "OSL",
+      "Objective-C++",
+      "Odin",
+      "PHP",
+      "Perl",
+      "PowerShell",
+      "Python",
+      "R",
+      "Ruby",
+      "Rust",
+      "SQL",
+      "Scala",
+      "Shell",
+      "Solidity",
+      "Swift",
+      "SystemVerilog",
+      "TypeScript",
+      "VHDL",
+      "Visual Basic",
+      "WGSL",
+      "Zig"
+    ],
+    "profiles_outside_detected_roles": [
+      "Go",
+      "Java",
+      "JavaScript",
+      "Kotlin",
+      "PHP",
+      "Ruby",
+      "Swift",
+      "TypeScript"
+    ]
+  },
+  "ci_definitions": [],
+  "components": [
+    {
+      "language_samples": {},
+      "languages": {},
+      "manifests": [],
+      "path": "game/presentation",
+      "roles": {
+        "dotnet": []
+      }
+    },
+    {
+      "language_samples": {},
+      "languages": {},
+      "manifests": [],
+      "path": "game/simulation",
+      "roles": {
+        "native": []
+      }
+    },
+    {
+      "language_samples": {},
+      "languages": {},
+      "manifests": [],
+      "path": "tools/asset-pipeline",
+      "roles": {
+        "python": []
+      }
+    }
+  ],
+  "evidence": {
+    "README.md": {
+      "blob": "6081b0b1d05d205f28d7f0390e3078490bca0b45",
+      "path": "README.md",
+      "url": "https://github.com/vixttha/Scale-an-Sanctum/blob/ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e/README.md"
+    }
+  },
+  "goals": [
+    {
+      "component": "game/simulation",
+      "need": "Owner-locked Rust authoritative, headless-capable simulation core. Deterministic state, memory safety, resource conservation and measured latency; C ABI first. https://github.com/vixttha/Scale-an-Sanctum/issues/1",
+      "role": "native"
+    },
+    {
+      "component": "game/presentation",
+      "need": "Owner-approved Godot 4 .NET C# frontend and managed native adapter; specialized GDScript and shaders permitted; no authoritative gameplay. https://github.com/vixttha/Scale-an-Sanctum/issues/1",
+      "role": "dotnet"
+    },
+    {
+      "component": "tools/asset-pipeline",
+      "need": "Owner-approved Python asset processing, validation and development automation. https://github.com/vixttha/Scale-an-Sanctum/issues/1",
+      "role": "python"
+    }
+  ],
+  "inventory": {
+    "assets": [],
+    "formats": {
+      "Markdown": [
+        "README.md"
+      ]
+    },
+    "generated": [],
+    "languages": {},
+    "review_paths": [],
+    "vendored": []
+  },
+  "package_version": "v0.0.3.2",
+  "project": "Scale-an-Sanctum",
+  "recommendations": [
+    {
+      "benefit": "Fits projects already using .NET libraries and tooling.",
+      "component": "game/presentation",
+      "cost": "Introducing .NET adds another runtime or publishing surface where the project does not use it.",
+      "evidence_fingerprint": "3ca9d9ed778b3c63b66168958ce72aabf912e61e51df74aba77a013036393c47",
+      "evidence_paths": [],
+      "goal": {
+        "component": "game/presentation",
+        "need": "Owner-approved Godot 4 .NET C# frontend and managed native adapter; specialized GDScript and shaders permitted; no authoritative gameplay. https://github.com/vixttha/Scale-an-Sanctum/issues/1",
+        "role": "dotnet"
+      },
+      "language": "C#",
+      "primary_sources": [
+        "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/"
+      ],
+      "reason": "Candidate for the stated requirement. Confirm runtime, deployment and compatibility in a small pilot.",
+      "role": "dotnet",
+      "verdict": "adopt"
+    },
+    {
+      "benefit": "Can integrate existing native libraries through a compiled toolchain.",
+      "component": "game/simulation",
+      "cost": "Native builds, memory ownership and platform-specific distribution add maintenance.",
+      "evidence_fingerprint": "84ef62edf3d6628a18ce4a1c9deac6361bba073fcac499f70e31cbc2ab3effc5",
+      "evidence_paths": [],
+      "goal": {
+        "component": "game/simulation",
+        "need": "Owner-locked Rust authoritative, headless-capable simulation core. Deterministic state, memory safety, resource conservation and measured latency; C ABI first. https://github.com/vixttha/Scale-an-Sanctum/issues/1",
+        "role": "native"
+      },
+      "language": "C++",
+      "primary_sources": [
+        "https://cmake.org/cmake/help/latest/guide/tutorial/index.html"
+      ],
+      "reason": "Profile the end-to-end workload and verify packaging on supported platforms before adopting a native toolchain.",
+      "role": "native",
+      "verdict": "defer"
+    },
+    {
+      "benefit": "Can compile a narrow Python-compatible kernel with optional static types.",
+      "component": "game/simulation",
+      "cost": "Adds compiled artifacts and platform-specific distribution. Profile before adopting.",
+      "evidence_fingerprint": "04f6331990ec3b307fce8b160efd4a4e15aea714903ce1e68af03bad79893e8e",
+      "evidence_paths": [],
+      "goal": {
+        "component": "game/simulation",
+        "need": "Owner-locked Rust authoritative, headless-capable simulation core. Deterministic state, memory safety, resource conservation and measured latency; C ABI first. https://github.com/vixttha/Scale-an-Sanctum/issues/1",
+        "role": "native"
+      },
+      "language": "Cython",
+      "primary_sources": [
+        "https://docs.cython.org/en/latest/src/quickstart/overview.html"
+      ],
+      "reason": "Profile the end-to-end workload and verify packaging on supported platforms before adopting a native toolchain.",
+      "role": "native",
+      "verdict": "defer"
+    },
+    {
+      "benefit": "Cargo provides a standard build and package workflow for native tools and libraries.",
+      "component": "game/simulation",
+      "cost": "Native interop adds ABI, packaging and platform testing work. End-to-end speedup depends on the measured workload.",
+      "evidence_fingerprint": "c362e5c7923281cc5aee715f8ed13d19f4a927cb27dd1abaf428d1b79ae20924",
+      "evidence_paths": [],
+      "goal": {
+        "component": "game/simulation",
+        "need": "Owner-locked Rust authoritative, headless-capable simulation core. Deterministic state, memory safety, resource conservation and measured latency; C ABI first. https://github.com/vixttha/Scale-an-Sanctum/issues/1",
+        "role": "native"
+      },
+      "language": "Rust",
+      "primary_sources": [
+        "https://doc.rust-lang.org/cargo/reference/manifest.html"
+      ],
+      "reason": "Profile the end-to-end workload and verify packaging on supported platforms before adopting a native toolchain.",
+      "role": "native",
+      "verdict": "defer"
+    },
+    {
+      "benefit": "A standard library and an existing Python codebase can cover scripting, CLIs and services without another toolchain.",
+      "component": "tools/asset-pipeline",
+      "cost": "Deployments need a compatible interpreter and dependency environment. Measure CPU-heavy work on the target workload.",
+      "evidence_fingerprint": "5628a0bac6bcd7d41ae21e3f5bbe5279eecf98a68ba51331c681d376ac985c4a",
+      "evidence_paths": [],
+      "goal": {
+        "component": "tools/asset-pipeline",
+        "need": "Owner-approved Python asset processing, validation and development automation. https://github.com/vixttha/Scale-an-Sanctum/issues/1",
+        "role": "python"
+      },
+      "language": "Python",
+      "primary_sources": [
+        "https://docs.python.org/3/tutorial/"
+      ],
+      "reason": "Candidate for the stated requirement. Confirm runtime, deployment and compatibility in a small pilot.",
+      "role": "python",
+      "verdict": "adopt"
+    }
+  ],
+  "refresh": {
+    "changed_paths": [],
+    "previous_commit": null,
+    "recommendations_for_review": [],
+    "state": "initial"
+  },
+  "schema_version": 3,
+  "source_commit": "ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e",
+  "source_ref": "ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e",
+  "source_repository": "vixttha/Scale-an-Sanctum",
+  "technology_discovery": {
+    "coverage": [
+      {
+        "category": "programming_language",
+        "detectors": [
+          "inventory"
+        ],
+        "status": "supported"
+      },
+      {
+        "category": "framework",
+        "detectors": [
+          "python",
+          "javascript",
+          "rust",
+          "go"
+        ],
+        "status": "supported"
+      },
+      {
+        "category": "runtime",
+        "detectors": [
+          "python",
+          "javascript",
+          "rust",
+          "go"
+        ],
+        "status": "supported"
+      },
+      {
+        "category": "library",
+        "detectors": [
+          "python",
+          "javascript",
+          "rust",
+          "go"
+        ],
+        "status": "supported"
+      },
+      {
+        "category": "database",
+        "detectors": [],
+        "status": "reserved"
+      },
+      {
+        "category": "application_engine",
+        "detectors": [
+          "godot",
+          "unity",
+          "blender"
+        ],
+        "status": "supported"
+      },
+      {
+        "category": "data_format",
+        "detectors": [
+          "inventory"
+        ],
+        "status": "supported"
+      },
+      {
+        "category": "build_system",
+        "detectors": [
+          "manifest",
+          "python",
+          "javascript",
+          "rust",
+          "go",
+          "tooling"
+        ],
+        "status": "supported"
+      },
+      {
+        "category": "communication_protocol",
+        "detectors": [],
+        "status": "reserved"
+      },
+      {
+        "category": "development_tooling",
+        "detectors": [
+          "python",
+          "javascript",
+          "rust",
+          "go",
+          "ci",
+          "tooling"
+        ],
+        "status": "supported"
+      },
+      {
+        "category": "deployment_technology",
+        "detectors": [
+          "tooling"
+        ],
+        "status": "supported"
+      }
+    ],
+    "diagnostics": [],
+    "limitations": [
+      "Static pinned source signals only; runtime and installed versions unknown.",
+      "Direct supported declarations only; no transitive or lockfile resolution.",
+      "Unmatched packages have unknown classification; reserved categories have no detectors.",
+      "Inherited ownership and component conventions are bounded; presence is not proof of use.",
+      "Names and version constraints use bounded grammar; do not place secrets in names or paths.",
+      "Limits: 256 KiB per manifest, 32 levels, 16384 nodes, 2048 manifests, 16384 observations, 2048 diagnostics."
+    ],
+    "schema_version": 1,
+    "technologies": [
+      {
+        "category": "data_format",
+        "component": ".",
+        "dependency_scope": null,
+        "ecosystem": null,
+        "evidence": [
+          {
+            "blob": "6081b0b1d05d205f28d7f0390e3078490bca0b45",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "README.md",
+            "source_commit": "ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e"
+          }
+        ],
+        "installed_version": null,
+        "name": "Markdown",
+        "runtime_verified": false,
+        "runtime_version": null,
+        "technology_id": "format:markdown"
+      }
+    ]
+  },
+  "template_version": "v0.0.3",
+  "tooling": [],
+  "tracked_entries": 1
+}
