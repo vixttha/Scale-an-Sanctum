@@ -1,0 +1,2942 @@
+{
+  "document_id": "SAS-MDR-001",
+  "title": "Scale & Sanctum — Master Design Resolution",
+  "revision": 1,
+  "status": "reconciled_proposed_answers_pending_consolidated_owner_acceptance",
+  "date": "2026-11-30",
+  "source_catalog": {
+    "filename": "scale-sanctum-question-catalog.json",
+    "sha256": "e03959e008617fad95b591fe0d457f55a7cb3174ca3fa0c84de042ac9861b2a4",
+    "revision": 1
+  },
+  "approved_baselines": [
+    "D01 — Player-created combinations",
+    "D02 — Capability-based compatibility",
+    "D03 — Layered effectiveness",
+    "D04 — Natural mechanical trade-offs",
+    "D05 — Hybrid development",
+    "D06 — Hybrid hierarchical management",
+    "D07 — Autonomous physical resource networks",
+    "D08 — Composable activity lifecycle",
+    "D09 — Adaptive simulation depth",
+    "D10 — Player-controlled continuous simulation, no offline progression",
+    "D11 — Progressive knowledge",
+    "D12 — Recoverable adversity with permanent consequences",
+    "HM-01 — Categorized core attributes",
+    "HM-02 — Hybrid biological potential",
+    "HM-03 — Modular inherited appearance",
+    "HM-04 — Layered biological needs",
+    "HM-05 — Progressive lifecycle stages",
+    "HM-06 — Shared skills with professional specialization",
+    "Art Direction Revision 2 and original concept board preserved; approved visual mechanical planning standards MP-01–MP-20 preserved.",
+    "Godot 4 .NET desktop, modular 2D artwork, single-player and freely playable open-source direction preserved.",
+    "Eight equal ancient elemental forces; four thematic pairs; human-mediated awakening of compatible dinosaurs; three interconnected progression trees.",
+    "Multiplayer deferred; separate owner authorization required for implementation, license selection and publication."
+  ],
+  "master_policies": [
+    {
+      "id": "MD-01",
+      "title": "Human development and society",
+      "owner_answer": "Yes",
+      "groups": [
+        "HM07",
+        "HM08",
+        "HM09",
+        "HM10",
+        "HM11",
+        "HM12",
+        "HR"
+      ],
+      "question_count": 70
+    },
+    {
+      "id": "MD-02",
+      "title": "Dinosaur development and individuality",
+      "owner_answer": "Yes",
+      "groups": [
+        "DS",
+        "DA",
+        "DV",
+        "DB",
+        "DT"
+      ],
+      "question_count": 50
+    },
+    {
+      "id": "MD-03",
+      "title": "Human–dinosaur partnerships",
+      "owner_answer": "Yes",
+      "groups": [
+        "DP"
+      ],
+      "question_count": 10
+    },
+    {
+      "id": "MD-04",
+      "title": "Elemental mechanics",
+      "owner_answer": "Yes",
+      "groups": [
+        "EH",
+        "ED",
+        "ET",
+        "EI"
+      ],
+      "question_count": 40
+    },
+    {
+      "id": "MD-05",
+      "title": "Colony economy and automation",
+      "owner_answer": "Yes",
+      "groups": [
+        "CB",
+        "RC",
+        "LG"
+      ],
+      "question_count": 30
+    },
+    {
+      "id": "MD-06",
+      "title": "Living world and civilizations",
+      "owner_answer": "Yes",
+      "groups": [
+        "EC",
+        "WX",
+        "EX",
+        "FA"
+      ],
+      "question_count": 40
+    },
+    {
+      "id": "MD-07",
+      "title": "Combat and survival",
+      "owner_answer": "Yes",
+      "groups": [
+        "CO"
+      ],
+      "question_count": 10
+    },
+    {
+      "id": "MD-08",
+      "title": "Progression and replayability",
+      "owner_answer": "Yes",
+      "groups": [
+        "PR",
+        "CL"
+      ],
+      "question_count": 20
+    },
+    {
+      "id": "MD-09",
+      "title": "Player experience and accessibility",
+      "owner_answer": "Yes",
+      "groups": [
+        "TM",
+        "UX"
+      ],
+      "question_count": 20
+    },
+    {
+      "id": "MD-10",
+      "title": "Production and engineering",
+      "owner_answer": "Yes",
+      "groups": [
+        "AR",
+        "TE",
+        "RE"
+      ],
+      "question_count": 30
+    }
+  ],
+  "groups": [
+    {
+      "code": "HM07",
+      "name": "Human professions",
+      "source_stage": "Next",
+      "master_policy": "MD-01",
+      "questions": [
+        {
+          "id": "HM07-Q01",
+          "question": "Which professions belong in the first playable colony?",
+          "proposed_answer": "Use the RE-Q02 mandatory role assignments (gatherer, farmer, builder, artisan, handler/tamer and hauler); scouting is an assignment for trained adults. Hunter, healer and defense assignments are optional test content; basic care remains mandatory. Advanced occupations follow later.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM07-Q02",
+          "question": "Should professions be assigned directly, chosen autonomously, or both?",
+          "proposed_answer": "Use player assignment plus autonomous suggestions and routine job selection within priorities; retain individual override and safety constraints.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM07-Q03",
+          "question": "Can a human hold several professions simultaneously or one primary profession with secondary skills?",
+          "proposed_answer": "One primary assignment with secondary qualifications and temporary duties; no simultaneous conflicting work.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM07-Q04",
+          "question": "What minimum capabilities and skills are required before a person can perform a profession independently?",
+          "proposed_answer": "Require task-specific capabilities, safe condition, tools and demonstrated skill; novices may assist under supervision. No universal profession gate.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM07-Q05",
+          "question": "How should switching professions affect assignments, experience and existing qualifications?",
+          "proposed_answer": "Retain learned skills and records; reassign at a safe task boundary and acquire missing qualifications by training.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM07-Q06",
+          "question": "Should a profession have proficiency ranks distinct from individual skill proficiency?",
+          "proposed_answer": "Use derived qualification labels from relevant skills and achievements, not a second independent profession XP bar.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM07-Q07",
+          "question": "Can players define custom occupations by combining existing skills and responsibilities?",
+          "proposed_answer": "Allow custom work profiles composed of existing tasks, skills and priorities, not custom code or new mechanical types.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM07-Q08",
+          "question": "Which professions require dedicated equipment, workplaces or mentors?",
+          "proposed_answer": "Require appropriate tools/workspaces by activity; mentors for unsafe or advanced novice work, not every routine task.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM07-Q09",
+          "question": "How should unemployed or unassigned adults contribute to colony survival?",
+          "proposed_answer": "Offer safe hauling, gathering, care and training within capability and colony priorities; personal needs take precedence.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM07-Q10",
+          "question": "How should the interface recommend suitable professions without forcing a person into one?",
+          "proposed_answer": "Show skill fit, availability, prerequisites and expected trade-offs; allow manual choice and explain why an assignment is unsuitable.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        }
+      ]
+    },
+    {
+      "code": "HM08",
+      "name": "Special human classes",
+      "source_stage": "Next",
+      "master_policy": "MD-01",
+      "questions": [
+        {
+          "id": "HM08-Q01",
+          "question": "Which advanced classes should exist in the first release, if any?",
+          "proposed_answer": "Internal first playable (RE-Q02) needs no advanced class system. Later distributable/public release candidates are Beastmaster, Master Artisan and Sanctum Keeper, with other classes added only if justified; public-release class scope remains a separate decision.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM08-Q02",
+          "question": "Should classes be earned through demonstrated requirements, formal instruction, achievements or a combination?",
+          "proposed_answer": "Earn qualifications through demonstrated skills, instruction where needed and meaningful achievements; no arbitrary XP purchase.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM08-Q03",
+          "question": "Can an individual qualify for more than one special class?",
+          "proposed_answer": "Allow multiple earned qualifications; active responsibilities and equipment remain bounded by time and compatibility.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM08-Q04",
+          "question": "Do special classes grant genuinely new capabilities, improve existing skills, or both?",
+          "proposed_answer": "Grant meaningful task permissions or coordination techniques and derived proficiency advantages, not blanket stat multipliers.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM08-Q05",
+          "question": "Which classes require elemental mastery or a dinosaur partnership?",
+          "proposed_answer": "Elemental Beast Rider requires appropriate mastery and compatible bonded dinosaur; Sanctum Keeper requires elemental training; ordinary mastery classes need neither by default.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM08-Q06",
+          "question": "Can a special class be lost, suspended or retired when its requirements are no longer satisfied?",
+          "proposed_answer": "Retain historical qualification; suspend active use when essential conditions fail, and allow voluntary retirement or reassignment.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM08-Q07",
+          "question": "Should class unlock requirements be visible immediately or progressively discovered?",
+          "proposed_answer": "Show known prerequisites and gaps; reveal advanced techniques through discovery, without hiding basic safety requirements.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM08-Q08",
+          "question": "How rare should exceptional class qualifications be relative to ordinary profession mastery?",
+          "proposed_answer": "Ordinary mastery should be attainable through sustained development; exceptional combined qualifications are uncommon through time and requirements, not fixed loot rarity.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM08-Q09",
+          "question": "Do special classes have unique equipment or visual identifiers?",
+          "proposed_answer": "Use compatible crafted tools, insignia or effects only when functionally relevant; no compulsory new body sprite.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM08-Q10",
+          "question": "What prevents advanced classes from making ordinary specialists irrelevant?",
+          "proposed_answer": "Ordinary specialists retain efficiency, availability and low resource costs; classes are narrower capabilities with opportunity costs, not strict upgrades.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        }
+      ]
+    },
+    {
+      "code": "HM09",
+      "name": "Personality and behavior",
+      "source_stage": "Next",
+      "master_policy": "MD-01",
+      "questions": [
+        {
+          "id": "HM09-Q01",
+          "question": "Which personality characteristics have enough gameplay relevance to represent?",
+          "proposed_answer": "Use a small set of behavior preferences: sociability, curiosity, caution, persistence and preferred activities; distinct from core attributes.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM09-Q02",
+          "question": "Should personalities be stable, develop over time, or combine both?",
+          "proposed_answer": "Combine stable tendencies with gradual changes through experience and circumstances; no sudden random personality rerolls.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM09-Q03",
+          "question": "How strongly should individual preferences influence autonomous task selection?",
+          "proposed_answer": "Preferences act as tie-breakers within eligible tasks and player priorities, not invisible overrides of essential colony work.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM09-Q04",
+          "question": "Can humans decline nonessential assignments that conflict with preferences or relationships?",
+          "proposed_answer": "Allow refusal of unsafe or nonessential unsuitable tasks, with reasons and alternatives; player cannot force family formation.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM09-Q05",
+          "question": "How should courage, caution and risk tolerance affect hazardous activities?",
+          "proposed_answer": "Risk tolerance affects willingness and preparation or retreat decisions; actual physical danger remains grounded in conditions.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM09-Q06",
+          "question": "Should individuals form habits or preferences through repeated activities?",
+          "proposed_answer": "Let repeated successful activities create modest familiarity/preferences; avoid permanent lock-in or separate habit meters.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM09-Q07",
+          "question": "How should conflicts between two humans affect cooperation without generating excessive micromanagement?",
+          "proposed_answer": "Reduce team affinity or coordination when relevant; permit reassignment and mediation via existing leadership, not constant social events.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM09-Q08",
+          "question": "Should motivation be represented separately from mental well-being and willpower?",
+          "proposed_answer": "Derive current motivation from well-being, preferences and context; do not add an eighth need meter initially.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM09-Q09",
+          "question": "Which personality information is visible to the player, and when?",
+          "proposed_answer": "Show observed preferences and current behavior reasons; reveal unfamiliar tendencies through interactions.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM09-Q10",
+          "question": "How can personality affect behavior without making an individual universally superior or inferior?",
+          "proposed_answer": "Every tendency has contexts where useful or costly; no moral ranking or universal productivity bonus.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        }
+      ]
+    },
+    {
+      "code": "HM10",
+      "name": "Human relationships and reproduction",
+      "source_stage": "Next",
+      "master_policy": "MD-01",
+      "questions": [
+        {
+          "id": "HM10-Q01",
+          "question": "Which human relationship types should be simulated: family, friendship, mentorship, partnership and rivalry?",
+          "proposed_answer": "Track family, friendship, mentorship and adult partnership; rivalry can use low affinity or conflict records rather than a separate subsystem initially.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM10-Q02",
+          "question": "Should adult relationships form autonomously, through player encouragement, or both?",
+          "proposed_answer": "Relationships develop autonomously; player may create shared safe opportunities or housing but not mandate attachment.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM10-Q03",
+          "question": "How should adult consent and autonomy constrain player influence over family formation?",
+          "proposed_answer": "Adult relationship and reproductive choices require voluntary mutual participation; no forced pairing or human genetic optimization mechanic.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM10-Q04",
+          "question": "Which conditions influence whether adults choose to have children?",
+          "proposed_answer": "Adult willingness, health, household stability, care capacity and resources influence choices; avoid rigid quotas and demographic stereotypes.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM10-Q05",
+          "question": "What care responsibilities and resource demands follow a child's birth?",
+          "proposed_answer": "Provide nutrition, shelter, rest and caregiver time; childcare becomes an autonomous care activity, not a manual feeding minigame.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM10-Q06",
+          "question": "Can households and caregivers include people outside a biological family?",
+          "proposed_answer": "Support nonbiological caregivers and shared households, including adoption; responsibility is based on relationships and availability.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM10-Q07",
+          "question": "How do family relationships, separation and bereavement affect well-being?",
+          "proposed_answer": "Use contextual well-being effects that recover through time, support and stable conditions; avoid punitive permanent morale spirals.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM10-Q08",
+          "question": "Should genealogy be tracked indefinitely or summarized over distant generations?",
+          "proposed_answer": "Retain parents and important historical identities; summarize distant lineage views for performance without deleting meaningful recorded ancestry.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM10-Q09",
+          "question": "What population controls or settlement policies are appropriate without treating people as breeding stock?",
+          "proposed_answer": "Use voluntary settlement policies, housing, care capacity and recruitment priorities; never assign breeding pairs or optimize human bloodlines.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM10-Q10",
+          "question": "How should newcomers, adopted children and displaced families integrate into the colony?",
+          "proposed_answer": "Offer safe reception, shelter, appropriate care and gradual relationship/skill integration; preserve existing identities and histories.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        }
+      ]
+    },
+    {
+      "code": "HM11",
+      "name": "Leadership and responsibilities",
+      "source_stage": "Next",
+      "master_policy": "MD-01",
+      "questions": [
+        {
+          "id": "HM11-Q01",
+          "question": "Which organizational roles are necessary beyond ordinary professions?",
+          "proposed_answer": "Use team lead, department supervisor and deputy as optional responsibilities; player remains overall settlement authority.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM11-Q02",
+          "question": "Can any capable human become a supervisor, or must leadership qualifications be earned first?",
+          "proposed_answer": "Any suitable adult may coordinate small tasks; advanced supervision requires relevant skills and experience, not inherited class.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM11-Q03",
+          "question": "How many people or teams can one leader effectively coordinate?",
+          "proposed_answer": "Derive capacity from task complexity, team size, skills and distance; test limits rather than hardcode a universal headcount.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM11-Q04",
+          "question": "How does leadership affect scheduling, instruction, logistics and morale?",
+          "proposed_answer": "Improve coordination and instruction through fewer conflicts, better matching and reduced delays; no magical resource creation.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM11-Q05",
+          "question": "Who resolves conflicting requests from two departments?",
+          "proposed_answer": "Use global priorities, emergency rules and available capacity to resolve contention; apply LG-Q04 bounded reservation and conflict resolution rules, surface blocked requests with reasons, and permit safe player intervention. No authority override bypasses eligibility or safety.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM11-Q06",
+          "question": "Can a human supervise one department while performing work in another?",
+          "proposed_answer": "Permit part-time supervision plus compatible work only when time and travel allow; avoid double booking.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM11-Q07",
+          "question": "How should leadership vacancies, illness and death be handled?",
+          "proposed_answer": "Assign a deputy or temporarily fall back to department rules; pause unsafe tasks and notify player if essential qualifications are absent.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM11-Q08",
+          "question": "Can players assign deputies or succession arrangements?",
+          "proposed_answer": "Allow explicit deputy and successor preferences; preserve player override and avoid mandatory political simulation.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM11-Q09",
+          "question": "Which leadership decisions can be delegated and which remain under player authority?",
+          "proposed_answer": "Delegate routine schedules, matching and resupply; retain player control over strategic objectives, major construction, warfare and policy changes.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM11-Q10",
+          "question": "How should the player inspect or override an autonomous leader's decisions?",
+          "proposed_answer": "Show assigned work, priority rationale, bottlenecks and alternatives; allow bounded manual override and resume autonomy.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        }
+      ]
+    },
+    {
+      "code": "HM12",
+      "name": "Individual development limits",
+      "source_stage": "Next",
+      "master_policy": "MD-01",
+      "questions": [
+        {
+          "id": "HM12-Q01",
+          "question": "Should attributes have individual potential ranges, universal caps, soft limits or a combination?",
+          "proposed_answer": "Use common display bounds plus individual soft potential and species/age/condition limits; avoid irreversible hidden hard caps on ordinary careers.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM12-Q02",
+          "question": "How should returns diminish as a skill approaches mastery?",
+          "proposed_answer": "Apply diminishing gains near mastery and require relevant challenges, instruction or practice; exact curves after tests.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM12-Q03",
+          "question": "Should neglected skills decline, remain stable or require occasional practice at advanced levels?",
+          "proposed_answer": "Retain learned knowledge; only advanced practical readiness may decline gradually through long disuse and recover through practice.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM12-Q04",
+          "question": "How much can retraining compensate for weak initial aptitude?",
+          "proposed_answer": "Training can overcome ordinary aptitude differences for most roles; true physical/safety requirements remain and alternatives are possible.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM12-Q05",
+          "question": "Which age-related changes can be mitigated through training, rest or care?",
+          "proposed_answer": "Care, rest and appropriate training maintain fitness or reduce preventable decline; aging and mortality remain real.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM12-Q06",
+          "question": "How should finite time limit simultaneous mastery of many professions?",
+          "proposed_answer": "Finite activity time, recovery and competing assignments constrain breadth; no arbitrary class slot for learned skills.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM12-Q07",
+          "question": "Can an exceptional human substantially exceed ordinary capability ranges without invalidating natural trade-offs?",
+          "proposed_answer": "Rare capability combinations can exceed typical performance through mastery and support while still consuming time/resources and respecting anatomy.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM12-Q08",
+          "question": "Should breakthroughs depend on accumulated experience, challenging tasks, mentorship or rare opportunities?",
+          "proposed_answer": "Use accumulated proficiency plus meaningful new challenges or mentorship; rare discovery may open opportunities but avoid pure random advancement gates.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM12-Q09",
+          "question": "Which development limitations should be transparent rather than discovered only after investment?",
+          "proposed_answer": "Show known prerequisites, expected training effort, risks and current restrictions; flag uncertain potential as estimates.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HM12-Q10",
+          "question": "What safeguards prevent repetitive low-risk activity from becoming the best route to every mastery?",
+          "proposed_answer": "Award relevant learning for new difficulty and demonstrated performance; diminishing repetition rewards, no XP farming by trivial tasks.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        }
+      ]
+    },
+    {
+      "code": "HR",
+      "name": "Human parameter refinement (HM01–06)",
+      "source_stage": "Later detail",
+      "master_policy": "MD-01",
+      "questions": [
+        {
+          "id": "HR-Q01",
+          "question": "How should the twelve approved attributes be expressed numerically and explained to players?",
+          "proposed_answer": "Use a proposed normalized 0–100 presentation for twelve attributes with plain-language explanations and separate current-condition modifiers; calibrate ranges in playtests.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HR-Q02",
+          "question": "How are mental and physical aptitudes represented without linking them to unrelated appearance traits?",
+          "proposed_answer": "Generate aptitude independently of pigmentation, facial shape and other unrelated visual traits; rely on individual learning and context, not demographic categories.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HR-Q03",
+          "question": "What variation and environmental effects are appropriate for human inherited biological traits?",
+          "proposed_answer": "Use abstract inherited physical predispositions with independent variation and environmental development; no human breeding optimization or real genetic prediction claims.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HR-Q04",
+          "question": "Which appearance components may players customize versus those retained as individual characteristics?",
+          "proposed_answer": "Allow clothing, grooming and equipment customization; retain natural pigmentation, facial identity and life history, with age/condition changes.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HR-Q05",
+          "question": "How detailed should nutrition quality be beyond meeting food demand?",
+          "proposed_answer": "Start with sufficiency plus broad food quality/variety, avoiding micronutrient bookkeeping; expand only if it improves gameplay.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HR-Q06",
+          "question": "How are energy and rest distinguished in simulation so that they do not become redundant meters?",
+          "proposed_answer": "Energy tracks immediate exertion; rest tracks accumulated sleep need and long-term recovery; sleep restores both at different rates.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HR-Q07",
+          "question": "What warnings and restrictions apply to critical hydration, health or thermal conditions?",
+          "proposed_answer": "Provide early warnings, safe task interruption, care priority and critical restrictions where warranted; severe injury/death possible.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HR-Q08",
+          "question": "What in-game age thresholds, lifespans and maturation durations are appropriate?",
+          "proposed_answer": "Use lifecycle stages with compressed in-game durations calibrated to play sessions; no exact ages or lifespans locked yet.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HR-Q09",
+          "question": "Which learning activities transfer knowledge without immediately granting practical mastery?",
+          "proposed_answer": "Teaching, observation and records unlock knowledge; supervised and independent practice establish practical proficiency separately.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        },
+        {
+          "id": "HR-Q10",
+          "question": "What proficiency stages and skill-development rates should the initial playtest use?",
+          "proposed_answer": "Use untrained, novice, apprentice, proficient, expert and master as tentative labels; rate tuning follows slice tests, not fixed XP commitments.",
+          "status": "proposed",
+          "master_policy": "MD-01"
+        }
+      ]
+    },
+    {
+      "code": "DS",
+      "name": "Dinosaur species and functional roles",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-02",
+      "questions": [
+        {
+          "id": "DS-Q01",
+          "question": "Which species are essential for the first playable release?",
+          "proposed_answer": "For the internal first playable use Triceratops as the required species candidate under RE-Q02; a small fast theropod such as Velociraptor and a predator encounter are optional test content. Defer large sauropods and other species until the loop works; no final roster or public release commitment.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DS-Q02",
+          "question": "Should species selection favor recognizable dinosaurs, broad ecological coverage or gameplay variety?",
+          "proposed_answer": "Favor gameplay/ecological variety with recognizable silhouettes and manageable asset requirements; no exhaustive species roster yet.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DS-Q03",
+          "question": "How historically grounded should species coexistence and prehistoric ecology be in this fantasy setting?",
+          "proposed_answer": "Use a coherent prehistoric fantasy world rather than strict coexisting geological periods; retain plausible anatomy, clearly label fantasy deviations.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DS-Q04",
+          "question": "Which anatomical capabilities distinguish each species across the five approved functional roles?",
+          "proposed_answer": "Map movement, carry/pull, manipulation, natural defenses, hunting senses and body size to transport, agriculture, defense, hunting and construction requirements.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DS-Q05",
+          "question": "Which dinosaurs are naturally suited for several roles, and which have narrower applications?",
+          "proposed_answer": "Triceratops can support hauling, cultivation assistance and defense; small theropods scouting/hunting; large sauropods later heavy logistics. Exact capabilities require design and testing.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DS-Q06",
+          "question": "How should body size constrain habitat, equipment, navigation and transportation?",
+          "proposed_answer": "Size constrains clearance, turning, enclosure space, payload, terrain and fitting equipment; respect approved sprite geometry.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DS-Q07",
+          "question": "Which species may cooperate in herds, packs or mixed working groups?",
+          "proposed_answer": "Use species behavior and training to determine herd/pack compatibility; mixed teams possible with safe spacing, handler skills and compatible temperament.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DS-Q08",
+          "question": "Can every species be tamed in principle, or are some permanently wild?",
+          "proposed_answer": "Permit taming where a safe species-appropriate method exists; some individuals or species may remain effectively wild until appropriate methods are discovered, no universal guaranteed taming.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DS-Q09",
+          "question": "Are flying or aquatic prehistoric creatures within the initial scope or deferred?",
+          "proposed_answer": "Defer flying/aquatic creatures and special navigation until land-based single-player loop is validated.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DS-Q10",
+          "question": "How should new species become discoverable as the player explores unfamiliar biomes?",
+          "proposed_answer": "Reveal species via habitat, seasonal movement, tracks and scouting; preserve discoveries and actual population state.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        }
+      ]
+    },
+    {
+      "code": "DA",
+      "name": "Dinosaur attributes and physiology",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-02",
+      "questions": [
+        {
+          "id": "DA-Q01",
+          "question": "Which human attributes have meaningful dinosaur equivalents, and which require species-specific alternatives?",
+          "proposed_answer": "Reuse strength, endurance, agility, perception, adaptability and vitality concepts; replace human-specific social/cognitive labels with species-appropriate trainability, temperament and cooperation.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DA-Q02",
+          "question": "What universal dinosaur attributes should exist in addition to species capabilities?",
+          "proposed_answer": "Use core physical capability, sensory acuity, trainability and resilience plus species-specific traits; avoid copying all twelve human attributes verbatim.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DA-Q03",
+          "question": "Which biological measurements should be displayed as attributes versus current conditions?",
+          "proposed_answer": "Distinguish persistent attributes and anatomy from current weight/condition, fatigue, hunger, injury, stress and active effects.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DA-Q04",
+          "question": "How should diet, digestion and food quality differ between herbivores, carnivores and omnivores?",
+          "proposed_answer": "Use diet classes and compatible foods with species-specific quantity and quality needs; simplified digestion, no detailed organ model.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DA-Q05",
+          "question": "How should physical conditioning alter strength, movement, endurance and recovery?",
+          "proposed_answer": "Conditioning improves task-specific strength/endurance, coordination and recovery within biological bounds; overwork incurs fatigue/injury.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DA-Q06",
+          "question": "Which natural anatomical limits should remain fixed regardless of training?",
+          "proposed_answer": "Fixed body plan, diet constraints, natural locomotion and attachment compatibility cannot be bypassed by skill; elemental effects do not erase anatomy.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DA-Q07",
+          "question": "How should body size and natural armor influence vulnerability, resource consumption and mobility?",
+          "proposed_answer": "Larger bodies and armor improve some protection/load capacities while increasing consumption, clearance and maneuver costs; vulnerabilities depend on attack and anatomy.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DA-Q08",
+          "question": "How do temperament, stress and animal cognition affect cooperation and learning?",
+          "proposed_answer": "Temperament and current stress affect approach, learning and command compliance; training and trust can improve cooperation without erasing wild behavior.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DA-Q09",
+          "question": "Which species-specific senses or behaviors provide useful gameplay capabilities?",
+          "proposed_answer": "Use appropriate examples such as scent tracking, herd vigilance and pack coordination; only add a sense if it supports meaningful tasks.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DA-Q10",
+          "question": "How should health, injury, illness and veterinary care differ across dinosaur species?",
+          "proposed_answer": "Reuse needs, injury and treatment lifecycle with species-specific tolerances, care skills, diet, recovery times and safe handling.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        }
+      ]
+    },
+    {
+      "code": "DV",
+      "name": "Dinosaur appearance and lifecycle",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-02",
+      "questions": [
+        {
+          "id": "DV-Q01",
+          "question": "Which appearance components should vary within a species while retaining its recognizable silhouette?",
+          "proposed_answer": "Vary pigmentation, markings, eyes, compatible scales/feathers, horn or crest shapes and size within the species' approved silhouette standards.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DV-Q02",
+          "question": "How should inherited markings, color patterns, horns, scales and other features combine safely?",
+          "proposed_answer": "Use authored compatibility rules, inherited palette/pattern data and anatomy-constrained component masks; no unconstrained mixing across species.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DV-Q03",
+          "question": "Which visual traits are cosmetic and which correspond to real mechanical characteristics?",
+          "proposed_answer": "Color and decorative patterns are cosmetic; anatomy or physical traits affect mechanics only when explicitly represented and visually consistent.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DV-Q04",
+          "question": "Which lifecycle stages are required for dinosaurs, from egg or birth to elderhood?",
+          "proposed_answer": "Use egg, hatchling, juvenile, mature adult and elder stages where appropriate; end of life is permanent; species may differ.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DV-Q05",
+          "question": "How long should incubation, maturation and aging take relative to human generations?",
+          "proposed_answer": "Use species-specific compressed lifecycles tuned alongside human generations; no exact incubation or lifespan values before tests.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DV-Q06",
+          "question": "How should dinosaurs visually mature without requiring a new complete artwork library for each individual?",
+          "proposed_answer": "Reuse authored stage silhouettes, compatible part sets and animation foundations; scale only where art standards permit, not as a substitute for anatomy.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DV-Q07",
+          "question": "What acquired visual changes should result from injuries, conditioning or age?",
+          "proposed_answer": "Show scars, age and condition changes through bounded overlays and approved variants; no requirement for individually redrawn sprites.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DV-Q08",
+          "question": "Which equipment and harness attachment points must remain compatible with changing body size?",
+          "proposed_answer": "Define approved species/stage harness anchors, load limits and fit; re-fit or remove gear when size changes.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DV-Q09",
+          "question": "How should players distinguish similar individuals and identify their assigned roles?",
+          "proposed_answer": "Use persistent names/IDs, markings, selection panels and role equipment indicators; avoid relying only on color.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DV-Q10",
+          "question": "What visual effects communicate activated elemental abilities while preserving natural appearance at rest?",
+          "proposed_answer": "Dormant dinosaurs remain ordinary at rest; active abilities use clear, temporary element-specific effects, not permanent magical appearance by default.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        }
+      ]
+    },
+    {
+      "code": "DB",
+      "name": "Dinosaur breeding and bloodlines",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-02",
+      "questions": [
+        {
+          "id": "DB-Q01",
+          "question": "How should compatible breeding pairs be selected within the approved selective breeding concept?",
+          "proposed_answer": "Players choose compatible healthy adult dinosaurs using known traits, ancestry, habitat and breeding availability; respect species compatibility and care.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DB-Q02",
+          "question": "Which traits should be dominant, recessive, quantitative or non-inherited in the abstract genetics model?",
+          "proposed_answer": "Use a small abstract genetic model: simple inherited trait variants where meaningful, quantitative physical tendencies, and non-inherited learned skills; defer exact allele rules.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DB-Q03",
+          "question": "How should parent characteristics and natural variation influence offspring without guaranteeing outcomes?",
+          "proposed_answer": "Sample offspring traits from compatible parental contributions plus bounded natural variation; show probabilities/ranges rather than guaranteed optimization.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DB-Q04",
+          "question": "Should mutations be entirely random, influenced by conditions, or both?",
+          "proposed_answer": "Use rare bounded natural mutations; environmental conditions mainly influence development/survival, not directed genetic mutation recipes.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DB-Q05",
+          "question": "How should fertility, breeding intervals and parent condition constrain population growth?",
+          "proposed_answer": "Constrain reproduction by maturity, fertility, recovery, care and available resources; calibrate intervals per species.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DB-Q06",
+          "question": "What risks and safeguards should represent loss of genetic diversity?",
+          "proposed_answer": "Track close ancestry and population diversity, warn about related pairings and introduce unrelated wild lineages; avoid mandatory exhaustive genetic bookkeeping.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DB-Q07",
+          "question": "How should egg incubation, parental care and hatchling survival work?",
+          "proposed_answer": "Use incubation care, suitable climate, food and protection, with autonomous care tasks and consequences for neglect; species-specific details later.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DB-Q08",
+          "question": "Should dormant elemental compatibility be inherited independently of visible traits?",
+          "proposed_answer": "Track compatibility as distinct genetic information; visible colors or markings do not reliably reveal it unless a separately designed trait warrants it.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DB-Q09",
+          "question": "How much information should breeders receive about potential offspring before attempting a pairing?",
+          "proposed_answer": "Show known traits, relatedness, estimated outcome ranges and unknowns; research improves clarity but never guarantees offspring.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DB-Q10",
+          "question": "How should bloodline records preserve ancestry, rare traits and extinct lineages?",
+          "proposed_answer": "Retain parent IDs, ancestry, notable inherited traits and extinction history; summarize distant views, never fabricate surviving lineages.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        }
+      ]
+    },
+    {
+      "code": "DT",
+      "name": "Dinosaur taming and domestication",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-02",
+      "questions": [
+        {
+          "id": "DT-Q01",
+          "question": "Which taming methods should be supported at first: trust, food, rescue, incubation, challenge or other methods?",
+          "proposed_answer": "For the internal first playable, prototype food/trust taming as mandatory; rescue or egg care is optional test content under RE-Q02. Preserve multiple compatible taming approaches in the long-term design; challenge and other methods follow safety and balance design.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DT-Q02",
+          "question": "Which methods are appropriate for each species and temperament?",
+          "proposed_answer": "Choose methods by diet, temperament, life stage, herd behavior and handler skill; dangerous species require suitable preparation, not universal feeding.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DT-Q03",
+          "question": "Can several taming methods contribute to the same individual over time?",
+          "proposed_answer": "Allow compatible progress from repeated trust-building, feeding and rescue; avoid stacking contradictory methods or instant capture.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DT-Q04",
+          "question": "How should taming progress persist when an expedition leaves and later returns?",
+          "proposed_answer": "Persist individual trust, last encounter and world state; time, migration or negative experiences may change progress naturally.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DT-Q05",
+          "question": "What determines whether a failed attempt is recoverable or permanently damages trust?",
+          "proposed_answer": "Minor failures allow recovery with time and improved approach; serious harm can cause lasting avoidance, injury or irreversible death.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DT-Q06",
+          "question": "How should an exceptional human improve taming opportunities without guaranteeing success?",
+          "proposed_answer": "Expert handlers recognize behavior, reduce stress and use suitable methods; outcomes remain conditional and uncertain.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DT-Q07",
+          "question": "What distinguishes a tamed wild dinosaur from a domesticated descendant raised in the colony?",
+          "proposed_answer": "A tamed wild individual retains its history and temperament; colony-raised descendants gain familiarity through care, not automatic mastery or obedience.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DT-Q08",
+          "question": "Can a dinosaur abandon or reject a partnership under meaningful circumstances?",
+          "proposed_answer": "Yes, neglect, abuse, fear or unmet needs can cause avoidance/escape; warnings and rebuilding trust where possible.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DT-Q09",
+          "question": "Which resources, equipment and safe facilities support taming?",
+          "proposed_answer": "Provide suitable food, safe enclosure, handling gear, trained assistants and care resources; no universal bait.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        },
+        {
+          "id": "DT-Q10",
+          "question": "How should wild herd behavior and territorial reactions affect taming attempts?",
+          "proposed_answer": "Account for territory, protective adults and herd stress; approach safely, retreat when needed and avoid isolating individuals by arbitrary scripts.",
+          "status": "proposed",
+          "master_policy": "MD-02"
+        }
+      ]
+    },
+    {
+      "code": "DP",
+      "name": "Human–dinosaur partnerships and commands",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-03",
+      "questions": [
+        {
+          "id": "DP-Q01",
+          "question": "How many dinosaurs can one human meaningfully bond with, handle or command?",
+          "proposed_answer": "Allow multiple bonds and group commands; effective active responsibility depends on skill, bond, distance, time and team support, not a universal fixed number.",
+          "status": "proposed",
+          "master_policy": "MD-03"
+        },
+        {
+          "id": "DP-Q02",
+          "question": "Should a dinosaur form primary and secondary bonds with different humans?",
+          "proposed_answer": "Allow primary trusted partner and secondary familiar handlers; maintain independent relationship records, not exclusive ownership locks.",
+          "status": "proposed",
+          "master_policy": "MD-03"
+        },
+        {
+          "id": "DP-Q03",
+          "question": "What activities develop trust, cooperation and mutual familiarity?",
+          "proposed_answer": "Use care, feeding, training, shared safe activities and successful work; negative experiences affect trust and familiarity.",
+          "status": "proposed",
+          "master_policy": "MD-03"
+        },
+        {
+          "id": "DP-Q04",
+          "question": "Which capabilities require a close bond versus ordinary training?",
+          "proposed_answer": "Routine hauling and care require training; advanced coordinated riding, risky work and elemental awakening require appropriate trust and skills.",
+          "status": "proposed",
+          "master_policy": "MD-03"
+        },
+        {
+          "id": "DP-Q05",
+          "question": "Can a trained dinosaur work autonomously without its primary human partner present?",
+          "proposed_answer": "Allow familiar routine tasks independently under safe conditions and policies. Elemental independence applies only to a previously human-awakened dinosaur with a learned technique explicitly eligible for independent use (ED-Q06); dormant compatibility is not power, and partner-dependent techniques require compatible human support.",
+          "status": "proposed",
+          "master_policy": "MD-03"
+        },
+        {
+          "id": "DP-Q06",
+          "question": "How should commands be issued to an individual dinosaur, team or herd?",
+          "proposed_answer": "Use direct selection, team orders and departmental priorities with eligibility checks and visible status; no micromanagement of every step.",
+          "status": "proposed",
+          "master_policy": "MD-03"
+        },
+        {
+          "id": "DP-Q07",
+          "question": "How do conflicting commands, fear, exhaustion and unsuitable tasks affect compliance?",
+          "proposed_answer": "Resolve command priority and safety; fear, exhaustion, missing capability or conflicting assignments cause refusal/retreat and explanation.",
+          "status": "proposed",
+          "master_policy": "MD-03"
+        },
+        {
+          "id": "DP-Q08",
+          "question": "What happens to a partnership when a human or dinosaur is injured, transferred or dies?",
+          "proposed_answer": "Pause unsafe shared activities, support recovery, preserve bond history; if death occurs, surviving partner may gradually form new bonds.",
+          "status": "proposed",
+          "master_policy": "MD-03"
+        },
+        {
+          "id": "DP-Q09",
+          "question": "How should riding, mounted work and teamwork differ from ordinary handling?",
+          "proposed_answer": "Require appropriate anatomy, fit, rider training, balance and trust; mounted teamwork has different movement/combat constraints from ordinary handling.",
+          "status": "proposed",
+          "master_policy": "MD-03"
+        },
+        {
+          "id": "DP-Q10",
+          "question": "Can partnerships be reassigned or shared without erasing accumulated individual history?",
+          "proposed_answer": "Permit gradual reassignment and shared handling; preserve previous trust and history, and suspend incompatible abilities rather than reset all progress.",
+          "status": "proposed",
+          "master_policy": "MD-03"
+        }
+      ]
+    },
+    {
+      "code": "EH",
+      "name": "Human elemental potential and mastery",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-04",
+      "questions": [
+        {
+          "id": "EH-Q01",
+          "question": "How should universal human potential differ from rare exceptional natural affinities?",
+          "proposed_answer": "Every human may pursue elemental learning; rare affinity improves aptitude or safety within limits, never grants automatic mastery or exclusive human eligibility.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EH-Q02",
+          "question": "Can a human awaken more than one elemental force, and what limits multi-element mastery?",
+          "proposed_answer": "Allow multiple awakenings in principle; time, training, exertion, compatibility and technique requirements constrain breadth; no fixed count until balanced.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EH-Q03",
+          "question": "Should elemental awakening occur through training, discovery, sanctum activities or several paths?",
+          "proposed_answer": "Permit foundational human awakening through directed training and discovery using a known beginner method in safe ordinary conditions, without an operational sanctum or already-qualified sanctum operator. A sanctum assists controlled and advanced mastery; ordinary exposure alone is insufficient.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EH-Q04",
+          "question": "What determines a person's ability to safely channel an elemental force?",
+          "proposed_answer": "Require learned control, available capacity, safe condition and suitable technique/environment; affinity helps but cannot bypass essential restrictions.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EH-Q05",
+          "question": "Should each element have shared mastery stages or individually different advancement paths?",
+          "proposed_answer": "Use common stages (potential, awakened, controlled, proficient, mastered) with element-specific techniques, not eight unrelated progression engines.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EH-Q06",
+          "question": "What resources, time and conditions are required for elemental training?",
+          "proposed_answer": "Require a known method (or instructor where available), time, rest, appropriate location/materials and safety preparation. A known foundational method can be learned and practiced safely before a qualified sanctum operator exists; advanced techniques may require supervision and a functioning sanctum. Exact costs depend on technique.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EH-Q07",
+          "question": "How should elemental exertion interact with energy, health and recovery?",
+          "proposed_answer": "Consume current energy/capacity and impose recovery; overexertion risks interruption or injury, not free repeated casting.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EH-Q08",
+          "question": "How should an affinity remain meaningful without preventing a person from pursuing another element?",
+          "proposed_answer": "Affinity accelerates or improves suitable development but training can unlock other forces; no permanent lock by default.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EH-Q09",
+          "question": "Which noncombat uses should elemental mastery support at the first playable stage?",
+          "proposed_answer": "Demonstrate Plant-assisted cultivation through one bounded human-dinosaur elemental partnership in the internal first playable (RE-Q02); ordinary farming remains viable. Water-assisted irrigation is optional test content; all eight forces retain equal long-term standing.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EH-Q10",
+          "question": "How do humans acquire, teach and retain elemental techniques?",
+          "proposed_answer": "Learn techniques via research, instruction and supervised practice; record knowledge at civilization level while proficiency remains individual.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        }
+      ]
+    },
+    {
+      "code": "ED",
+      "name": "Dinosaur elemental activation",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-04",
+      "questions": [
+        {
+          "id": "ED-Q01",
+          "question": "How does a human discover a dinosaur's dormant genetic compatibility?",
+          "proposed_answer": "Observe behavior and lineage clues, use appropriate study and safe supervised elemental assessment; report unknowns rather than assume compatibility from appearance.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ED-Q02",
+          "question": "What requirements must be met before a compatible human can activate a dinosaur's dormant potential?",
+          "proposed_answer": "Distinguish dormant inherited compatibility from activation and learned mastery. Initial awakening of each force requires dormant genetic compatibility, a suitable trained human, sufficient trust, safe condition and controlled training conditions; no natural wild activation or automatic mastery. Independent techniques require later training under ED-Q06.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ED-Q03",
+          "question": "Can one dinosaur have compatibility with several forces without having all of them activated?",
+          "proposed_answer": "Yes, store compatibility per force independently of activation and mastery; training time and safety limit actual awakened abilities.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ED-Q04",
+          "question": "What happens if a human attempts to activate an incompatible or insufficiently prepared dinosaur?",
+          "proposed_answer": "Prevent known incompatible attempts, explain missing requirements; uncertain assessments remain non-destructive, and unsafe overexertion can cause recoverable harm or worse under D12.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ED-Q05",
+          "question": "How does ongoing training improve control after the initial awakening?",
+          "proposed_answer": "Use supervised practice with increasing complexity and recovery; develop reliable technique-specific control separately from genetic compatibility.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ED-Q06",
+          "question": "Can an awakened dinosaur use an ability without its activating human nearby?",
+          "proposed_answer": "Allow a previously human-awakened, sufficiently trained dinosaur to perform only explicitly independent safe learned techniques without the activating human nearby, subject to condition, cost and context. Dormant compatibility alone grants no ability. Partner-dependent techniques require compatible trained human support and appropriate trust/coordination; no independent awakening.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ED-Q07",
+          "question": "How do changed partnerships affect activated abilities and their safe use?",
+          "proposed_answer": "Preserve awakening, learned state and bond history after partnership changes. Independently eligible learned techniques may continue within ED-Q06 safety limits; partner-dependent techniques suspend until a suitable compatible trained human establishes trust and verifies safe coordination. No automatic transfer of partner-dependent mastery or independent awakening.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ED-Q08",
+          "question": "Which visual, biological and behavioral changes accompany activation?",
+          "proposed_answer": "Use temporary readable active effects and fatigue/stress consequences; dormant or inactive animals retain ordinary appearance; permanent changes require separate approval.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ED-Q09",
+          "question": "How should elemental capacity, exertion and recovery differ by dinosaur species?",
+          "proposed_answer": "Base capacity and recovery on species anatomy, condition, compatibility and training; calibrate without assigning a universal best element or species.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ED-Q10",
+          "question": "How do inherited compatibility and acquired mastery remain distinct in descendants?",
+          "proposed_answer": "Offspring may inherit dormant compatibility, not activation, partner bonds or learned mastery; every awakening requires human participation.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        }
+      ]
+    },
+    {
+      "code": "ET",
+      "name": "Sanctums and elemental temples",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-04",
+      "questions": [
+        {
+          "id": "ET-Q01",
+          "question": "Can sanctums be built, discovered, restored or obtained through multiple approaches?",
+          "proposed_answer": "Allow construction, discovery and restoration under a shared facility lifecycle; first playable can construct a simple training sanctum.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ET-Q02",
+          "question": "Should each sanctum focus on one force or support several compatible forces?",
+          "proposed_answer": "Use one-force specialization per module with compatible multi-force complexes later; no inherent hierarchy or universal mandatory temple.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ET-Q03",
+          "question": "Which materials, terrain and human capabilities are required to establish a sanctum?",
+          "proposed_answer": "Require appropriate site, physical materials and construction capabilities to establish a sanctum; no qualified elemental operator is needed merely to build it. Active functions require a trained specialist who can qualify via EH-Q03/EH-Q06 foundational instruction and practice outside a functioning sanctum. Exact recipes and locations await tuning.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ET-Q04",
+          "question": "What functions do sanctums serve beyond training and awakening?",
+          "proposed_answer": "Support instruction, controlled practice, assessment and knowledge preservation; optional local environmental support only if costs and interactions are explicit.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ET-Q05",
+          "question": "Can sanctums be upgraded, relocated, damaged or abandoned?",
+          "proposed_answer": "Allow upgrade, repair, dismantle and abandonment; relocation means rebuilding or moving compatible modules with resource costs.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ET-Q06",
+          "question": "Which facilities and specialists are needed to activate or maintain sanctum functions?",
+          "proposed_answer": "Require compatible training space, tools/resources, safe access and qualified operators for active functions; passive structure alone gives no mastery. Foundational training outside a functioning sanctum can produce the first qualified operator, so advanced operation has no circular prerequisite.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ET-Q07",
+          "question": "How should sanctum placement influence surrounding colony activities or ecosystem conditions?",
+          "proposed_answer": "Placement affects access, environmental suitability and delivery; any area effect is bounded and explicit, not global free bonuses.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ET-Q08",
+          "question": "Are all eight forces accessible from a single starting colony, or does exploration matter?",
+          "proposed_answer": "All eight forces are potentially available through development; local resources and exploration influence paths, not permanent starting-colony exclusion.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ET-Q09",
+          "question": "How should sanctums support human–dinosaur training without becoming mandatory for every basic activity?",
+          "proposed_answer": "Offer safe advanced training and bonding support; ordinary agriculture, care and transport require no sanctum.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "ET-Q10",
+          "question": "What makes one sanctum's specialization valuable without establishing a hierarchy among the eight forces?",
+          "proposed_answer": "Use distinct activities, site constraints and opportunity costs; all forces remain equally legitimate, with no tiered god ranking.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        }
+      ]
+    },
+    {
+      "code": "EI",
+      "name": "Elemental abilities and interactions",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-04",
+      "questions": [
+        {
+          "id": "EI-Q01",
+          "question": "Which initial capabilities distinguish Fire, Water, Earth, Air, Metal, Plant, Light and Dark?",
+          "proposed_answer": "Fire heat/processing; Water hydration/flow; Earth shaping/support; Air movement/ventilation; Metal material shaping/reinforcement; Plant growth; Light illumination/revelation; Dark concealment/shade. Examples, not locked techniques.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EI-Q02",
+          "question": "How do the four approved thematic pairs interact mechanically without implying a moral or power hierarchy?",
+          "proposed_answer": "Keep Fire/Water, Earth/Air, Metal/Plant, Light/Dark thematic rather than moral or fixed counter hierarchies; resolve interactions by physical/contextual effect.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EI-Q03",
+          "question": "Which combinations create new effects and which merely amplify or interfere with existing effects?",
+          "proposed_answer": "Permit complementary effects (e.g. Water and Plant irrigation/growth) and interference (e.g. Water cooling Fire); novel outcomes require explicit compatible rules, not every pair a new spell.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EI-Q04",
+          "question": "Should combinations require simultaneous coordinated use, prepared equipment or learned techniques?",
+          "proposed_answer": "Use coordinated compatible techniques, timing or prepared equipment where necessary; discoverable combinations do not require arbitrary named recipes for simple effects.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EI-Q05",
+          "question": "How should incompatible or opposing effects resolve when they meet?",
+          "proposed_answer": "Resolve opposing effects by magnitude, duration, environment and compatible mechanics; cancellation is contextual, not automatic rock-paper-scissors.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EI-Q06",
+          "question": "What prevents elemental abilities from replacing ordinary farming, crafting, medicine and logistics?",
+          "proposed_answer": "Require labor, inputs, equipment, expertise and recovery; elements modify or enable tasks but never create unlimited resources or replace all professions.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EI-Q07",
+          "question": "Which environmental conditions strengthen, weaken or redirect elemental effects?",
+          "proposed_answer": "Use relevant moisture, terrain, wind, illumination and material context; show known effects, test bounds, avoid blanket biome buffs.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EI-Q08",
+          "question": "Can elemental effects alter terrain or ecosystems persistently, and what recovery options exist?",
+          "proposed_answer": "Allow bounded persistent changes such as irrigation or vegetation recovery; material/energy costs, ecological consequences and restoration remain real.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EI-Q09",
+          "question": "How are discovered combinations taught, recorded and reproduced?",
+          "proposed_answer": "Record discoveries and prerequisites, teach knowledge, train each practitioner and reproduce only when compatibility/conditions hold.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        },
+        {
+          "id": "EI-Q10",
+          "question": "What limits prevent chained elemental effects from producing unlimited resources or power?",
+          "proposed_answer": "Conserve resource quantities, impose energy/time/input costs and prevent recursive amplification or free self-sustaining loops.",
+          "status": "proposed",
+          "master_policy": "MD-04"
+        }
+      ]
+    },
+    {
+      "code": "CB",
+      "name": "Colony construction and settlement design",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-05",
+      "questions": [
+        {
+          "id": "CB-Q01",
+          "question": "Which structures are necessary for the first playable settlement?",
+          "proposed_answer": "Follow RE-Q02: shelter, storage, food plot, water source/collection, workshop, dinosaur pen and simple Plant training sanctum are mandatory slice structures. A defense barrier is optional encounter-test content.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "CB-Q02",
+          "question": "Should buildings be assembled from interchangeable modules, standardized footprints or a hybrid?",
+          "proposed_answer": "Use compatible standardized foundations/footprints with modular walls, entrances and functional additions; preserve approved Art Direction Revision 2 and all MP-01–MP-20 standards, including applicable geometry and construction/asset-family rules, rather than redesign.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "CB-Q03",
+          "question": "How should building placement use the approved terrain, elevation and edge standards without reopening them?",
+          "proposed_answer": "Apply approved Art Direction Revision 2 and all MP-01–MP-20 standards, including frozen terrain geometry, compatible edges, elevation, vegetation placement and sprite layering; resolve unsupported sites by validation, not new art rules.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "CB-Q04",
+          "question": "What makes a construction site eligible: terrain, resources, access, worker capabilities and other conditions?",
+          "proposed_answer": "Require stable compatible terrain, clear footprint/access, physical inputs, suitable worker/equipment and no unsafe conflicts; show missing conditions.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "CB-Q05",
+          "question": "Can players expand, repair, dismantle and repurpose existing structures?",
+          "proposed_answer": "Allow extension, repair, repurpose and dismantle through shared activities with time, materials, salvage and capacity checks.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "CB-Q06",
+          "question": "How do paths, entrances and dinosaur-sized access influence settlement design?",
+          "proposed_answer": "Use approved path geometry and clearance, size-appropriate entrances and delivery access; avoid routes through incompatible structures or terrain.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "CB-Q07",
+          "question": "Which buildings require specialized operating staff rather than functioning passively?",
+          "proposed_answer": "Workshops and active sanctum/medical functions need qualified operators; storage and shelter provide passive capacity with maintenance.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "CB-Q08",
+          "question": "How should housing, pens, storage and workshops handle capacity and overcrowding?",
+          "proposed_answer": "Expose actual capacity, access and occupancy; overcrowding constrains assignments or well-being and creates understandable demand for expansion.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "CB-Q09",
+          "question": "How should structural damage, maintenance and environmental exposure affect buildings?",
+          "proposed_answer": "Use durability/condition and environment-specific wear with periodic repair; severe damage can interrupt function or collapse, with warnings where possible.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "CB-Q10",
+          "question": "Can the player save or reuse construction layouts without bypassing physical resource requirements?",
+          "proposed_answer": "Allow reusable layout blueprints using compatible modules; construction still requires eligible terrain, actual deliveries, labor and time.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        }
+      ]
+    },
+    {
+      "code": "RC",
+      "name": "Resources, crafting and equipment",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-05",
+      "questions": [
+        {
+          "id": "RC-Q01",
+          "question": "Which resource families are needed for the initial economy?",
+          "proposed_answer": "Follow RE-Q02: plant food, water, wood, stone, fiber and basic crafted tools are mandatory slice resources/items. Meat and hide are optional hunting/test inputs. Metal and broader materials follow later; ordinary non-elemental farming remains viable.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "RC-Q02",
+          "question": "How should resource quality, weight, volume, spoilage and durability apply only where meaningful?",
+          "proposed_answer": "Apply weight/volume to physical logistics, quality to relevant work/food, spoilage to perishables and durability to equipment; omit irrelevant meters.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "RC-Q03",
+          "question": "How should extraction affect finite deposits, renewable resources and surrounding ecology?",
+          "proposed_answer": "Finite deposits deplete, renewable stocks regenerate under ecological limits; extraction may disturb habitat and require restoration.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "RC-Q04",
+          "question": "Which transformations require recipes and which allow player-created compatible input combinations?",
+          "proposed_answer": "Use explicit valid transformations and material classes; allow compatible substitutions and player-built production chains, not arbitrary input-to-output magic.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "RC-Q05",
+          "question": "How should tools, clothing, weapons, armor and dinosaur equipment be crafted and repaired?",
+          "proposed_answer": "Craft through compatible tools, materials, skills and workshops; repair through the same activity lifecycle with spare materials and time.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "RC-Q06",
+          "question": "Should equipment quality depend on materials, skill, conditions or several factors?",
+          "proposed_answer": "Quality derives from material suitability, skill, equipment and conditions; cap benefits by task needs and balance costs.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "RC-Q07",
+          "question": "How should equipment slots and attachments restrict physically incompatible items?",
+          "proposed_answer": "Use physical fit, body plan, attachment, handedness where relevant and load restrictions; show compatibility before assignment.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "RC-Q08",
+          "question": "What should happen to resources and equipment when items break, decay or are dismantled?",
+          "proposed_answer": "Consume broken/decayed goods, recover bounded salvage on dismantle where plausible; no duplication on cancellation or recycling.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "RC-Q09",
+          "question": "How should shortages be communicated and alternative materials discovered?",
+          "proposed_answer": "Show missing quantities/location, known alternatives and route blockers; discover substitutes through knowledge and experimentation.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "RC-Q10",
+          "question": "What economic limits prevent self-sustaining production loops from creating resources without inputs?",
+          "proposed_answer": "Require finite inputs, labor/time and losses or constraints where meaningful; audit mass/resource accounting including elemental effects.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        }
+      ]
+    },
+    {
+      "code": "LG",
+      "name": "Logistics, automation and activity scheduling",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-05",
+      "questions": [
+        {
+          "id": "LG-Q01",
+          "question": "How should players establish resource priorities and minimum reserves?",
+          "proposed_answer": "Set colony-wide and department-level priority bands and minimum reserves by resource; emergency essentials outrank discretionary production.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "LG-Q02",
+          "question": "Which storage restrictions and delivery destinations can the player configure?",
+          "proposed_answer": "Allow storage filters by resource class, capacity, preservation and destination priority; avoid per-item micromanagement.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "LG-Q03",
+          "question": "How are transport tasks matched to available humans, dinosaurs, equipment and routes?",
+          "proposed_answer": "Match task needs to compatible workers, payload, tools, route accessibility, availability and policy; prefer efficient safe choices.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "LG-Q04",
+          "question": "How should tasks reserve resources and workers without causing deadlocks or duplicate allocations?",
+          "proposed_answer": "Use bounded reservations with clear ownership, expiry/release and conflict resolution; no duplicate allocations. Detect circular waits or prolonged lack of progress, safely release or replan contested reservations, and mark unresolved tasks blocked with actionable reasons. No indefinite silent lock; exact scheduling mechanism is deferred to architecture.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "LG-Q05",
+          "question": "What should autonomous workers do when a route, destination or resource becomes unavailable?",
+          "proposed_answer": "Replan using valid alternatives, return/hold cargo safely, mark blocked if none and notify with cause; no teleportation.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "LG-Q06",
+          "question": "How should competing personal needs, emergencies and departmental assignments be prioritized?",
+          "proposed_answer": "Prioritize safety and critical needs, then emergencies and player policies; ordinary work yields at safe boundaries. Apply LG-Q04 conflict resolution to competing allocations, including safe release/replanning or a visible blocked state; override never bypasses essential restrictions.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "LG-Q07",
+          "question": "Which recurring production rules can players configure without writing scripts?",
+          "proposed_answer": "Support target stock, minimum reserve, repeat orders, schedules and role priorities via readable controls; no scripts required.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "LG-Q08",
+          "question": "How should the interface expose bottlenecks, stalled tasks and reasons for failed automation?",
+          "proposed_answer": "Display source/destination, reservation, wait reason, capacity bottleneck and actionable alternatives; aggregate repeated alerts.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "LG-Q09",
+          "question": "Can the player create reusable teams, policies or work orders across departments?",
+          "proposed_answer": "Allow reusable team templates and policy/work-order presets; actual people, items and locations must be revalidated when applied.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        },
+        {
+          "id": "LG-Q10",
+          "question": "What should happen to in-progress activities when players pause, cancel or change priorities?",
+          "proposed_answer": "Pause freezes progress and reservation time in simulation time; cancellation releases reservations and accounts for consumed/held inputs. Changed priorities replan at safe points without duplicated outputs. Detect stalled or conflicting reservations under LG-Q04; safely release/replan or show a blocked reason.",
+          "status": "proposed",
+          "master_policy": "MD-05"
+        }
+      ]
+    },
+    {
+      "code": "EC",
+      "name": "Living ecosystems and biomes",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-06",
+      "questions": [
+        {
+          "id": "EC-Q01",
+          "question": "Which initial biomes provide meaningfully different gameplay rather than only visual variation?",
+          "proposed_answer": "Start with temperate grassland and woodland/river transition; later drylands, wetlands and uplands when they add distinct resources, travel and wildlife.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EC-Q02",
+          "question": "How should predator–prey relationships and vegetation regeneration influence resource availability?",
+          "proposed_answer": "Simulate bounded prey/predator demand and vegetation regrowth; resource use alters local abundance and survival.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EC-Q03",
+          "question": "Should wild populations reproduce, migrate and compete for habitat under shared ecological rules?",
+          "proposed_answer": "Yes, model reproduction, migration, habitat capacity and competition at adaptive detail; preserve significant identities and populations.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EC-Q04",
+          "question": "How do weather, seasons and day–night cycles affect food, movement and animal behavior?",
+          "proposed_answer": "Use day/night visibility/rest, seasonal availability and weather effects on movement, growth and animal activity; calibrate manageable cycles.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EC-Q05",
+          "question": "What limits apply to hunting, land clearing and resource extraction before ecological damage occurs?",
+          "proposed_answer": "Extraction reduces finite or renewable stock; habitat thresholds and replenishment constrain overuse, with visible warnings and persistent effects.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EC-Q06",
+          "question": "Can players restore habitats, protect species and encourage sustainable populations?",
+          "proposed_answer": "Allow planting, managed harvest, protected habitat and restoration via existing activities; recovery takes time/resources and cannot restore extinct individuals.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EC-Q07",
+          "question": "How should environmental hazards vary across biomes without relying on arbitrary random punishment?",
+          "proposed_answer": "Use biome-specific hazards such as flood, drought, heat or predators with detectable conditions; uncertainty remains but no arbitrary punishment.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EC-Q08",
+          "question": "Which ecological changes should persist across simulation detail levels?",
+          "proposed_answer": "Persist population trends, depleted deposits, habitat condition, major migrations, changed terrain and significant events across detail transitions. Reconcile resource and population accounting and apply each committed ecological consequence once, without duplicating or silently discarding stock, individuals or outcomes.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EC-Q09",
+          "question": "Can elemental activity reshape local ecosystems, and what prevents irreversible accidental imbalance?",
+          "proposed_answer": "Bound elemental changes by inputs, local conditions and recovery; preview known risks and preserve persistent effects rather than blanket reset.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EC-Q10",
+          "question": "How should ecosystem information become known through observation and scouting?",
+          "proposed_answer": "Use scouting, observation, reports and encyclopedia records; distinguish known, estimated and stale ecological information.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        }
+      ]
+    },
+    {
+      "code": "WX",
+      "name": "World generation, territories and scouting",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-06",
+      "questions": [
+        {
+          "id": "WX-Q01",
+          "question": "Should the world be generated from a seed, authored regions or a hybrid?",
+          "proposed_answer": "Use seeded procedural generation constrained by authored biome/terrain rules and points of interest; first playable may use a fixed test seed.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "WX-Q02",
+          "question": "How large should the initially explorable world be relative to the home colony?",
+          "proposed_answer": "Start with one colony map and a small connected set of neighboring territories; larger worlds follow performance and gameplay evidence.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "WX-Q03",
+          "question": "What makes a territory distinct: ecology, resources, inhabitants, terrain or elemental conditions?",
+          "proposed_answer": "Differentiate territories through terrain, access, resources, species, inhabitants and conditions; not merely visual palettes.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "WX-Q04",
+          "question": "How do territories become discovered, mapped and updated over time?",
+          "proposed_answer": "Scout via expeditions, observe and record route/territory findings with timestamps; repeated visits update information.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "WX-Q05",
+          "question": "How should fog of war distinguish unexplored, previously observed and currently visible information?",
+          "proposed_answer": "Distinguish unexplored, last observed and currently visible; retain old knowledge with staleness labels rather than omniscience.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "WX-Q06",
+          "question": "Can players claim, settle or lose territories, and what does ownership mean?",
+          "proposed_answer": "Allow settlement/control only through sustained access, infrastructure and relevant relationships; claims can be lost through abandonment or conflict; multi-settlement scope deferred.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "WX-Q07",
+          "question": "Which geographic barriers require special transport, technology or elemental capabilities?",
+          "proposed_answer": "Use rivers, steep elevation, dense vegetation and difficult terrain to require suitable routes or transport; special traversal later, no need for flight initially.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "WX-Q08",
+          "question": "How should scouting reports communicate uncertainty and outdated information?",
+          "proposed_answer": "Report observed facts, estimates and observation date; unknowns remain explicit and decisions may request fresh scouting.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "WX-Q09",
+          "question": "Which significant individuals, populations and historical events must persist when simulation detail changes?",
+          "proposed_answer": "Preserve named/important individuals, ancestry, settlement IDs, populations, resource stocks, task/reservation ownership and significant outcomes; aggregate only nonessential detail consistently. On detail transitions reconcile state and committed consequences once: no duplicate resources or individuals, lost reservations, or replayed outcomes.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "WX-Q10",
+          "question": "How should players revisit known locations without resetting their previous discoveries or consequences?",
+          "proposed_answer": "Load persistent state, apply elapsed active-play changes once and restore recorded discoveries; no reroll or offline catch-up. Reconcile resources, important identities and outstanding task/reservation state without repeating completed consequences or losing pending work.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        }
+      ]
+    },
+    {
+      "code": "EX",
+      "name": "Expeditions and remote activities",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-06",
+      "questions": [
+        {
+          "id": "EX-Q01",
+          "question": "Which expedition purposes are essential: scouting, taming, hunting, trade, rescue or combat?",
+          "proposed_answer": "Prototype scouting and taming with collection/return logistics; hunting and rescue follow shared encounters, trade/combat expand after core validation.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EX-Q02",
+          "question": "How should players choose expedition participants, supplies, equipment and destinations?",
+          "proposed_answer": "Select objective, destination, eligible team, supplies and equipment; show requirements, route risk and expected travel with uncertainty.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EX-Q03",
+          "question": "Should expeditions be directly controlled, autonomously simulated or switch between the two?",
+          "proposed_answer": "Use autonomous route/encounter simulation with player decisions or direct control at relevant encounters; no mandatory full-world realtime rendering.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EX-Q04",
+          "question": "How should travel time, route conditions and supply consumption be determined?",
+          "proposed_answer": "Compute travel from distance, mobility, route conditions, load and time; consume actual supplies with reserves and warnings.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EX-Q05",
+          "question": "What meaningful decisions should arise during remote encounters?",
+          "proposed_answer": "Offer continue, investigate, approach/tame, avoid, retreat or assist based on situation and capabilities; meaningful costs and uncertainty.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EX-Q06",
+          "question": "When can players recall, redirect or reinforce an expedition?",
+          "proposed_answer": "Allow recall/redirect when communication or decision context permits; reinforcements travel physically and require supplies; no instant teleport.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EX-Q07",
+          "question": "How should injuries, lost supplies and stranded participants be handled?",
+          "proposed_answer": "Use shared needs/injury/recovery, rationing, shelter and rescue tasks; stranded parties persist and may be lost if not rescued.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EX-Q08",
+          "question": "How do discovered dinosaurs and collected resources return to the home colony?",
+          "proposed_answer": "Return via viable route with cargo capacity and animal handling/food needs; update physical colony inventory only on delivery.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EX-Q09",
+          "question": "Can expeditions establish outposts or camps, and what additional scope would that require?",
+          "proposed_answer": "Allow temporary camps as later lightweight shelters; persistent outposts/multiple settlements deferred until single-colony loop is proven.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "EX-Q10",
+          "question": "How should the home colony continue operating while the player focuses on a remote activity?",
+          "proposed_answer": "Home colony continues autonomous operation at relevant detail and shared time; critical alerts may pause globally; no offline progression.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        }
+      ]
+    },
+    {
+      "code": "FA",
+      "name": "AI civilizations, diplomacy and conflict",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-06",
+      "questions": [
+        {
+          "id": "FA-Q01",
+          "question": "How many independently developing civilizations should a typical world contain?",
+          "proposed_answer": "The internal first playable includes one independently developing neighboring settlement at minimal headless detail (RE-Q02); direct diplomacy, raids and extensive interaction are deferred. Later scale to several civilizations based on performance, not a fixed final count.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "FA-Q02",
+          "question": "Should AI civilizations use the same capability and resource rules at appropriate simulation detail?",
+          "proposed_answer": "Yes, apply equivalent capability, economy, needs and progression constraints at adaptive detail; AI receives no unexplained free resources or powers. Detail changes conserve accounted resources and population identities at the relevant granularity and preserve reservations and already-committed outcomes exactly once.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "FA-Q03",
+          "question": "What distinct cultural, economic or ecological priorities make settlements behave differently?",
+          "proposed_answer": "Use differing geography, available resources, professions, settlement goals and trade preferences; avoid stereotyping or elaborate mandatory lore.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "FA-Q04",
+          "question": "How do AI settlements acquire knowledge, dinosaurs and elemental capabilities over time?",
+          "proposed_answer": "Develop via work, research, taming, training and sanctums under comparable requirements; aggregate ordinary work but preserve notable outcomes.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "FA-Q05",
+          "question": "What determines relationships, hostility, alliances and willingness to trade?",
+          "proposed_answer": "Use observed interactions, agreements, resource need, security and conflicting claims; allow trust changes and neutral relations rather than fixed hostility.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "FA-Q06",
+          "question": "How should negotiation and trade work without requiring an extensive narrative dialogue system?",
+          "proposed_answer": "Use compact offers/requests, exchange terms, agreements and consequences, with clear reasons; no need for sprawling scripted dialogue trees.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "FA-Q07",
+          "question": "Can settlements migrate, decline, merge or disappear through understandable causes?",
+          "proposed_answer": "Yes, settlements may move, decline, combine or disappear through resource pressure, ecology, choices or conflict; maintain historical records.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "FA-Q08",
+          "question": "Which actions should allow recruitment, asylum or peaceful integration of outsiders?",
+          "proposed_answer": "Allow voluntary recruitment, refuge and peaceful relocation with capacity, diplomacy and integration checks; no forced recruitment.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "FA-Q09",
+          "question": "How should hostile factions decide when to raid or withdraw without targeting the player arbitrarily?",
+          "proposed_answer": "Assess needs, risk, distance, strength, supply and relationships; raids require feasible logistics and withdrawal when objectives/risk change.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        },
+        {
+          "id": "FA-Q10",
+          "question": "What information about foreign civilizations should be available before diplomatic or military decisions?",
+          "proposed_answer": "Show known location, relationship, trade offers, observed strength and timestamped estimates; scouting resolves uncertainties.",
+          "status": "proposed",
+          "master_policy": "MD-06"
+        }
+      ]
+    },
+    {
+      "code": "CO",
+      "name": "Combat and colony defense",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-07",
+      "questions": [
+        {
+          "id": "CO-Q01",
+          "question": "Should combat emphasize tactical direct control, autonomous behavior or a hybrid consistent with D06?",
+          "proposed_answer": "Use hybrid tactical commands and autonomous execution under configurable priorities, with pause, direct overrides and safe retreat.",
+          "status": "proposed",
+          "master_policy": "MD-07"
+        },
+        {
+          "id": "CO-Q02",
+          "question": "How do physical attributes, learned skills, anatomy, equipment and elemental abilities contribute to combat?",
+          "proposed_answer": "Check anatomy, skill and equipment eligibility; layer attributes, technique, condition, terrain, relationships and elemental effects for effectiveness.",
+          "status": "proposed",
+          "master_policy": "MD-07"
+        },
+        {
+          "id": "CO-Q03",
+          "question": "Which attack, defense, movement and support capabilities are necessary for the initial combat system?",
+          "proposed_answer": "For an optional RE-Q02 combat encounter test, prototype move, attack, defend, guard, retreat and simple support; melee, limited ranged and dinosaur natural attacks precede advanced tactics. Full combat breadth is not a mandatory internal first-playable gate.",
+          "status": "proposed",
+          "master_policy": "MD-07"
+        },
+        {
+          "id": "CO-Q04",
+          "question": "How should terrain, range, line of sight and dinosaur size affect engagements?",
+          "proposed_answer": "Use range, line of sight, access, clearance, elevation and terrain modifiers according to approved geometry; large bodies have reach and maneuver limits.",
+          "status": "proposed",
+          "master_policy": "MD-07"
+        },
+        {
+          "id": "CO-Q05",
+          "question": "How do formations, mounted combat and coordinated human–dinosaur teams work?",
+          "proposed_answer": "Use simple group positioning and coordinated roles first; mounted actions require suitable anatomy, fitted gear, rider training and trust; advanced formations later.",
+          "status": "proposed",
+          "master_policy": "MD-07"
+        },
+        {
+          "id": "CO-Q06",
+          "question": "What should determine retreat, surrender, morale and loss of control?",
+          "proposed_answer": "Use condition, danger, morale/stress and player orders; units may retreat from untenable threats; surrender handled contextually later.",
+          "status": "proposed",
+          "master_policy": "MD-07"
+        },
+        {
+          "id": "CO-Q07",
+          "question": "How should defensive structures interact with mobile defenders and resource logistics?",
+          "proposed_answer": "Barriers and gates influence access and protection; defenders require supplies, maintenance, staffing and viable routes, not automatic unlimited firepower.",
+          "status": "proposed",
+          "master_policy": "MD-07"
+        },
+        {
+          "id": "CO-Q08",
+          "question": "What distinguishes defensive combat, hunting and encounters without duplicating their underlying mechanics?",
+          "proposed_answer": "Share targeting, movement, damage, threat and recovery; hunting emphasizes prey and yield, defense objectives and safety, encounters context and choices.",
+          "status": "proposed",
+          "master_policy": "MD-07"
+        },
+        {
+          "id": "CO-Q09",
+          "question": "How should combat injuries, deaths, recovery and captured individuals be resolved?",
+          "proposed_answer": "Apply shared health and recovery; death permanent within ongoing simulation. Captured people are not forced labor; any later captivity mechanics require separate design review.",
+          "status": "proposed",
+          "master_policy": "MD-07"
+        },
+        {
+          "id": "CO-Q10",
+          "question": "What prevents a single dominant species or elemental combination from trivializing defense?",
+          "proposed_answer": "Use role trade-offs, terrain, resource/energy costs, counters based on effects and enemy adaptation; test dominant strategies without universal elemental hierarchy.",
+          "status": "proposed",
+          "master_policy": "MD-07"
+        }
+      ]
+    },
+    {
+      "code": "PR",
+      "name": "Civilization progression and knowledge",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-08",
+      "questions": [
+        {
+          "id": "PR-Q01",
+          "question": "How should the three approved human, dinosaur and ecosystem progression trees be organized?",
+          "proposed_answer": "Organize human development, dinosaur evolution/development and ecosystem mastery as distinct branching capability trees; no literal instant species transformation implied.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "PR-Q02",
+          "question": "What are meaningful dependencies between those trees without creating mandatory linear progression?",
+          "proposed_answer": "Use cross-tree prerequisites where functionally meaningful (e.g. husbandry plus habitat knowledge); provide alternate paths and no mandatory fixed tree order.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "PR-Q03",
+          "question": "What unlocks should require accumulated knowledge, practical achievements, resources or infrastructure?",
+          "proposed_answer": "Require appropriate combinations of discoveries, demonstrated practice, resources and infrastructure; make requirements visible when known.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "PR-Q04",
+          "question": "Should civilization advancement use shared knowledge, research activities, milestones or a combination?",
+          "proposed_answer": "Combine shared recorded knowledge, practical research tasks and milestone unlocks; avoid a generic XP-only global tech system.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "PR-Q05",
+          "question": "How should knowledge be discovered, recorded, taught and potentially lost?",
+          "proposed_answer": "Discover by observation, experimentation and study; preserve knowledge in records and teaching. Only genuinely unrecorded knowledge may be lost with its holders.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "PR-Q06",
+          "question": "Which essential information must always remain visible regardless of discovery progress?",
+          "proposed_answer": "Always show current essential needs, hazards, available resources, known eligibility, blocked task reasons and actionable safety warnings.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "PR-Q07",
+          "question": "How should advanced discoveries become usable by ordinary individuals without granting automatic mastery?",
+          "proposed_answer": "Distribute recorded techniques through teaching and access; individuals still need practical training and suitable capabilities.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "PR-Q08",
+          "question": "Can players pursue different progression paths without permanently blocking basic survival capabilities?",
+          "proposed_answer": "Yes, basic survival remains achievable through ordinary methods; advanced paths can have contextual costs but should not permanently block essentials.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "PR-Q09",
+          "question": "What distinguishes civilization advancement from individual skill mastery and inherited traits?",
+          "proposed_answer": "Civilization unlocks shared knowledge/infrastructure, individual mastery reflects learned practice, inherited traits are biological potential; keep identities and progress separate.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "PR-Q10",
+          "question": "How should the player identify meaningful next goals without being forced through a single prescribed route?",
+          "proposed_answer": "Offer contextual goals, visible bottlenecks, optional milestone suggestions and encyclopedia leads; player chooses priorities.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        }
+      ]
+    },
+    {
+      "code": "CL",
+      "name": "Collection, history and replayability",
+      "source_stage": "Gameplay",
+      "master_policy": "MD-08",
+      "questions": [
+        {
+          "id": "CL-Q01",
+          "question": "Which discoveries belong in the living encyclopedia: species, traits, techniques, environments or other records?",
+          "proposed_answer": "Record species, traits, bloodlines, individuals of interest, techniques, materials, biomes, combinations and significant discoveries; avoid duplicating management UI.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "CL-Q02",
+          "question": "Should collection track encountered, studied, tamed, bred and mastered states separately?",
+          "proposed_answer": "Track separate meaningful states for encountered, studied, tamed, bred and mastered where applicable; not every record requires every state.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "CL-Q03",
+          "question": "How should rare individuals and traits be celebrated without introducing artificial rarity tiers by default?",
+          "proposed_answer": "Highlight genuinely unusual traits, achievements or combinations and explain why; no arbitrary color-tier loot labels or blockchain.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "CL-Q04",
+          "question": "What historical records should preserve deceased individuals, lost bloodlines and achievements?",
+          "proposed_answer": "Preserve names/IDs, ancestry, notable achievements, causes of loss where known and key events; summarize routine history and retain important records.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "CL-Q05",
+          "question": "How should players compare individuals and identify useful combinations while preserving progressive knowledge?",
+          "proposed_answer": "Allow side-by-side comparisons of known attributes, capabilities and condition with unknown/estimated markers; no revealing hidden genetics via sorting.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "CL-Q06",
+          "question": "Should the game have a victory condition, open-ended play or optional milestone objectives?",
+          "proposed_answer": "Use open-ended play with optional milestones and scenario objectives; no compulsory victory or scripted campaign.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "CL-Q07",
+          "question": "What makes a new playthrough meaningfully different beyond random starting statistics?",
+          "proposed_answer": "Vary terrain, resources, ecology, individual traits, neighbors and emergent events via seed and choices; retain consistent rules.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "CL-Q08",
+          "question": "Should custom seeds, scenarios or starting conditions be available in the first release?",
+          "proposed_answer": "Internal first playable may use a fixed test seed. Consider seed selection and a curated starter scenario for a later distributable build/public release once generator reliability is verified; advanced custom scenario editor deferred, no public release commitment.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "CL-Q09",
+          "question": "What should happen after colony collapse: end the run, continue with survivors or offer a new settlement?",
+          "proposed_answer": "If viable survivors remain, allow rebuilding or relocation where scope supports it; otherwise end run with history and restart/load options; no automatic resurrection.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        },
+        {
+          "id": "CL-Q10",
+          "question": "How much explicit narrative is useful while preserving the simulation-first product vision?",
+          "proposed_answer": "Use sparse contextual event summaries, discovered history and emergent stories; no large mythology or mandatory narrative campaign.",
+          "status": "proposed",
+          "master_policy": "MD-08"
+        }
+      ]
+    },
+    {
+      "code": "TM",
+      "name": "Time, difficulty and consequences",
+      "source_stage": "Detail",
+      "master_policy": "MD-09",
+      "questions": [
+        {
+          "id": "TM-Q01",
+          "question": "What in-game calendar and time compression make both daily work and generations enjoyable?",
+          "proposed_answer": "Use compressed continuous days with day/night and later seasons, tuned so daily tasks are observable and generations achievable; exact ratios await tests.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "TM-Q02",
+          "question": "Which acceleration speeds should be available subject to actual simulation performance?",
+          "proposed_answer": "Prototype pause, 1x, 2x and a faster tested speed; expose 5x/10x only if simulation remains correct and responsive.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "TM-Q03",
+          "question": "Which events should automatically pause or slow time, and which settings are configurable?",
+          "proposed_answer": "Default critical alerts for attacks, severe health, critical supplies and high-risk encounters; allow configurable discovery, births, returns and completion pauses.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "TM-Q04",
+          "question": "How should difficulty adjust pressure, hazards and recovery without replacing shared mechanics?",
+          "proposed_answer": "Adjust scarcity, hazard pressure, aggression, recovery demands and warning windows; retain common rules, no artificial difficulty-only mechanics.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "TM-Q05",
+          "question": "Should difficulty be changeable during a playthrough, and what effects should that have?",
+          "proposed_answer": "Allow difficulty adjustments for ordinary saves, record changes in history; optional challenge rules may lock settings only if separately approved.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "TM-Q06",
+          "question": "What warnings should precede avoidable irreversible losses?",
+          "proposed_answer": "Give clear warning of avoidable starvation, unsafe tasks, severe injury, habitat depletion and supply exhaustion when detectable; pause if configured.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "TM-Q07",
+          "question": "Which consequences are recoverable, permanent or dependent on severity and circumstances?",
+          "proposed_answer": "Temporary needs and damage may recover; death and extinction are permanent in ongoing state; disability, relationships and ecological damage depend on severity.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "TM-Q08",
+          "question": "Should saving and reloading be unrestricted, or should optional challenge settings limit it?",
+          "proposed_answer": "Allow ordinary manual save/load and autosave; optional restricted-save challenges are later decisions, not default.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "TM-Q09",
+          "question": "How should unexpected events remain understandable and fair without eliminating uncertainty?",
+          "proposed_answer": "Use seeded/contextual risks with understandable causes, visible estimates and post-event explanations; do not guarantee every danger is predictable.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "TM-Q10",
+          "question": "How should a player safely step away during an active session while preserving the approved no-offline rule?",
+          "proposed_answer": "Provide immediate pause and save/quit; no simulation advance while paused or closed; no background catch-up when resuming.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        }
+      ]
+    },
+    {
+      "code": "UX",
+      "name": "Player controls, interface and accessibility",
+      "source_stage": "Experience",
+      "master_policy": "MD-09",
+      "questions": [
+        {
+          "id": "UX-Q01",
+          "question": "What default camera movement, zoom and selection controls best suit an isometric desktop game?",
+          "proposed_answer": "Prototype pan by keys/mouse drag, scroll zoom, click selection, pause/speed shortcuts and optional edge pan; remappable and consistent with isometric camera.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "UX-Q02",
+          "question": "How should players select and inspect individuals, buildings, teams and territories?",
+          "proposed_answer": "Use click/box selection and inspector, team roster and world map; distinguish individual, structure and territory selections with clear context.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "UX-Q03",
+          "question": "Which information belongs in immediate overlays versus detailed management screens?",
+          "proposed_answer": "Show essential needs, resources, alerts, active selection and time in immediate UI; detailed genealogy, skills and logistics in contextual screens.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "UX-Q04",
+          "question": "How should colony alerts be prioritized, grouped and dismissed?",
+          "proposed_answer": "Prioritize safety/critical shortages, aggregate repeats, provide actionable links and dismiss/snooze controls without hiding unresolved critical risks.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "UX-Q05",
+          "question": "What should a player see when an activity cannot begin or is progressing inefficiently?",
+          "proposed_answer": "Explain the exact missing requirement, blocked route, reservation or limiting factor; suggest eligible alternatives rather than generic error.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "UX-Q06",
+          "question": "How should the player navigate between colony management, world map and active expeditions?",
+          "proposed_answer": "Use persistent colony overview, map navigation and expedition roster; keep shared simulation/time controls and clear return path.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "UX-Q07",
+          "question": "What tutorial approach teaches reusable mechanics without overwhelming new players?",
+          "proposed_answer": "Teach a short guided survival/hauling/taming loop with contextual prompts, optional help and skip/revisit; introduce systems progressively.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "UX-Q08",
+          "question": "Which input remapping, text scaling, contrast and color-independent indicators should be supported?",
+          "proposed_answer": "Support keyboard navigation/remapping, scalable text/UI, sufficient contrast, shape/text cues beyond color and accessible focus where feasible.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "UX-Q09",
+          "question": "Which motion, flashing effects, audio cues and pause accessibility settings are required?",
+          "proposed_answer": "Offer reduced motion/flashing, independent volume/cue controls, visual alert equivalents and easy pause; verify controls in playtests.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        },
+        {
+          "id": "UX-Q10",
+          "question": "What localization and readable terminology requirements should shape interface design from the start?",
+          "proposed_answer": "Use externalizable strings, consistent terminology, flexible layouts and readable fonts; initial language English, further localization as separate scope.",
+          "status": "proposed",
+          "master_policy": "MD-09"
+        }
+      ]
+    },
+    {
+      "code": "AR",
+      "name": "Visual production and audio",
+      "source_stage": "Production",
+      "master_policy": "MD-10",
+      "questions": [
+        {
+          "id": "AR-Q01",
+          "question": "Which initial asset families are required for a representative playable vertical slice?",
+          "proposed_answer": "For mandatory RE-Q02 content include approved terrain/edges, vegetation/resources, modular humans and Triceratops, shelter/storage/plot/water collection/workshop/pen/training sanctum, tools, UI icons and limited Plant/condition effects. Optional test assets follow only approved slice needs. Preserve Art Direction Revision 2, original concept board and MP-01–MP-20.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "AR-Q02",
+          "question": "Which unresolved art deliverables remain after the frozen terrain and asset-family planning standards are reviewed?",
+          "proposed_answer": "Compare planned asset inventory against all twenty frozen mechanical art planning standards MP-01–MP-20, Art Direction Revision 2 and the original approved concept board; only unresolved deliverables are proposed, not reauthoring frozen geometry or visual direction.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "AR-Q03",
+          "question": "What minimum animation set is necessary for each initial human and dinosaur activity family?",
+          "proposed_answer": "Prioritize idle, walk, work/haul, interact, rest and hurt/defeat where applicable; attack and mount animation only for RE-Q02 optional slice-supported actions. Preserve the approved directions and applicable animation/asset-family standards within MP-01–MP-20.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "AR-Q04",
+          "question": "How should modular art quality be assessed across approved sprite geometry, layers and movement directions?",
+          "proposed_answer": "Review silhouettes, pivots/anchors, occlusion, consistent scale/palette, seam compatibility and animation continuity across approved layers/directions at target zoom against Art Direction Revision 2 and all applicable MP-01–MP-20 standards; no replacement geometry or animation rules.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "AR-Q05",
+          "question": "Which effects communicate elemental activity, injury, selection and resource flow without obscuring readability?",
+          "proposed_answer": "Use restrained readable active elemental effects, injury markers, selection outlines and delivery cues; do not obscure paths or gameplay information.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "AR-Q06",
+          "question": "What criteria determine when a visual variation is sufficiently distinct at normal gameplay zoom?",
+          "proposed_answer": "Require visual recognition at normal zoom, meaningful silhouette/palette/marking contrast and inspector fallback; test variants in actual colony scenes.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "AR-Q07",
+          "question": "Which sounds communicate work, animal behavior, weather, danger and elemental actions?",
+          "proposed_answer": "Use a small set of distinct work, footsteps, dinosaur calls, weather, alert and elemental cues; reserve additional sound families for later content.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "AR-Q08",
+          "question": "Should music adapt to colony state, exploration and combat, or remain primarily ambient?",
+          "proposed_answer": "Start primarily ambient music with restrained context changes for danger/exploration; adaptive layering only after core readability and audio quality are proven.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "AR-Q09",
+          "question": "What asset provenance, attribution and human review records are required for open-source distribution?",
+          "proposed_answer": "Record asset author/source, license, modification and any AI assistance; human review and redistribution rights required before inclusion; no unverified third-party material.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "AR-Q10",
+          "question": "What asset acceptance process preserves the approved concept board and art direction without repeated regeneration?",
+          "proposed_answer": "Review against the original approved concept board, Art Direction Revision 2 and all MP-01–MP-20 standards with specific acceptance checks and targeted corrections; no repeated similar board generation, no asset creation in this planning pass.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        }
+      ]
+    },
+    {
+      "code": "TE",
+      "name": "Technical planning, saves and performance",
+      "source_stage": "Engineering",
+      "master_policy": "MD-10",
+      "questions": [
+        {
+          "id": "TE-Q01",
+          "question": "What is the minimum supported desktop hardware and operating-system target for the first release?",
+          "proposed_answer": "For internal first playable assess desktop Windows and Linux feasibility with Godot 4 .NET. Distributable-build supported OS targets and minimum hardware require later owner review and benchmarks; public-release support is separately accepted. macOS/other targets not committed.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "TE-Q02",
+          "question": "What representative colony size, active expedition count and world size should performance testing target?",
+          "proposed_answer": "Propose slice tests at 12 humans, 3–6 dinosaurs and one expedition, plus stress cases around 50 humans/25 dinosaurs and several regions; these are test candidates, not guaranteed capacity.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "TE-Q03",
+          "question": "How should simulation time and rendering remain separated while using the approved Godot 4 .NET stack?",
+          "proposed_answer": "Plan a simulation clock independent of rendering, explicit updates and interpolation/presentation; pause and speed affect simulation, not unbounded frame-dependent outcomes.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "TE-Q04",
+          "question": "What persistent identities and state must survive saves, loads and transitions between detail levels?",
+          "proposed_answer": "Persist stable IDs, attributes/traits, learned state, relationships, ancestry, items/locations, tasks/reservations and their ownership, time, regions, knowledge and significant events. Save/load and detail transitions reconcile resource accounting, preserve important identities, and apply each committed consequence exactly once; no duplicated resources, lost reservations or replayed outcomes. Exact persistence mechanisms await architecture.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "TE-Q05",
+          "question": "Should simulation results be reproducible from a seed and equivalent player inputs, and to what extent?",
+          "proposed_answer": "Aim for reproducible seeded generation and equivalent simulation inputs within a defined version/configuration; do not promise cross-platform bitwise determinism until verified.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "TE-Q06",
+          "question": "How should save formats be versioned, migrated and protected against corruption?",
+          "proposed_answer": "Use versioned saves, safe writes/backup and explicit migrations or clear incompatibility notices; verify corrupted input handling and never silently discard player history.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "TE-Q07",
+          "question": "What data boundaries allow species, activities and assets to be extended without duplicating mechanics?",
+          "proposed_answer": "Use data-driven species, activity, resource and asset definitions with reusable capability contracts and validation; architecture and exact schema require later approval.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "TE-Q08",
+          "question": "Should modding be exposed in the initial release or preserved only as a future-compatible design consideration?",
+          "proposed_answer": "Preserve future extensibility through data boundaries; public modding API/editor and arbitrary code loading deferred for first playable.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "TE-Q09",
+          "question": "Which ordinary tests and benchmarks demonstrate the core systems behave correctly before expanding content?",
+          "proposed_answer": "Ordinary tests cover eligibility, resource accounting, task reservation/cancel, lifecycle, save/load, pause/speed, adaptive transition and performance; no advanced qualification authorized.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "TE-Q10",
+          "question": "What diagnostics should explain failed activities, invalid data and simulation performance issues during development?",
+          "proposed_answer": "Expose actionable task reasons and developer diagnostics for invalid data, simulation timing, entity counts and bottlenecks; bounded logs without private data.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        }
+      ]
+    },
+    {
+      "code": "RE",
+      "name": "First playable scope, distribution and release",
+      "source_stage": "Engineering",
+      "master_policy": "MD-10",
+      "questions": [
+        {
+          "id": "RE-Q01",
+          "question": "What is the smallest playable scenario that demonstrates the approved core loop?",
+          "proposed_answer": "Use the RE-Q02 internal first-playable envelope: a small grassland colony gathers food/water, builds shelter/storage/work facilities, tames and trains a dinosaur, assigns physical hauling/agriculture, scouts a neighboring territory, observes an independently developing headless settlement and demonstrates a bounded Plant partnership. No distributable build or public release is implied.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "RE-Q02",
+          "question": "Which human roles, dinosaur species, resources, structures and elemental abilities must be included in that scenario?",
+          "proposed_answer": "Authoritative proposed internal first-playable envelope: MANDATORY — small grassland colony with woodland/river transition, one home map and small connected territory network, one independently developing neighboring headless settlement; gatherer, farmer, builder, artisan, handler/tamer and hauler assignments (scouting by trained adults), basic autonomous care; Triceratops candidate with compatible food/trust taming, training and physical hauling or cultivation; plant food, water, wood, stone, fiber and basic tools; shelter, storage, food plot, water source/collection, workshop, dinosaur pen and simple Plant training sanctum; one bounded Plant-assisted cultivation partnership, with ordinary farming viable. OPTIONAL TEST CONTENT — small theropod candidate, predator encounter, hunter/healer/defense assignments, meat/hide, defense barrier, rescue or egg-care taming alternative, simple combat/mounted actions and Water-assisted irrigation; include only if core loop verification benefits and dependencies are satisfied. DEFERRED — extensive classes, breeding UI, broader species/biomes/element catalog, advanced diplomacy and multi-settlement play. Exact counts, tuning, assets and final roster remain provisional; this internal milestone is not a release.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "RE-Q03",
+          "question": "Which approved systems can be represented minimally at first without changing their long-term design?",
+          "proposed_answer": "Within RE-Q02, represent needs, learning, autonomy, genetics/age, knowledge and world simulation minimally with persistent state and shared contracts, including one headless neighboring settlement. Optional tests are not acceptance gates. Defer extensive breeding UI, classes, diplomacy and eight-element content breadth without changing approved direction.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "RE-Q04",
+          "question": "What explicit acceptance criteria define the first playable milestone?",
+          "proposed_answer": "Require the mandatory RE-Q02 loop with physical delivery, explainable eligibility, autonomous care, food/trust taming and a trained dinosaur partnership, one bounded Plant elemental demonstration, meaningful bottleneck/recovery, scouting and independent neighboring-settlement persistence, pause and save/load correctness, readable approved art and ordinary test evidence. Optional tests are not required gates; internal acceptance neither certifies distribution nor authorizes publication.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "RE-Q05",
+          "question": "What should playtesting measure before investing in broader content or advanced simulation detail?",
+          "proposed_answer": "Measure onboarding comprehension, task failure clarity, hauling bottlenecks, performance, time controls, meaningful combination choices and fun; do not expand content before observing results.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "RE-Q06",
+          "question": "Which project licensing terms should apply to code, assets, documentation and third-party material?",
+          "proposed_answer": "Internal first playable is not a distribution authorization. Leave exact code, art, docs and third-party license selections for explicit owner approval; preserve open-source code direction and compatible asset rights, and inventory obligations before preparing/authorizing distribution or public release.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "RE-Q07",
+          "question": "How should free play, open-source access and any optional commercial distribution coexist?",
+          "proposed_answer": "Preserve freely playable builds and source access under approved terms for eventual public distribution. Internal first-playable acceptance does not establish a distributable build or authorize publication. Optional paid convenience distribution/support may coexist only if consistent with free access and licensing, not pay-to-win, and separately approved.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "RE-Q08",
+          "question": "Which distribution platforms are appropriate after desktop playability has been verified?",
+          "proposed_answer": "After internal playability verification, a separately reviewed distributable build may be prepared. Consider GitHub Releases for direct desktop builds and Steam later subject to requirements/cost/owner approval; public release requires separate authorization. No platform commitment or publication now.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "RE-Q09",
+          "question": "What release packaging, installation instructions and offline behavior must be verified?",
+          "proposed_answer": "Distinguish internal first playable (RE-Q04), distributable build (verify clean installation, offline single-player, supported OS, save persistence, dependencies, checksums, instructions and asset/license notices), and public release (explicit owner authorization of exact reviewed build and terms). Passing one milestone does not authorize the next.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        },
+        {
+          "id": "RE-Q10",
+          "question": "What conditions must be met before revisiting deferred multiplayer, rather than expanding the single-player scope now?",
+          "proposed_answer": "Revisit multiplayer only by explicit owner approval after a stable single-player loop, reliable saves/performance and evidence of demand; internal first-playable or public-release milestones do not automatically reopen multiplayer. Separate architecture/scope review; no current multiplayer work.",
+          "status": "proposed",
+          "master_policy": "MD-10"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Planning only. No repository changes, game implementation or new artwork.",
+    "An approved master policy does not automatically approve subordinate proposals.",
+    "Exact parameters, species roster, asset counts, software architecture, license and release commitments require appropriate later review.",
+    "Deferred content is not a rejected long-term direction."
+  ],
+  "reconciliation": {
+    "audit_id": "SAS-MDR-AUD-001",
+    "candidate": "Reconciled proposed Revision 1",
+    "basis_sha256": "0483e78105ee97189c7c99c914a88424779b791f37787c36cf6a7545f819d5c7",
+    "status": "reconciled_pending_owner_acceptance",
+    "finding_ids": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07"
+    ],
+    "changed_answers": 44,
+    "unchanged_answers": 276,
+    "directly_related_additions": [
+      "DT-Q01",
+      "CO-Q03"
+    ],
+    "scope_definition": "RE-Q02",
+    "changes": [
+      {
+        "id": "HM07-Q01",
+        "finding": "F01",
+        "before": "Start with gatherer, farmer, hunter, builder, artisan, handler/tamer, hauler and healer; scouting and defense are assignments usable by trained adults. Advanced occupations follow later.",
+        "after": "Use the RE-Q02 mandatory role assignments (gatherer, farmer, builder, artisan, handler/tamer and hauler); scouting is an assignment for trained adults. Hunter, healer and defense assignments are optional test content; basic care remains mandatory. Advanced occupations follow later."
+      },
+      {
+        "id": "DS-Q01",
+        "finding": "F01",
+        "before": "First playable candidate: Triceratops, a small fast theropod such as Velociraptor, and optionally one predator threat; defer large sauropods and other species until the loop works.",
+        "after": "For the internal first playable use Triceratops as the required species candidate under RE-Q02; a small fast theropod such as Velociraptor and a predator encounter are optional test content. Defer large sauropods and other species until the loop works; no final roster or public release commitment."
+      },
+      {
+        "id": "CB-Q01",
+        "finding": "F01",
+        "before": "Prototype shelter, storage, food plot, water source/collection, workshop, dinosaur pen and simple training sanctum; defense barrier only as needed for encounters.",
+        "after": "Follow RE-Q02: shelter, storage, food plot, water source/collection, workshop, dinosaur pen and simple Plant training sanctum are mandatory slice structures. A defense barrier is optional encounter-test content."
+      },
+      {
+        "id": "RC-Q01",
+        "finding": "F01",
+        "before": "Start with food (plant/meat), water, wood, stone, fiber, hide and simple tools; introduce metal and other materials as progression requires, not full economy at once.",
+        "after": "Follow RE-Q02: plant food, water, wood, stone, fiber and basic crafted tools are mandatory slice resources/items. Meat and hide are optional hunting/test inputs. Metal and broader materials follow later; ordinary non-elemental farming remains viable."
+      },
+      {
+        "id": "EH-Q09",
+        "finding": "F01",
+        "before": "Prototype Plant-assisted cultivation and Water-assisted irrigation, with ordinary farming still viable; other forces receive equal long-term design standing.",
+        "after": "Demonstrate Plant-assisted cultivation through one bounded human-dinosaur elemental partnership in the internal first playable (RE-Q02); ordinary farming remains viable. Water-assisted irrigation is optional test content; all eight forces retain equal long-term standing."
+      },
+      {
+        "id": "FA-Q01",
+        "finding": "F01",
+        "before": "Prototype one independent neighboring settlement in the first world simulation; later scale to several distinct civilizations based on performance, not a fixed final count.",
+        "after": "The internal first playable includes one independently developing neighboring settlement at minimal headless detail (RE-Q02); direct diplomacy, raids and extensive interaction are deferred. Later scale to several civilizations based on performance, not a fixed final count."
+      },
+      {
+        "id": "RE-Q01",
+        "finding": "F01",
+        "before": "Propose a small grassland colony scenario: gather food/water, construct storage/shelter, tame a dinosaur, assign hauling/agriculture, discover a nearby territory and demonstrate one bounded elemental partnership.",
+        "after": "Use the RE-Q02 internal first-playable envelope: a small grassland colony gathers food/water, builds shelter/storage/work facilities, tames and trains a dinosaur, assigns physical hauling/agriculture, scouts a neighboring territory, observes an independently developing headless settlement and demonstrates a bounded Plant partnership. No distributable build or public release is implied."
+      },
+      {
+        "id": "RE-Q02",
+        "finding": "F01",
+        "before": "Use farmer/gatherer/builder/handler/hauler plus artisan/healer as needed; Triceratops and small theropod candidates; food, water, wood, stone, fiber, basic tools, pen, plot and sanctum; Plant or Water demonstration subject to balance.",
+        "after": "Authoritative proposed internal first-playable envelope: MANDATORY — small grassland colony with woodland/river transition, one home map and small connected territory network, one independently developing neighboring headless settlement; gatherer, farmer, builder, artisan, handler/tamer and hauler assignments (scouting by trained adults), basic autonomous care; Triceratops candidate with compatible food/trust taming, training and physical hauling or cultivation; plant food, water, wood, stone, fiber and basic tools; shelter, storage, food plot, water source/collection, workshop, dinosaur pen and simple Plant training sanctum; one bounded Plant-assisted cultivation partnership, with ordinary farming viable. OPTIONAL TEST CONTENT — small theropod candidate, predator encounter, hunter/healer/defense assignments, meat/hide, defense barrier, rescue or egg-care taming alternative, simple combat/mounted actions and Water-assisted irrigation; include only if core loop verification benefits and dependencies are satisfied. DEFERRED — extensive classes, breeding UI, broader species/biomes/element catalog, advanced diplomacy and multi-settlement play. Exact counts, tuning, assets and final roster remain provisional; this internal milestone is not a release."
+      },
+      {
+        "id": "RE-Q03",
+        "finding": "F01",
+        "before": "Represent needs, learning, autonomy, genetics/age, knowledge and world simulation minimally with persistent state and shared contracts; defer extensive breeding UI, classes, diplomacy and eight-element content breadth without changing approved direction.",
+        "after": "Within RE-Q02, represent needs, learning, autonomy, genetics/age, knowledge and world simulation minimally with persistent state and shared contracts, including one headless neighboring settlement. Optional tests are not acceptance gates. Defer extensive breeding UI, classes, diplomacy and eight-element content breadth without changing approved direction."
+      },
+      {
+        "id": "RE-Q04",
+        "finding": "F01",
+        "before": "Require playable start-to-loop with physical delivery, explainable eligibility, autonomous care, at least one taming/partnership, meaningful bottleneck/recovery, scouting persistence, pause and save/load correctness, readable approved art and ordinary test evidence.",
+        "after": "Require the mandatory RE-Q02 loop with physical delivery, explainable eligibility, autonomous care, food/trust taming and a trained dinosaur partnership, one bounded Plant elemental demonstration, meaningful bottleneck/recovery, scouting and independent neighboring-settlement persistence, pause and save/load correctness, readable approved art and ordinary test evidence. Optional tests are not required gates; internal acceptance neither certifies distribution nor authorizes publication."
+      },
+      {
+        "id": "DT-Q01",
+        "finding": "F01",
+        "before": "Prototype food/trust and rescue or egg care as distinct approaches; challenge and other methods deferred until safety and balance are designed.",
+        "after": "For the internal first playable, prototype food/trust taming as mandatory; rescue or egg care is optional test content under RE-Q02. Preserve multiple compatible taming approaches in the long-term design; challenge and other methods follow safety and balance design."
+      },
+      {
+        "id": "CO-Q03",
+        "finding": "F01",
+        "before": "Prototype move, attack, defend, guard, retreat and simple support; melee, limited ranged and dinosaur natural attacks before advanced tactics.",
+        "after": "For an optional RE-Q02 combat encounter test, prototype move, attack, defend, guard, retreat and simple support; melee, limited ranged and dinosaur natural attacks precede advanced tactics. Full combat breadth is not a mandatory internal first-playable gate."
+      },
+      {
+        "id": "EH-Q03",
+        "finding": "F02",
+        "before": "Use directed training and discovery with sanctum-assisted awakening; ordinary exposure alone is insufficient; alternative appropriate training paths may be designed.",
+        "after": "Permit foundational human awakening through directed training and discovery using a known beginner method in safe ordinary conditions, without an operational sanctum or already-qualified sanctum operator. A sanctum assists controlled and advanced mastery; ordinary exposure alone is insufficient."
+      },
+      {
+        "id": "EH-Q06",
+        "finding": "F02",
+        "before": "Require instructor or known method, time, rest, appropriate location/materials and safety preparation; exact costs depend on technique.",
+        "after": "Require a known method (or instructor where available), time, rest, appropriate location/materials and safety preparation. A known foundational method can be learned and practiced safely before a qualified sanctum operator exists; advanced techniques may require supervision and a functioning sanctum. Exact costs depend on technique."
+      },
+      {
+        "id": "ET-Q03",
+        "finding": "F02",
+        "before": "Require appropriate site, physical materials, construction capabilities and a trained specialist for operation; exact recipes and locations await tuning.",
+        "after": "Require appropriate site, physical materials and construction capabilities to establish a sanctum; no qualified elemental operator is needed merely to build it. Active functions require a trained specialist who can qualify via EH-Q03/EH-Q06 foundational instruction and practice outside a functioning sanctum. Exact recipes and locations await tuning."
+      },
+      {
+        "id": "ET-Q06",
+        "finding": "F02",
+        "before": "Require compatible training space, tools/resources, safe access and qualified operators for active functions; passive structure alone gives no mastery.",
+        "after": "Require compatible training space, tools/resources, safe access and qualified operators for active functions; passive structure alone gives no mastery. Foundational training outside a functioning sanctum can produce the first qualified operator, so advanced operation has no circular prerequisite."
+      },
+      {
+        "id": "HM11-Q05",
+        "finding": "F03",
+        "before": "Global priorities, emergency rules and available capacity resolve contention; surface unresolved conflicts for player decision.",
+        "after": "Use global priorities, emergency rules and available capacity to resolve contention; apply LG-Q04 bounded reservation and conflict resolution rules, surface blocked requests with reasons, and permit safe player intervention. No authority override bypasses eligibility or safety."
+      },
+      {
+        "id": "LG-Q04",
+        "finding": "F03",
+        "before": "Use bounded reservations with ownership, expiry/release and ordered conflict resolution; no duplicate allocations; failed requests release resources safely.",
+        "after": "Use bounded reservations with clear ownership, expiry/release and conflict resolution; no duplicate allocations. Detect circular waits or prolonged lack of progress, safely release or replan contested reservations, and mark unresolved tasks blocked with actionable reasons. No indefinite silent lock; exact scheduling mechanism is deferred to architecture."
+      },
+      {
+        "id": "LG-Q06",
+        "finding": "F03",
+        "before": "Prioritize safety and critical needs, then emergencies and player policies; ordinary work yields at safe boundaries; override never bypasses essential restrictions.",
+        "after": "Prioritize safety and critical needs, then emergencies and player policies; ordinary work yields at safe boundaries. Apply LG-Q04 conflict resolution to competing allocations, including safe release/replanning or a visible blocked state; override never bypasses essential restrictions."
+      },
+      {
+        "id": "LG-Q10",
+        "finding": "F03",
+        "before": "Pause freezes progress; cancellation releases reservations and accounts for consumed/held inputs; changed priorities replan at safe points without duplicated outputs.",
+        "after": "Pause freezes progress and reservation time in simulation time; cancellation releases reservations and accounts for consumed/held inputs. Changed priorities replan at safe points without duplicated outputs. Detect stalled or conflicting reservations under LG-Q04; safely release/replan or show a blocked reason."
+      },
+      {
+        "id": "EC-Q08",
+        "finding": "F04",
+        "before": "Persist population trends, depleted deposits, habitat condition, major migrations, changed terrain and significant events across detail transitions.",
+        "after": "Persist population trends, depleted deposits, habitat condition, major migrations, changed terrain and significant events across detail transitions. Reconcile resource and population accounting and apply each committed ecological consequence once, without duplicating or silently discarding stock, individuals or outcomes."
+      },
+      {
+        "id": "WX-Q09",
+        "finding": "F04",
+        "before": "Preserve named/important individuals, ancestry, settlement IDs, populations, resource stocks and significant outcomes; aggregate only nonessential detail consistently.",
+        "after": "Preserve named/important individuals, ancestry, settlement IDs, populations, resource stocks, task/reservation ownership and significant outcomes; aggregate only nonessential detail consistently. On detail transitions reconcile state and committed consequences once: no duplicate resources or individuals, lost reservations, or replayed outcomes."
+      },
+      {
+        "id": "WX-Q10",
+        "finding": "F04",
+        "before": "Load persistent state, apply elapsed active-play changes and restore recorded discoveries; no reroll or offline catch-up.",
+        "after": "Load persistent state, apply elapsed active-play changes once and restore recorded discoveries; no reroll or offline catch-up. Reconcile resources, important identities and outstanding task/reservation state without repeating completed consequences or losing pending work."
+      },
+      {
+        "id": "FA-Q02",
+        "finding": "F04",
+        "before": "Yes, apply equivalent capability, economy, needs and progression constraints at adaptive detail; AI should not receive unexplained free resources or powers.",
+        "after": "Yes, apply equivalent capability, economy, needs and progression constraints at adaptive detail; AI receives no unexplained free resources or powers. Detail changes conserve accounted resources and population identities at the relevant granularity and preserve reservations and already-committed outcomes exactly once."
+      },
+      {
+        "id": "TE-Q04",
+        "finding": "F04",
+        "before": "Persist stable IDs, attributes/traits, learned state, relationships, ancestry, items/locations, tasks/reservations, time, regions, knowledge and significant events; save/load preserves consequences.",
+        "after": "Persist stable IDs, attributes/traits, learned state, relationships, ancestry, items/locations, tasks/reservations and their ownership, time, regions, knowledge and significant events. Save/load and detail transitions reconcile resource accounting, preserve important identities, and apply each committed consequence exactly once; no duplicated resources, lost reservations or replayed outcomes. Exact persistence mechanisms await architecture."
+      },
+      {
+        "id": "DP-Q05",
+        "finding": "F05",
+        "before": "Allow familiar routine tasks independently under safe conditions and policies; require partner/support where essential for advanced abilities.",
+        "after": "Allow familiar routine tasks independently under safe conditions and policies. Elemental independence applies only to a previously human-awakened dinosaur with a learned technique explicitly eligible for independent use (ED-Q06); dormant compatibility is not power, and partner-dependent techniques require compatible human support."
+      },
+      {
+        "id": "ED-Q02",
+        "finding": "F05",
+        "before": "Require dormant genetic compatibility, suitable trained human, sufficient trust, safe condition and controlled training conditions; no natural wild activation.",
+        "after": "Distinguish dormant inherited compatibility from activation and learned mastery. Initial awakening of each force requires dormant genetic compatibility, a suitable trained human, sufficient trust, safe condition and controlled training conditions; no natural wild activation or automatic mastery. Independent techniques require later training under ED-Q06."
+      },
+      {
+        "id": "ED-Q06",
+        "finding": "F05",
+        "before": "Allow a previously awakened, sufficiently trained dinosaur to perform explicitly independent safe techniques; partner-required actions remain unavailable without compatible human support.",
+        "after": "Allow a previously human-awakened, sufficiently trained dinosaur to perform only explicitly independent safe learned techniques without the activating human nearby, subject to condition, cost and context. Dormant compatibility alone grants no ability. Partner-dependent techniques require compatible trained human support and appropriate trust/coordination; no independent awakening."
+      },
+      {
+        "id": "ED-Q07",
+        "finding": "F05",
+        "before": "Preserve learned state and bond history; new compatible partners build trust and verify safe coordination before dependent techniques resume.",
+        "after": "Preserve awakening, learned state and bond history after partnership changes. Independently eligible learned techniques may continue within ED-Q06 safety limits; partner-dependent techniques suspend until a suitable compatible trained human establishes trust and verifies safe coordination. No automatic transfer of partner-dependent mastery or independent awakening."
+      },
+      {
+        "id": "CB-Q02",
+        "finding": "F06",
+        "before": "Use compatible standardized foundations/footprints with modular walls, entrances and functional additions; preserve MP geometry rather than redesign.",
+        "after": "Use compatible standardized foundations/footprints with modular walls, entrances and functional additions; preserve approved Art Direction Revision 2 and all MP-01–MP-20 standards, including applicable geometry and construction/asset-family rules, rather than redesign."
+      },
+      {
+        "id": "CB-Q03",
+        "finding": "F06",
+        "before": "Apply frozen terrain geometry, compatible edges, elevation, vegetation placement and sprite-layering standards; resolve unsupported sites by validation, not new art rules.",
+        "after": "Apply approved Art Direction Revision 2 and all MP-01–MP-20 standards, including frozen terrain geometry, compatible edges, elevation, vegetation placement and sprite layering; resolve unsupported sites by validation, not new art rules."
+      },
+      {
+        "id": "AR-Q01",
+        "finding": "F06",
+        "before": "First slice needs terrain/edges, vegetation/resources, modular humans and dinosaurs, shelter/storage/plot/workshop/pen, tools, UI icons and limited elemental/condition effects.",
+        "after": "For mandatory RE-Q02 content include approved terrain/edges, vegetation/resources, modular humans and Triceratops, shelter/storage/plot/water collection/workshop/pen/training sanctum, tools, UI icons and limited Plant/condition effects. Optional test assets follow only approved slice needs. Preserve Art Direction Revision 2, original concept board and MP-01–MP-20."
+      },
+      {
+        "id": "AR-Q02",
+        "finding": "F06",
+        "before": "Compare planned asset inventory against frozen MP-01–MP-10 and approved remaining-family standards; only unresolved deliverables are proposed, not reauthoring frozen geometry or concept board.",
+        "after": "Compare planned asset inventory against all twenty frozen mechanical art planning standards MP-01–MP-20, Art Direction Revision 2 and the original approved concept board; only unresolved deliverables are proposed, not reauthoring frozen geometry or visual direction."
+      },
+      {
+        "id": "AR-Q03",
+        "finding": "F06",
+        "before": "Prioritize idle, walk, work/haul, interact, rest and hurt/defeat where applicable; attack and mount animation only for slice-supported actions, using approved directions.",
+        "after": "Prioritize idle, walk, work/haul, interact, rest and hurt/defeat where applicable; attack and mount animation only for RE-Q02 optional slice-supported actions. Preserve the approved directions and applicable animation/asset-family standards within MP-01–MP-20."
+      },
+      {
+        "id": "AR-Q04",
+        "finding": "F06",
+        "before": "Review silhouettes, pivots/anchors, occlusion, consistent scale/palette, seam compatibility and animation continuity across approved layers/directions at target zoom.",
+        "after": "Review silhouettes, pivots/anchors, occlusion, consistent scale/palette, seam compatibility and animation continuity across approved layers/directions at target zoom against Art Direction Revision 2 and all applicable MP-01–MP-20 standards; no replacement geometry or animation rules."
+      },
+      {
+        "id": "AR-Q10",
+        "finding": "F06",
+        "before": "Review against approved board and Revision 2 with specific acceptance checks and targeted corrections; no repeated similar board generation, no asset creation in this planning pass.",
+        "after": "Review against the original approved concept board, Art Direction Revision 2 and all MP-01–MP-20 standards with specific acceptance checks and targeted corrections; no repeated similar board generation, no asset creation in this planning pass."
+      },
+      {
+        "id": "HM08-Q01",
+        "finding": "F07",
+        "before": "First playable needs no advanced class system; later initial candidates are Beastmaster, Master Artisan and Sanctum Keeper, with other classes added only if justified.",
+        "after": "Internal first playable (RE-Q02) needs no advanced class system. Later distributable/public release candidates are Beastmaster, Master Artisan and Sanctum Keeper, with other classes added only if justified; public-release class scope remains a separate decision."
+      },
+      {
+        "id": "CL-Q08",
+        "finding": "F07",
+        "before": "Provide seed selection and a curated starter scenario once generator is reliable; advanced custom scenario editor deferred.",
+        "after": "Internal first playable may use a fixed test seed. Consider seed selection and a curated starter scenario for a later distributable build/public release once generator reliability is verified; advanced custom scenario editor deferred, no public release commitment."
+      },
+      {
+        "id": "TE-Q01",
+        "finding": "F07",
+        "before": "First target desktop Windows and Linux feasibility with Godot 4 .NET; exact OS versions/minimum hardware require owner review and benchmarks; macOS/other targets not committed.",
+        "after": "For internal first playable assess desktop Windows and Linux feasibility with Godot 4 .NET. Distributable-build supported OS targets and minimum hardware require later owner review and benchmarks; public-release support is separately accepted. macOS/other targets not committed."
+      },
+      {
+        "id": "RE-Q06",
+        "finding": "F07",
+        "before": "Leave exact code, art, docs and third-party license selections for explicit owner approval; require open-source code direction and compatible asset rights; inventory obligations before distribution.",
+        "after": "Internal first playable is not a distribution authorization. Leave exact code, art, docs and third-party license selections for explicit owner approval; preserve open-source code direction and compatible asset rights, and inventory obligations before preparing/authorizing distribution or public release."
+      },
+      {
+        "id": "RE-Q07",
+        "finding": "F07",
+        "before": "Keep playable builds freely available and source accessible under approved terms; optional paid convenience distribution/support may coexist only if consistent with free access and licensing, not pay-to-win.",
+        "after": "Preserve freely playable builds and source access under approved terms for eventual public distribution. Internal first-playable acceptance does not establish a distributable build or authorize publication. Optional paid convenience distribution/support may coexist only if consistent with free access and licensing, not pay-to-win, and separately approved."
+      },
+      {
+        "id": "RE-Q08",
+        "finding": "F07",
+        "before": "Consider GitHub Releases for direct desktop builds and Steam later subject to requirements/cost/owner approval; no platform commitment or publication now.",
+        "after": "After internal playability verification, a separately reviewed distributable build may be prepared. Consider GitHub Releases for direct desktop builds and Steam later subject to requirements/cost/owner approval; public release requires separate authorization. No platform commitment or publication now."
+      },
+      {
+        "id": "RE-Q09",
+        "finding": "F07",
+        "before": "Verify clean installation, offline single-player, supported OS, save persistence, dependencies, checksums, instructions and asset/license notices before any release; no release authorization given.",
+        "after": "Distinguish internal first playable (RE-Q04), distributable build (verify clean installation, offline single-player, supported OS, save persistence, dependencies, checksums, instructions and asset/license notices), and public release (explicit owner authorization of exact reviewed build and terms). Passing one milestone does not authorize the next."
+      },
+      {
+        "id": "RE-Q10",
+        "finding": "F07",
+        "before": "Revisit multiplayer only by explicit owner approval after stable single-player loop, reliable saves/performance and evidence of demand; separate architecture/scope review, no current multiplayer work.",
+        "after": "Revisit multiplayer only by explicit owner approval after a stable single-player loop, reliable saves/performance and evidence of demand; internal first-playable or public-release milestones do not automatically reopen multiplayer. Separate architecture/scope review; no current multiplayer work."
+      }
+    ]
+  }
+}

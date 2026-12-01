@@ -1,0 +1,1531 @@
+{
+  "title": "Scale & Sanctum — Master Design Question Catalog",
+  "revision": 1,
+  "status": "draft_questions_only",
+  "approved_baselines": [
+    "D01 — Player-created combinations",
+    "D02 — Capability-based compatibility",
+    "D03 — Layered effectiveness",
+    "D04 — Natural mechanical trade-offs",
+    "D05 — Hybrid development",
+    "D06 — Hybrid hierarchical management",
+    "D07 — Autonomous physical resource networks",
+    "D08 — Composable activity lifecycle",
+    "D09 — Adaptive simulation depth",
+    "D10 — Player-controlled continuous simulation, no offline progression",
+    "D11 — Progressive knowledge",
+    "D12 — Recoverable adversity with permanent consequences",
+    "HM-01 — Categorized core attributes",
+    "HM-02 — Hybrid biological potential",
+    "HM-03 — Modular inherited appearance",
+    "HM-04 — Layered biological needs",
+    "HM-05 — Progressive lifecycle stages",
+    "HM-06 — Shared skills with professional specialization"
+  ],
+  "groups": [
+    {
+      "code": "HM07",
+      "name": "Human professions",
+      "stage": "Next",
+      "questions": [
+        {
+          "id": "HM07-Q01",
+          "text": "Which professions belong in the first playable colony?"
+        },
+        {
+          "id": "HM07-Q02",
+          "text": "Should professions be assigned directly, chosen autonomously, or both?"
+        },
+        {
+          "id": "HM07-Q03",
+          "text": "Can a human hold several professions simultaneously or one primary profession with secondary skills?"
+        },
+        {
+          "id": "HM07-Q04",
+          "text": "What minimum capabilities and skills are required before a person can perform a profession independently?"
+        },
+        {
+          "id": "HM07-Q05",
+          "text": "How should switching professions affect assignments, experience and existing qualifications?"
+        },
+        {
+          "id": "HM07-Q06",
+          "text": "Should a profession have proficiency ranks distinct from individual skill proficiency?"
+        },
+        {
+          "id": "HM07-Q07",
+          "text": "Can players define custom occupations by combining existing skills and responsibilities?"
+        },
+        {
+          "id": "HM07-Q08",
+          "text": "Which professions require dedicated equipment, workplaces or mentors?"
+        },
+        {
+          "id": "HM07-Q09",
+          "text": "How should unemployed or unassigned adults contribute to colony survival?"
+        },
+        {
+          "id": "HM07-Q10",
+          "text": "How should the interface recommend suitable professions without forcing a person into one?"
+        }
+      ]
+    },
+    {
+      "code": "HM08",
+      "name": "Special human classes",
+      "stage": "Next",
+      "questions": [
+        {
+          "id": "HM08-Q01",
+          "text": "Which advanced classes should exist in the first release, if any?"
+        },
+        {
+          "id": "HM08-Q02",
+          "text": "Should classes be earned through demonstrated requirements, formal instruction, achievements or a combination?"
+        },
+        {
+          "id": "HM08-Q03",
+          "text": "Can an individual qualify for more than one special class?"
+        },
+        {
+          "id": "HM08-Q04",
+          "text": "Do special classes grant genuinely new capabilities, improve existing skills, or both?"
+        },
+        {
+          "id": "HM08-Q05",
+          "text": "Which classes require elemental mastery or a dinosaur partnership?"
+        },
+        {
+          "id": "HM08-Q06",
+          "text": "Can a special class be lost, suspended or retired when its requirements are no longer satisfied?"
+        },
+        {
+          "id": "HM08-Q07",
+          "text": "Should class unlock requirements be visible immediately or progressively discovered?"
+        },
+        {
+          "id": "HM08-Q08",
+          "text": "How rare should exceptional class qualifications be relative to ordinary profession mastery?"
+        },
+        {
+          "id": "HM08-Q09",
+          "text": "Do special classes have unique equipment or visual identifiers?"
+        },
+        {
+          "id": "HM08-Q10",
+          "text": "What prevents advanced classes from making ordinary specialists irrelevant?"
+        }
+      ]
+    },
+    {
+      "code": "HM09",
+      "name": "Personality and behavior",
+      "stage": "Next",
+      "questions": [
+        {
+          "id": "HM09-Q01",
+          "text": "Which personality characteristics have enough gameplay relevance to represent?"
+        },
+        {
+          "id": "HM09-Q02",
+          "text": "Should personalities be stable, develop over time, or combine both?"
+        },
+        {
+          "id": "HM09-Q03",
+          "text": "How strongly should individual preferences influence autonomous task selection?"
+        },
+        {
+          "id": "HM09-Q04",
+          "text": "Can humans decline nonessential assignments that conflict with preferences or relationships?"
+        },
+        {
+          "id": "HM09-Q05",
+          "text": "How should courage, caution and risk tolerance affect hazardous activities?"
+        },
+        {
+          "id": "HM09-Q06",
+          "text": "Should individuals form habits or preferences through repeated activities?"
+        },
+        {
+          "id": "HM09-Q07",
+          "text": "How should conflicts between two humans affect cooperation without generating excessive micromanagement?"
+        },
+        {
+          "id": "HM09-Q08",
+          "text": "Should motivation be represented separately from mental well-being and willpower?"
+        },
+        {
+          "id": "HM09-Q09",
+          "text": "Which personality information is visible to the player, and when?"
+        },
+        {
+          "id": "HM09-Q10",
+          "text": "How can personality affect behavior without making an individual universally superior or inferior?"
+        }
+      ]
+    },
+    {
+      "code": "HM10",
+      "name": "Human relationships and reproduction",
+      "stage": "Next",
+      "questions": [
+        {
+          "id": "HM10-Q01",
+          "text": "Which human relationship types should be simulated: family, friendship, mentorship, partnership and rivalry?"
+        },
+        {
+          "id": "HM10-Q02",
+          "text": "Should adult relationships form autonomously, through player encouragement, or both?"
+        },
+        {
+          "id": "HM10-Q03",
+          "text": "How should adult consent and autonomy constrain player influence over family formation?"
+        },
+        {
+          "id": "HM10-Q04",
+          "text": "Which conditions influence whether adults choose to have children?"
+        },
+        {
+          "id": "HM10-Q05",
+          "text": "What care responsibilities and resource demands follow a child's birth?"
+        },
+        {
+          "id": "HM10-Q06",
+          "text": "Can households and caregivers include people outside a biological family?"
+        },
+        {
+          "id": "HM10-Q07",
+          "text": "How do family relationships, separation and bereavement affect well-being?"
+        },
+        {
+          "id": "HM10-Q08",
+          "text": "Should genealogy be tracked indefinitely or summarized over distant generations?"
+        },
+        {
+          "id": "HM10-Q09",
+          "text": "What population controls or settlement policies are appropriate without treating people as breeding stock?"
+        },
+        {
+          "id": "HM10-Q10",
+          "text": "How should newcomers, adopted children and displaced families integrate into the colony?"
+        }
+      ]
+    },
+    {
+      "code": "HM11",
+      "name": "Leadership and responsibilities",
+      "stage": "Next",
+      "questions": [
+        {
+          "id": "HM11-Q01",
+          "text": "Which organizational roles are necessary beyond ordinary professions?"
+        },
+        {
+          "id": "HM11-Q02",
+          "text": "Can any capable human become a supervisor, or must leadership qualifications be earned first?"
+        },
+        {
+          "id": "HM11-Q03",
+          "text": "How many people or teams can one leader effectively coordinate?"
+        },
+        {
+          "id": "HM11-Q04",
+          "text": "How does leadership affect scheduling, instruction, logistics and morale?"
+        },
+        {
+          "id": "HM11-Q05",
+          "text": "Who resolves conflicting requests from two departments?"
+        },
+        {
+          "id": "HM11-Q06",
+          "text": "Can a human supervise one department while performing work in another?"
+        },
+        {
+          "id": "HM11-Q07",
+          "text": "How should leadership vacancies, illness and death be handled?"
+        },
+        {
+          "id": "HM11-Q08",
+          "text": "Can players assign deputies or succession arrangements?"
+        },
+        {
+          "id": "HM11-Q09",
+          "text": "Which leadership decisions can be delegated and which remain under player authority?"
+        },
+        {
+          "id": "HM11-Q10",
+          "text": "How should the player inspect or override an autonomous leader's decisions?"
+        }
+      ]
+    },
+    {
+      "code": "HM12",
+      "name": "Individual development limits",
+      "stage": "Next",
+      "questions": [
+        {
+          "id": "HM12-Q01",
+          "text": "Should attributes have individual potential ranges, universal caps, soft limits or a combination?"
+        },
+        {
+          "id": "HM12-Q02",
+          "text": "How should returns diminish as a skill approaches mastery?"
+        },
+        {
+          "id": "HM12-Q03",
+          "text": "Should neglected skills decline, remain stable or require occasional practice at advanced levels?"
+        },
+        {
+          "id": "HM12-Q04",
+          "text": "How much can retraining compensate for weak initial aptitude?"
+        },
+        {
+          "id": "HM12-Q05",
+          "text": "Which age-related changes can be mitigated through training, rest or care?"
+        },
+        {
+          "id": "HM12-Q06",
+          "text": "How should finite time limit simultaneous mastery of many professions?"
+        },
+        {
+          "id": "HM12-Q07",
+          "text": "Can an exceptional human substantially exceed ordinary capability ranges without invalidating natural trade-offs?"
+        },
+        {
+          "id": "HM12-Q08",
+          "text": "Should breakthroughs depend on accumulated experience, challenging tasks, mentorship or rare opportunities?"
+        },
+        {
+          "id": "HM12-Q09",
+          "text": "Which development limitations should be transparent rather than discovered only after investment?"
+        },
+        {
+          "id": "HM12-Q10",
+          "text": "What safeguards prevent repetitive low-risk activity from becoming the best route to every mastery?"
+        }
+      ]
+    },
+    {
+      "code": "HR",
+      "name": "Human parameter refinement (HM01–06)",
+      "stage": "Later detail",
+      "questions": [
+        {
+          "id": "HR-Q01",
+          "text": "How should the twelve approved attributes be expressed numerically and explained to players?"
+        },
+        {
+          "id": "HR-Q02",
+          "text": "How are mental and physical aptitudes represented without linking them to unrelated appearance traits?"
+        },
+        {
+          "id": "HR-Q03",
+          "text": "What variation and environmental effects are appropriate for human inherited biological traits?"
+        },
+        {
+          "id": "HR-Q04",
+          "text": "Which appearance components may players customize versus those retained as individual characteristics?"
+        },
+        {
+          "id": "HR-Q05",
+          "text": "How detailed should nutrition quality be beyond meeting food demand?"
+        },
+        {
+          "id": "HR-Q06",
+          "text": "How are energy and rest distinguished in simulation so that they do not become redundant meters?"
+        },
+        {
+          "id": "HR-Q07",
+          "text": "What warnings and restrictions apply to critical hydration, health or thermal conditions?"
+        },
+        {
+          "id": "HR-Q08",
+          "text": "What in-game age thresholds, lifespans and maturation durations are appropriate?"
+        },
+        {
+          "id": "HR-Q09",
+          "text": "Which learning activities transfer knowledge without immediately granting practical mastery?"
+        },
+        {
+          "id": "HR-Q10",
+          "text": "What proficiency stages and skill-development rates should the initial playtest use?"
+        }
+      ]
+    },
+    {
+      "code": "DS",
+      "name": "Dinosaur species and functional roles",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "DS-Q01",
+          "text": "Which species are essential for the first playable release?"
+        },
+        {
+          "id": "DS-Q02",
+          "text": "Should species selection favor recognizable dinosaurs, broad ecological coverage or gameplay variety?"
+        },
+        {
+          "id": "DS-Q03",
+          "text": "How historically grounded should species coexistence and prehistoric ecology be in this fantasy setting?"
+        },
+        {
+          "id": "DS-Q04",
+          "text": "Which anatomical capabilities distinguish each species across the five approved functional roles?"
+        },
+        {
+          "id": "DS-Q05",
+          "text": "Which dinosaurs are naturally suited for several roles, and which have narrower applications?"
+        },
+        {
+          "id": "DS-Q06",
+          "text": "How should body size constrain habitat, equipment, navigation and transportation?"
+        },
+        {
+          "id": "DS-Q07",
+          "text": "Which species may cooperate in herds, packs or mixed working groups?"
+        },
+        {
+          "id": "DS-Q08",
+          "text": "Can every species be tamed in principle, or are some permanently wild?"
+        },
+        {
+          "id": "DS-Q09",
+          "text": "Are flying or aquatic prehistoric creatures within the initial scope or deferred?"
+        },
+        {
+          "id": "DS-Q10",
+          "text": "How should new species become discoverable as the player explores unfamiliar biomes?"
+        }
+      ]
+    },
+    {
+      "code": "DA",
+      "name": "Dinosaur attributes and physiology",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "DA-Q01",
+          "text": "Which human attributes have meaningful dinosaur equivalents, and which require species-specific alternatives?"
+        },
+        {
+          "id": "DA-Q02",
+          "text": "What universal dinosaur attributes should exist in addition to species capabilities?"
+        },
+        {
+          "id": "DA-Q03",
+          "text": "Which biological measurements should be displayed as attributes versus current conditions?"
+        },
+        {
+          "id": "DA-Q04",
+          "text": "How should diet, digestion and food quality differ between herbivores, carnivores and omnivores?"
+        },
+        {
+          "id": "DA-Q05",
+          "text": "How should physical conditioning alter strength, movement, endurance and recovery?"
+        },
+        {
+          "id": "DA-Q06",
+          "text": "Which natural anatomical limits should remain fixed regardless of training?"
+        },
+        {
+          "id": "DA-Q07",
+          "text": "How should body size and natural armor influence vulnerability, resource consumption and mobility?"
+        },
+        {
+          "id": "DA-Q08",
+          "text": "How do temperament, stress and animal cognition affect cooperation and learning?"
+        },
+        {
+          "id": "DA-Q09",
+          "text": "Which species-specific senses or behaviors provide useful gameplay capabilities?"
+        },
+        {
+          "id": "DA-Q10",
+          "text": "How should health, injury, illness and veterinary care differ across dinosaur species?"
+        }
+      ]
+    },
+    {
+      "code": "DV",
+      "name": "Dinosaur appearance and lifecycle",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "DV-Q01",
+          "text": "Which appearance components should vary within a species while retaining its recognizable silhouette?"
+        },
+        {
+          "id": "DV-Q02",
+          "text": "How should inherited markings, color patterns, horns, scales and other features combine safely?"
+        },
+        {
+          "id": "DV-Q03",
+          "text": "Which visual traits are cosmetic and which correspond to real mechanical characteristics?"
+        },
+        {
+          "id": "DV-Q04",
+          "text": "Which lifecycle stages are required for dinosaurs, from egg or birth to elderhood?"
+        },
+        {
+          "id": "DV-Q05",
+          "text": "How long should incubation, maturation and aging take relative to human generations?"
+        },
+        {
+          "id": "DV-Q06",
+          "text": "How should dinosaurs visually mature without requiring a new complete artwork library for each individual?"
+        },
+        {
+          "id": "DV-Q07",
+          "text": "What acquired visual changes should result from injuries, conditioning or age?"
+        },
+        {
+          "id": "DV-Q08",
+          "text": "Which equipment and harness attachment points must remain compatible with changing body size?"
+        },
+        {
+          "id": "DV-Q09",
+          "text": "How should players distinguish similar individuals and identify their assigned roles?"
+        },
+        {
+          "id": "DV-Q10",
+          "text": "What visual effects communicate activated elemental abilities while preserving natural appearance at rest?"
+        }
+      ]
+    },
+    {
+      "code": "DB",
+      "name": "Dinosaur breeding and bloodlines",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "DB-Q01",
+          "text": "How should compatible breeding pairs be selected within the approved selective breeding concept?"
+        },
+        {
+          "id": "DB-Q02",
+          "text": "Which traits should be dominant, recessive, quantitative or non-inherited in the abstract genetics model?"
+        },
+        {
+          "id": "DB-Q03",
+          "text": "How should parent characteristics and natural variation influence offspring without guaranteeing outcomes?"
+        },
+        {
+          "id": "DB-Q04",
+          "text": "Should mutations be entirely random, influenced by conditions, or both?"
+        },
+        {
+          "id": "DB-Q05",
+          "text": "How should fertility, breeding intervals and parent condition constrain population growth?"
+        },
+        {
+          "id": "DB-Q06",
+          "text": "What risks and safeguards should represent loss of genetic diversity?"
+        },
+        {
+          "id": "DB-Q07",
+          "text": "How should egg incubation, parental care and hatchling survival work?"
+        },
+        {
+          "id": "DB-Q08",
+          "text": "Should dormant elemental compatibility be inherited independently of visible traits?"
+        },
+        {
+          "id": "DB-Q09",
+          "text": "How much information should breeders receive about potential offspring before attempting a pairing?"
+        },
+        {
+          "id": "DB-Q10",
+          "text": "How should bloodline records preserve ancestry, rare traits and extinct lineages?"
+        }
+      ]
+    },
+    {
+      "code": "DT",
+      "name": "Dinosaur taming and domestication",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "DT-Q01",
+          "text": "Which taming methods should be supported at first: trust, food, rescue, incubation, challenge or other methods?"
+        },
+        {
+          "id": "DT-Q02",
+          "text": "Which methods are appropriate for each species and temperament?"
+        },
+        {
+          "id": "DT-Q03",
+          "text": "Can several taming methods contribute to the same individual over time?"
+        },
+        {
+          "id": "DT-Q04",
+          "text": "How should taming progress persist when an expedition leaves and later returns?"
+        },
+        {
+          "id": "DT-Q05",
+          "text": "What determines whether a failed attempt is recoverable or permanently damages trust?"
+        },
+        {
+          "id": "DT-Q06",
+          "text": "How should an exceptional human improve taming opportunities without guaranteeing success?"
+        },
+        {
+          "id": "DT-Q07",
+          "text": "What distinguishes a tamed wild dinosaur from a domesticated descendant raised in the colony?"
+        },
+        {
+          "id": "DT-Q08",
+          "text": "Can a dinosaur abandon or reject a partnership under meaningful circumstances?"
+        },
+        {
+          "id": "DT-Q09",
+          "text": "Which resources, equipment and safe facilities support taming?"
+        },
+        {
+          "id": "DT-Q10",
+          "text": "How should wild herd behavior and territorial reactions affect taming attempts?"
+        }
+      ]
+    },
+    {
+      "code": "DP",
+      "name": "Human–dinosaur partnerships and commands",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "DP-Q01",
+          "text": "How many dinosaurs can one human meaningfully bond with, handle or command?"
+        },
+        {
+          "id": "DP-Q02",
+          "text": "Should a dinosaur form primary and secondary bonds with different humans?"
+        },
+        {
+          "id": "DP-Q03",
+          "text": "What activities develop trust, cooperation and mutual familiarity?"
+        },
+        {
+          "id": "DP-Q04",
+          "text": "Which capabilities require a close bond versus ordinary training?"
+        },
+        {
+          "id": "DP-Q05",
+          "text": "Can a trained dinosaur work autonomously without its primary human partner present?"
+        },
+        {
+          "id": "DP-Q06",
+          "text": "How should commands be issued to an individual dinosaur, team or herd?"
+        },
+        {
+          "id": "DP-Q07",
+          "text": "How do conflicting commands, fear, exhaustion and unsuitable tasks affect compliance?"
+        },
+        {
+          "id": "DP-Q08",
+          "text": "What happens to a partnership when a human or dinosaur is injured, transferred or dies?"
+        },
+        {
+          "id": "DP-Q09",
+          "text": "How should riding, mounted work and teamwork differ from ordinary handling?"
+        },
+        {
+          "id": "DP-Q10",
+          "text": "Can partnerships be reassigned or shared without erasing accumulated individual history?"
+        }
+      ]
+    },
+    {
+      "code": "EH",
+      "name": "Human elemental potential and mastery",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "EH-Q01",
+          "text": "How should universal human potential differ from rare exceptional natural affinities?"
+        },
+        {
+          "id": "EH-Q02",
+          "text": "Can a human awaken more than one elemental force, and what limits multi-element mastery?"
+        },
+        {
+          "id": "EH-Q03",
+          "text": "Should elemental awakening occur through training, discovery, sanctum activities or several paths?"
+        },
+        {
+          "id": "EH-Q04",
+          "text": "What determines a person's ability to safely channel an elemental force?"
+        },
+        {
+          "id": "EH-Q05",
+          "text": "Should each element have shared mastery stages or individually different advancement paths?"
+        },
+        {
+          "id": "EH-Q06",
+          "text": "What resources, time and conditions are required for elemental training?"
+        },
+        {
+          "id": "EH-Q07",
+          "text": "How should elemental exertion interact with energy, health and recovery?"
+        },
+        {
+          "id": "EH-Q08",
+          "text": "How should an affinity remain meaningful without preventing a person from pursuing another element?"
+        },
+        {
+          "id": "EH-Q09",
+          "text": "Which noncombat uses should elemental mastery support at the first playable stage?"
+        },
+        {
+          "id": "EH-Q10",
+          "text": "How do humans acquire, teach and retain elemental techniques?"
+        }
+      ]
+    },
+    {
+      "code": "ED",
+      "name": "Dinosaur elemental activation",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "ED-Q01",
+          "text": "How does a human discover a dinosaur's dormant genetic compatibility?"
+        },
+        {
+          "id": "ED-Q02",
+          "text": "What requirements must be met before a compatible human can activate a dinosaur's dormant potential?"
+        },
+        {
+          "id": "ED-Q03",
+          "text": "Can one dinosaur have compatibility with several forces without having all of them activated?"
+        },
+        {
+          "id": "ED-Q04",
+          "text": "What happens if a human attempts to activate an incompatible or insufficiently prepared dinosaur?"
+        },
+        {
+          "id": "ED-Q05",
+          "text": "How does ongoing training improve control after the initial awakening?"
+        },
+        {
+          "id": "ED-Q06",
+          "text": "Can an awakened dinosaur use an ability without its activating human nearby?"
+        },
+        {
+          "id": "ED-Q07",
+          "text": "How do changed partnerships affect activated abilities and their safe use?"
+        },
+        {
+          "id": "ED-Q08",
+          "text": "Which visual, biological and behavioral changes accompany activation?"
+        },
+        {
+          "id": "ED-Q09",
+          "text": "How should elemental capacity, exertion and recovery differ by dinosaur species?"
+        },
+        {
+          "id": "ED-Q10",
+          "text": "How do inherited compatibility and acquired mastery remain distinct in descendants?"
+        }
+      ]
+    },
+    {
+      "code": "ET",
+      "name": "Sanctums and elemental temples",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "ET-Q01",
+          "text": "Can sanctums be built, discovered, restored or obtained through multiple approaches?"
+        },
+        {
+          "id": "ET-Q02",
+          "text": "Should each sanctum focus on one force or support several compatible forces?"
+        },
+        {
+          "id": "ET-Q03",
+          "text": "Which materials, terrain and human capabilities are required to establish a sanctum?"
+        },
+        {
+          "id": "ET-Q04",
+          "text": "What functions do sanctums serve beyond training and awakening?"
+        },
+        {
+          "id": "ET-Q05",
+          "text": "Can sanctums be upgraded, relocated, damaged or abandoned?"
+        },
+        {
+          "id": "ET-Q06",
+          "text": "Which facilities and specialists are needed to activate or maintain sanctum functions?"
+        },
+        {
+          "id": "ET-Q07",
+          "text": "How should sanctum placement influence surrounding colony activities or ecosystem conditions?"
+        },
+        {
+          "id": "ET-Q08",
+          "text": "Are all eight forces accessible from a single starting colony, or does exploration matter?"
+        },
+        {
+          "id": "ET-Q09",
+          "text": "How should sanctums support human–dinosaur training without becoming mandatory for every basic activity?"
+        },
+        {
+          "id": "ET-Q10",
+          "text": "What makes one sanctum's specialization valuable without establishing a hierarchy among the eight forces?"
+        }
+      ]
+    },
+    {
+      "code": "EI",
+      "name": "Elemental abilities and interactions",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "EI-Q01",
+          "text": "Which initial capabilities distinguish Fire, Water, Earth, Air, Metal, Plant, Light and Dark?"
+        },
+        {
+          "id": "EI-Q02",
+          "text": "How do the four approved thematic pairs interact mechanically without implying a moral or power hierarchy?"
+        },
+        {
+          "id": "EI-Q03",
+          "text": "Which combinations create new effects and which merely amplify or interfere with existing effects?"
+        },
+        {
+          "id": "EI-Q04",
+          "text": "Should combinations require simultaneous coordinated use, prepared equipment or learned techniques?"
+        },
+        {
+          "id": "EI-Q05",
+          "text": "How should incompatible or opposing effects resolve when they meet?"
+        },
+        {
+          "id": "EI-Q06",
+          "text": "What prevents elemental abilities from replacing ordinary farming, crafting, medicine and logistics?"
+        },
+        {
+          "id": "EI-Q07",
+          "text": "Which environmental conditions strengthen, weaken or redirect elemental effects?"
+        },
+        {
+          "id": "EI-Q08",
+          "text": "Can elemental effects alter terrain or ecosystems persistently, and what recovery options exist?"
+        },
+        {
+          "id": "EI-Q09",
+          "text": "How are discovered combinations taught, recorded and reproduced?"
+        },
+        {
+          "id": "EI-Q10",
+          "text": "What limits prevent chained elemental effects from producing unlimited resources or power?"
+        }
+      ]
+    },
+    {
+      "code": "CB",
+      "name": "Colony construction and settlement design",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "CB-Q01",
+          "text": "Which structures are necessary for the first playable settlement?"
+        },
+        {
+          "id": "CB-Q02",
+          "text": "Should buildings be assembled from interchangeable modules, standardized footprints or a hybrid?"
+        },
+        {
+          "id": "CB-Q03",
+          "text": "How should building placement use the approved terrain, elevation and edge standards without reopening them?"
+        },
+        {
+          "id": "CB-Q04",
+          "text": "What makes a construction site eligible: terrain, resources, access, worker capabilities and other conditions?"
+        },
+        {
+          "id": "CB-Q05",
+          "text": "Can players expand, repair, dismantle and repurpose existing structures?"
+        },
+        {
+          "id": "CB-Q06",
+          "text": "How do paths, entrances and dinosaur-sized access influence settlement design?"
+        },
+        {
+          "id": "CB-Q07",
+          "text": "Which buildings require specialized operating staff rather than functioning passively?"
+        },
+        {
+          "id": "CB-Q08",
+          "text": "How should housing, pens, storage and workshops handle capacity and overcrowding?"
+        },
+        {
+          "id": "CB-Q09",
+          "text": "How should structural damage, maintenance and environmental exposure affect buildings?"
+        },
+        {
+          "id": "CB-Q10",
+          "text": "Can the player save or reuse construction layouts without bypassing physical resource requirements?"
+        }
+      ]
+    },
+    {
+      "code": "RC",
+      "name": "Resources, crafting and equipment",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "RC-Q01",
+          "text": "Which resource families are needed for the initial economy?"
+        },
+        {
+          "id": "RC-Q02",
+          "text": "How should resource quality, weight, volume, spoilage and durability apply only where meaningful?"
+        },
+        {
+          "id": "RC-Q03",
+          "text": "How should extraction affect finite deposits, renewable resources and surrounding ecology?"
+        },
+        {
+          "id": "RC-Q04",
+          "text": "Which transformations require recipes and which allow player-created compatible input combinations?"
+        },
+        {
+          "id": "RC-Q05",
+          "text": "How should tools, clothing, weapons, armor and dinosaur equipment be crafted and repaired?"
+        },
+        {
+          "id": "RC-Q06",
+          "text": "Should equipment quality depend on materials, skill, conditions or several factors?"
+        },
+        {
+          "id": "RC-Q07",
+          "text": "How should equipment slots and attachments restrict physically incompatible items?"
+        },
+        {
+          "id": "RC-Q08",
+          "text": "What should happen to resources and equipment when items break, decay or are dismantled?"
+        },
+        {
+          "id": "RC-Q09",
+          "text": "How should shortages be communicated and alternative materials discovered?"
+        },
+        {
+          "id": "RC-Q10",
+          "text": "What economic limits prevent self-sustaining production loops from creating resources without inputs?"
+        }
+      ]
+    },
+    {
+      "code": "LG",
+      "name": "Logistics, automation and activity scheduling",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "LG-Q01",
+          "text": "How should players establish resource priorities and minimum reserves?"
+        },
+        {
+          "id": "LG-Q02",
+          "text": "Which storage restrictions and delivery destinations can the player configure?"
+        },
+        {
+          "id": "LG-Q03",
+          "text": "How are transport tasks matched to available humans, dinosaurs, equipment and routes?"
+        },
+        {
+          "id": "LG-Q04",
+          "text": "How should tasks reserve resources and workers without causing deadlocks or duplicate allocations?"
+        },
+        {
+          "id": "LG-Q05",
+          "text": "What should autonomous workers do when a route, destination or resource becomes unavailable?"
+        },
+        {
+          "id": "LG-Q06",
+          "text": "How should competing personal needs, emergencies and departmental assignments be prioritized?"
+        },
+        {
+          "id": "LG-Q07",
+          "text": "Which recurring production rules can players configure without writing scripts?"
+        },
+        {
+          "id": "LG-Q08",
+          "text": "How should the interface expose bottlenecks, stalled tasks and reasons for failed automation?"
+        },
+        {
+          "id": "LG-Q09",
+          "text": "Can the player create reusable teams, policies or work orders across departments?"
+        },
+        {
+          "id": "LG-Q10",
+          "text": "What should happen to in-progress activities when players pause, cancel or change priorities?"
+        }
+      ]
+    },
+    {
+      "code": "EC",
+      "name": "Living ecosystems and biomes",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "EC-Q01",
+          "text": "Which initial biomes provide meaningfully different gameplay rather than only visual variation?"
+        },
+        {
+          "id": "EC-Q02",
+          "text": "How should predator–prey relationships and vegetation regeneration influence resource availability?"
+        },
+        {
+          "id": "EC-Q03",
+          "text": "Should wild populations reproduce, migrate and compete for habitat under shared ecological rules?"
+        },
+        {
+          "id": "EC-Q04",
+          "text": "How do weather, seasons and day–night cycles affect food, movement and animal behavior?"
+        },
+        {
+          "id": "EC-Q05",
+          "text": "What limits apply to hunting, land clearing and resource extraction before ecological damage occurs?"
+        },
+        {
+          "id": "EC-Q06",
+          "text": "Can players restore habitats, protect species and encourage sustainable populations?"
+        },
+        {
+          "id": "EC-Q07",
+          "text": "How should environmental hazards vary across biomes without relying on arbitrary random punishment?"
+        },
+        {
+          "id": "EC-Q08",
+          "text": "Which ecological changes should persist across simulation detail levels?"
+        },
+        {
+          "id": "EC-Q09",
+          "text": "Can elemental activity reshape local ecosystems, and what prevents irreversible accidental imbalance?"
+        },
+        {
+          "id": "EC-Q10",
+          "text": "How should ecosystem information become known through observation and scouting?"
+        }
+      ]
+    },
+    {
+      "code": "WX",
+      "name": "World generation, territories and scouting",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "WX-Q01",
+          "text": "Should the world be generated from a seed, authored regions or a hybrid?"
+        },
+        {
+          "id": "WX-Q02",
+          "text": "How large should the initially explorable world be relative to the home colony?"
+        },
+        {
+          "id": "WX-Q03",
+          "text": "What makes a territory distinct: ecology, resources, inhabitants, terrain or elemental conditions?"
+        },
+        {
+          "id": "WX-Q04",
+          "text": "How do territories become discovered, mapped and updated over time?"
+        },
+        {
+          "id": "WX-Q05",
+          "text": "How should fog of war distinguish unexplored, previously observed and currently visible information?"
+        },
+        {
+          "id": "WX-Q06",
+          "text": "Can players claim, settle or lose territories, and what does ownership mean?"
+        },
+        {
+          "id": "WX-Q07",
+          "text": "Which geographic barriers require special transport, technology or elemental capabilities?"
+        },
+        {
+          "id": "WX-Q08",
+          "text": "How should scouting reports communicate uncertainty and outdated information?"
+        },
+        {
+          "id": "WX-Q09",
+          "text": "Which significant individuals, populations and historical events must persist when simulation detail changes?"
+        },
+        {
+          "id": "WX-Q10",
+          "text": "How should players revisit known locations without resetting their previous discoveries or consequences?"
+        }
+      ]
+    },
+    {
+      "code": "EX",
+      "name": "Expeditions and remote activities",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "EX-Q01",
+          "text": "Which expedition purposes are essential: scouting, taming, hunting, trade, rescue or combat?"
+        },
+        {
+          "id": "EX-Q02",
+          "text": "How should players choose expedition participants, supplies, equipment and destinations?"
+        },
+        {
+          "id": "EX-Q03",
+          "text": "Should expeditions be directly controlled, autonomously simulated or switch between the two?"
+        },
+        {
+          "id": "EX-Q04",
+          "text": "How should travel time, route conditions and supply consumption be determined?"
+        },
+        {
+          "id": "EX-Q05",
+          "text": "What meaningful decisions should arise during remote encounters?"
+        },
+        {
+          "id": "EX-Q06",
+          "text": "When can players recall, redirect or reinforce an expedition?"
+        },
+        {
+          "id": "EX-Q07",
+          "text": "How should injuries, lost supplies and stranded participants be handled?"
+        },
+        {
+          "id": "EX-Q08",
+          "text": "How do discovered dinosaurs and collected resources return to the home colony?"
+        },
+        {
+          "id": "EX-Q09",
+          "text": "Can expeditions establish outposts or camps, and what additional scope would that require?"
+        },
+        {
+          "id": "EX-Q10",
+          "text": "How should the home colony continue operating while the player focuses on a remote activity?"
+        }
+      ]
+    },
+    {
+      "code": "FA",
+      "name": "AI civilizations, diplomacy and conflict",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "FA-Q01",
+          "text": "How many independently developing civilizations should a typical world contain?"
+        },
+        {
+          "id": "FA-Q02",
+          "text": "Should AI civilizations use the same capability and resource rules at appropriate simulation detail?"
+        },
+        {
+          "id": "FA-Q03",
+          "text": "What distinct cultural, economic or ecological priorities make settlements behave differently?"
+        },
+        {
+          "id": "FA-Q04",
+          "text": "How do AI settlements acquire knowledge, dinosaurs and elemental capabilities over time?"
+        },
+        {
+          "id": "FA-Q05",
+          "text": "What determines relationships, hostility, alliances and willingness to trade?"
+        },
+        {
+          "id": "FA-Q06",
+          "text": "How should negotiation and trade work without requiring an extensive narrative dialogue system?"
+        },
+        {
+          "id": "FA-Q07",
+          "text": "Can settlements migrate, decline, merge or disappear through understandable causes?"
+        },
+        {
+          "id": "FA-Q08",
+          "text": "Which actions should allow recruitment, asylum or peaceful integration of outsiders?"
+        },
+        {
+          "id": "FA-Q09",
+          "text": "How should hostile factions decide when to raid or withdraw without targeting the player arbitrarily?"
+        },
+        {
+          "id": "FA-Q10",
+          "text": "What information about foreign civilizations should be available before diplomatic or military decisions?"
+        }
+      ]
+    },
+    {
+      "code": "CO",
+      "name": "Combat and colony defense",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "CO-Q01",
+          "text": "Should combat emphasize tactical direct control, autonomous behavior or a hybrid consistent with D06?"
+        },
+        {
+          "id": "CO-Q02",
+          "text": "How do physical attributes, learned skills, anatomy, equipment and elemental abilities contribute to combat?"
+        },
+        {
+          "id": "CO-Q03",
+          "text": "Which attack, defense, movement and support capabilities are necessary for the initial combat system?"
+        },
+        {
+          "id": "CO-Q04",
+          "text": "How should terrain, range, line of sight and dinosaur size affect engagements?"
+        },
+        {
+          "id": "CO-Q05",
+          "text": "How do formations, mounted combat and coordinated human–dinosaur teams work?"
+        },
+        {
+          "id": "CO-Q06",
+          "text": "What should determine retreat, surrender, morale and loss of control?"
+        },
+        {
+          "id": "CO-Q07",
+          "text": "How should defensive structures interact with mobile defenders and resource logistics?"
+        },
+        {
+          "id": "CO-Q08",
+          "text": "What distinguishes defensive combat, hunting and encounters without duplicating their underlying mechanics?"
+        },
+        {
+          "id": "CO-Q09",
+          "text": "How should combat injuries, deaths, recovery and captured individuals be resolved?"
+        },
+        {
+          "id": "CO-Q10",
+          "text": "What prevents a single dominant species or elemental combination from trivializing defense?"
+        }
+      ]
+    },
+    {
+      "code": "PR",
+      "name": "Civilization progression and knowledge",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "PR-Q01",
+          "text": "How should the three approved human, dinosaur and ecosystem progression trees be organized?"
+        },
+        {
+          "id": "PR-Q02",
+          "text": "What are meaningful dependencies between those trees without creating mandatory linear progression?"
+        },
+        {
+          "id": "PR-Q03",
+          "text": "What unlocks should require accumulated knowledge, practical achievements, resources or infrastructure?"
+        },
+        {
+          "id": "PR-Q04",
+          "text": "Should civilization advancement use shared knowledge, research activities, milestones or a combination?"
+        },
+        {
+          "id": "PR-Q05",
+          "text": "How should knowledge be discovered, recorded, taught and potentially lost?"
+        },
+        {
+          "id": "PR-Q06",
+          "text": "Which essential information must always remain visible regardless of discovery progress?"
+        },
+        {
+          "id": "PR-Q07",
+          "text": "How should advanced discoveries become usable by ordinary individuals without granting automatic mastery?"
+        },
+        {
+          "id": "PR-Q08",
+          "text": "Can players pursue different progression paths without permanently blocking basic survival capabilities?"
+        },
+        {
+          "id": "PR-Q09",
+          "text": "What distinguishes civilization advancement from individual skill mastery and inherited traits?"
+        },
+        {
+          "id": "PR-Q10",
+          "text": "How should the player identify meaningful next goals without being forced through a single prescribed route?"
+        }
+      ]
+    },
+    {
+      "code": "CL",
+      "name": "Collection, history and replayability",
+      "stage": "Gameplay",
+      "questions": [
+        {
+          "id": "CL-Q01",
+          "text": "Which discoveries belong in the living encyclopedia: species, traits, techniques, environments or other records?"
+        },
+        {
+          "id": "CL-Q02",
+          "text": "Should collection track encountered, studied, tamed, bred and mastered states separately?"
+        },
+        {
+          "id": "CL-Q03",
+          "text": "How should rare individuals and traits be celebrated without introducing artificial rarity tiers by default?"
+        },
+        {
+          "id": "CL-Q04",
+          "text": "What historical records should preserve deceased individuals, lost bloodlines and achievements?"
+        },
+        {
+          "id": "CL-Q05",
+          "text": "How should players compare individuals and identify useful combinations while preserving progressive knowledge?"
+        },
+        {
+          "id": "CL-Q06",
+          "text": "Should the game have a victory condition, open-ended play or optional milestone objectives?"
+        },
+        {
+          "id": "CL-Q07",
+          "text": "What makes a new playthrough meaningfully different beyond random starting statistics?"
+        },
+        {
+          "id": "CL-Q08",
+          "text": "Should custom seeds, scenarios or starting conditions be available in the first release?"
+        },
+        {
+          "id": "CL-Q09",
+          "text": "What should happen after colony collapse: end the run, continue with survivors or offer a new settlement?"
+        },
+        {
+          "id": "CL-Q10",
+          "text": "How much explicit narrative is useful while preserving the simulation-first product vision?"
+        }
+      ]
+    },
+    {
+      "code": "TM",
+      "name": "Time, difficulty and consequences",
+      "stage": "Detail",
+      "questions": [
+        {
+          "id": "TM-Q01",
+          "text": "What in-game calendar and time compression make both daily work and generations enjoyable?"
+        },
+        {
+          "id": "TM-Q02",
+          "text": "Which acceleration speeds should be available subject to actual simulation performance?"
+        },
+        {
+          "id": "TM-Q03",
+          "text": "Which events should automatically pause or slow time, and which settings are configurable?"
+        },
+        {
+          "id": "TM-Q04",
+          "text": "How should difficulty adjust pressure, hazards and recovery without replacing shared mechanics?"
+        },
+        {
+          "id": "TM-Q05",
+          "text": "Should difficulty be changeable during a playthrough, and what effects should that have?"
+        },
+        {
+          "id": "TM-Q06",
+          "text": "What warnings should precede avoidable irreversible losses?"
+        },
+        {
+          "id": "TM-Q07",
+          "text": "Which consequences are recoverable, permanent or dependent on severity and circumstances?"
+        },
+        {
+          "id": "TM-Q08",
+          "text": "Should saving and reloading be unrestricted, or should optional challenge settings limit it?"
+        },
+        {
+          "id": "TM-Q09",
+          "text": "How should unexpected events remain understandable and fair without eliminating uncertainty?"
+        },
+        {
+          "id": "TM-Q10",
+          "text": "How should a player safely step away during an active session while preserving the approved no-offline rule?"
+        }
+      ]
+    },
+    {
+      "code": "UX",
+      "name": "Player controls, interface and accessibility",
+      "stage": "Experience",
+      "questions": [
+        {
+          "id": "UX-Q01",
+          "text": "What default camera movement, zoom and selection controls best suit an isometric desktop game?"
+        },
+        {
+          "id": "UX-Q02",
+          "text": "How should players select and inspect individuals, buildings, teams and territories?"
+        },
+        {
+          "id": "UX-Q03",
+          "text": "Which information belongs in immediate overlays versus detailed management screens?"
+        },
+        {
+          "id": "UX-Q04",
+          "text": "How should colony alerts be prioritized, grouped and dismissed?"
+        },
+        {
+          "id": "UX-Q05",
+          "text": "What should a player see when an activity cannot begin or is progressing inefficiently?"
+        },
+        {
+          "id": "UX-Q06",
+          "text": "How should the player navigate between colony management, world map and active expeditions?"
+        },
+        {
+          "id": "UX-Q07",
+          "text": "What tutorial approach teaches reusable mechanics without overwhelming new players?"
+        },
+        {
+          "id": "UX-Q08",
+          "text": "Which input remapping, text scaling, contrast and color-independent indicators should be supported?"
+        },
+        {
+          "id": "UX-Q09",
+          "text": "Which motion, flashing effects, audio cues and pause accessibility settings are required?"
+        },
+        {
+          "id": "UX-Q10",
+          "text": "What localization and readable terminology requirements should shape interface design from the start?"
+        }
+      ]
+    },
+    {
+      "code": "AR",
+      "name": "Visual production and audio",
+      "stage": "Production",
+      "questions": [
+        {
+          "id": "AR-Q01",
+          "text": "Which initial asset families are required for a representative playable vertical slice?"
+        },
+        {
+          "id": "AR-Q02",
+          "text": "Which unresolved art deliverables remain after the frozen terrain and asset-family planning standards are reviewed?"
+        },
+        {
+          "id": "AR-Q03",
+          "text": "What minimum animation set is necessary for each initial human and dinosaur activity family?"
+        },
+        {
+          "id": "AR-Q04",
+          "text": "How should modular art quality be assessed across approved sprite geometry, layers and movement directions?"
+        },
+        {
+          "id": "AR-Q05",
+          "text": "Which effects communicate elemental activity, injury, selection and resource flow without obscuring readability?"
+        },
+        {
+          "id": "AR-Q06",
+          "text": "What criteria determine when a visual variation is sufficiently distinct at normal gameplay zoom?"
+        },
+        {
+          "id": "AR-Q07",
+          "text": "Which sounds communicate work, animal behavior, weather, danger and elemental actions?"
+        },
+        {
+          "id": "AR-Q08",
+          "text": "Should music adapt to colony state, exploration and combat, or remain primarily ambient?"
+        },
+        {
+          "id": "AR-Q09",
+          "text": "What asset provenance, attribution and human review records are required for open-source distribution?"
+        },
+        {
+          "id": "AR-Q10",
+          "text": "What asset acceptance process preserves the approved concept board and art direction without repeated regeneration?"
+        }
+      ]
+    },
+    {
+      "code": "TE",
+      "name": "Technical planning, saves and performance",
+      "stage": "Engineering",
+      "questions": [
+        {
+          "id": "TE-Q01",
+          "text": "What is the minimum supported desktop hardware and operating-system target for the first release?"
+        },
+        {
+          "id": "TE-Q02",
+          "text": "What representative colony size, active expedition count and world size should performance testing target?"
+        },
+        {
+          "id": "TE-Q03",
+          "text": "How should simulation time and rendering remain separated while using the approved Godot 4 .NET stack?"
+        },
+        {
+          "id": "TE-Q04",
+          "text": "What persistent identities and state must survive saves, loads and transitions between detail levels?"
+        },
+        {
+          "id": "TE-Q05",
+          "text": "Should simulation results be reproducible from a seed and equivalent player inputs, and to what extent?"
+        },
+        {
+          "id": "TE-Q06",
+          "text": "How should save formats be versioned, migrated and protected against corruption?"
+        },
+        {
+          "id": "TE-Q07",
+          "text": "What data boundaries allow species, activities and assets to be extended without duplicating mechanics?"
+        },
+        {
+          "id": "TE-Q08",
+          "text": "Should modding be exposed in the initial release or preserved only as a future-compatible design consideration?"
+        },
+        {
+          "id": "TE-Q09",
+          "text": "Which ordinary tests and benchmarks demonstrate the core systems behave correctly before expanding content?"
+        },
+        {
+          "id": "TE-Q10",
+          "text": "What diagnostics should explain failed activities, invalid data and simulation performance issues during development?"
+        }
+      ]
+    },
+    {
+      "code": "RE",
+      "name": "First playable scope, distribution and release",
+      "stage": "Engineering",
+      "questions": [
+        {
+          "id": "RE-Q01",
+          "text": "What is the smallest playable scenario that demonstrates the approved core loop?"
+        },
+        {
+          "id": "RE-Q02",
+          "text": "Which human roles, dinosaur species, resources, structures and elemental abilities must be included in that scenario?"
+        },
+        {
+          "id": "RE-Q03",
+          "text": "Which approved systems can be represented minimally at first without changing their long-term design?"
+        },
+        {
+          "id": "RE-Q04",
+          "text": "What explicit acceptance criteria define the first playable milestone?"
+        },
+        {
+          "id": "RE-Q05",
+          "text": "What should playtesting measure before investing in broader content or advanced simulation detail?"
+        },
+        {
+          "id": "RE-Q06",
+          "text": "Which project licensing terms should apply to code, assets, documentation and third-party material?"
+        },
+        {
+          "id": "RE-Q07",
+          "text": "How should free play, open-source access and any optional commercial distribution coexist?"
+        },
+        {
+          "id": "RE-Q08",
+          "text": "Which distribution platforms are appropriate after desktop playability has been verified?"
+        },
+        {
+          "id": "RE-Q09",
+          "text": "What release packaging, installation instructions and offline behavior must be verified?"
+        },
+        {
+          "id": "RE-Q10",
+          "text": "What conditions must be met before revisiting deferred multiplayer, rather than expanding the single-player scope now?"
+        }
+      ]
+    }
+  ]
+}
