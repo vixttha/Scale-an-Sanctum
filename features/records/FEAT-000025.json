@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000025",
   "title": "Independent headless world simulation",
-  "summary": "While the player mainly manages the rendered home base, the outside world independently develops without requiring full graphical simulation. Model external populations, events, attacks, rival settlements, migration, resources and expeditions. Simulation continues during active play; offline/closed-game progression is not approved. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "summary": "While the player mainly manages the rendered home base, the outside world independently develops without requiring full graphical simulation. Model external populations, events, attacks, rival settlements, migration, resources and expeditions. Simulation continues only during active play, with player-controlled pause and time acceleration. Pausing freezes the world; closing stops simulation; loading resumes saved state. No offline progression or required background service. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -11,9 +11,9 @@
   ],
   "acceptance_criteria": [
     "External territories develop while the player manages the home base.",
-    "Outside events can alter populations, settlements, resources or threats without full rendering.",
+    "Outside events alter populations, settlements, resources or threats without full rendering. Relevance-based changes in simulation detail preserve significant identities, bloodlines and consequences without arbitrary regeneration.",
     "Expeditions and attacks can emerge from this state.",
-    "Save/pause and offline progression semantics remain for review; no always-online service is implied."
+    "The world advances during active play with player-controlled pause and time acceleration. Pausing freezes simulation, closing stops it, and loading resumes saved state. No offline progression or required background service."
   ],
   "testing": {
     "status": "untested"

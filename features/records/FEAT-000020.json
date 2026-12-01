@@ -10,7 +10,7 @@
     "IDEA-000020"
   ],
   "acceptance_criteria": [
-    "Producers, stores and consumers exchange identifiable resources.",
+    "Producers, stores and consumers exchange identifiable resources occupying physical locations. Compatible humans and dinosaurs transport resources through autonomous logistics according to player priorities.",
     "Human and dinosaur needs affect colony resource demand.",
     "Scarcity and renewable supply create observable consequences under reviewed rules."
   ],

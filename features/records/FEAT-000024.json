@@ -12,7 +12,7 @@
   "acceptance_criteria": [
     "Wild populations and resources change according to ecological rules.",
     "Colony activities can influence local conditions.",
-    "Ecological feedback can affect survival, discovery and expeditions without relying solely on scripted events."
+    "Ecological feedback affects survival, discovery and expeditions without relying solely on scripted events. Meaningful adversity permits mitigation and recovery where applicable while preserving permanent consequences."
   ],
   "testing": {
     "status": "untested"

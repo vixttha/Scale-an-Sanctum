@@ -1,0 +1,92 @@
+{
+  "document_id": "SAS-RR-002",
+  "part": 2,
+  "parent": "ceb9758ea4d0607d26341e9e9f539e79976fa575",
+  "criterion_replacements": [
+    {
+      "record": "FEAT-000017",
+      "position": 3,
+      "source": "D01 · MP-16",
+      "before": "Combination rules and eligible participants are separately reviewed; not every pairing must create a new element.",
+      "after": "Players can discover compatible elemental interactions through separately reviewed eligibility and combination rules. Not every pairing must create a new element, and visual composability does not establish gameplay permission."
+    },
+    {
+      "record": "FEAT-000018",
+      "position": 3,
+      "source": "D03 · D08",
+      "before": "Inputs, outputs, constraints and modifiers compose while preserving meaningful species and profession differences.",
+      "after": "Inputs, outputs, constraints and modifiers compose while preserving meaningful species and profession differences. Activities reuse applicable lifecycle stages from request and eligibility through execution, resolution, consequences and recovery, allowing branching, repetition and supporting tasks."
+    },
+    {
+      "record": "FEAT-000020",
+      "position": 1,
+      "source": "D07",
+      "before": "Producers, stores and consumers exchange identifiable resources.",
+      "after": "Producers, stores and consumers exchange identifiable resources occupying physical locations. Compatible humans and dinosaurs transport resources through autonomous logistics according to player priorities."
+    },
+    {
+      "record": "FEAT-000022",
+      "position": 1,
+      "source": "D06–D08",
+      "before": "Players can assign and prioritize reusable work and transport tasks.",
+      "after": "Players assign and prioritize reusable work and transport activities through civilization priorities, departments, teams and direct individual management, with intervention in autonomous activities."
+    },
+    {
+      "record": "FEAT-000023",
+      "position": 1,
+      "source": "D05 · D11",
+      "before": "Human, dinosaur and ecosystem progression have distinct development paths.",
+      "after": "Human development, dinosaur evolution and ecosystem mastery retain distinct, interconnected development paths. Natural potential, individual experience, directed training and civilization-wide knowledge remain distinguishable."
+    },
+    {
+      "record": "FEAT-000024",
+      "position": 3,
+      "source": "D12",
+      "before": "Ecological feedback can affect survival, discovery and expeditions without relying solely on scripted events.",
+      "after": "Ecological feedback affects survival, discovery and expeditions without relying solely on scripted events. Meaningful adversity permits mitigation and recovery where applicable while preserving permanent consequences."
+    },
+    {
+      "record": "FEAT-000025",
+      "position": 2,
+      "source": "D09",
+      "before": "Outside events can alter populations, settlements, resources or threats without full rendering.",
+      "after": "Outside events alter populations, settlements, resources or threats without full rendering. Relevance-based changes in simulation detail preserve significant identities, bloodlines and consequences without arbitrary regeneration."
+    },
+    {
+      "record": "FEAT-000025",
+      "position": 4,
+      "source": "D10",
+      "before": "Save/pause and offline progression semantics remain for review; no always-online service is implied.",
+      "after": "The world advances during active play with player-controlled pause and time acceleration. Pausing freezes simulation, closing stops it, and loading resumes saved state. No offline progression or required background service."
+    },
+    {
+      "record": "FEAT-000030",
+      "position": 1,
+      "source": "D11",
+      "before": "Players can discover and record distinct dinosaur species and individual variants.",
+      "after": "Players discover and record distinct dinosaur species and individual variants. Essential management information remains accessible, while observation, research, specialists and experimentation reveal deeper knowledge. Preserve accumulated knowledge and do not prohibit experimentation solely because information is unknown."
+    },
+    {
+      "record": "FEAT-000030",
+      "position": 4,
+      "source": "D12",
+      "before": "Long-term objectives and loss/persistence rules are separately reviewed.",
+      "after": "Long-term objectives and detailed persistence rules require design review. Adversity follows understandable conditions with actionable warnings where possible, opportunities for mitigation and recovery, and permanent consequences including death and extinction."
+    }
+  ],
+  "summary_replacements": [
+    {
+      "record": "IDEA-000025",
+      "source": "D10",
+      "before": "While the player mainly manages the rendered home base, the outside world independently develops without requiring full graphical simulation. Model external populations, events, attacks, rival settlements, migration, resources and expeditions. Simulation continues during active play; offline/closed-game progression is not approved.",
+      "after": "While the player mainly manages the rendered home base, the outside world independently develops without requiring full graphical simulation. Model external populations, events, attacks, rival settlements, migration, resources and expeditions. Simulation continues only during active play, with player-controlled pause and time acceleration. Pausing freezes the world; closing stops simulation; loading resumes saved state. No offline progression or required background service."
+    },
+    {
+      "record": "FEAT-000025",
+      "source": "D10",
+      "before": "While the player mainly manages the rendered home base, the outside world independently develops without requiring full graphical simulation. Model external populations, events, attacks, rival settlements, migration, resources and expeditions. Simulation continues during active play; offline/closed-game progression is not approved. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+      "after": "While the player mainly manages the rendered home base, the outside world independently develops without requiring full graphical simulation. Model external populations, events, attacks, rival settlements, migration, resources and expeditions. Simulation continues only during active play, with player-controlled pause and time acceleration. Pausing freezes the world; closing stops simulation; loading resumes saved state. No offline progression or required background service. Draft feature requirements for later owner review; concept acceptance is not implementation authorization."
+    }
+  ],
+  "independent_schema_field_preflight": "Passed for 9 modified records; native validation not executed."
+}

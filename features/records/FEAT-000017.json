@@ -12,7 +12,7 @@
   "acceptance_criteria": [
     "The four thematic pairings do not impose automatic power rankings.",
     "Elemental interactions can support complementary or opposing effects.",
-    "Combination rules and eligible participants are separately reviewed; not every pairing must create a new element."
+    "Players can discover compatible elemental interactions through separately reviewed eligibility and combination rules. Not every pairing must create a new element, and visual composability does not establish gameplay permission."
   ],
   "testing": {
     "status": "untested"

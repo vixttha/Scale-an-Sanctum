@@ -10,7 +10,7 @@
     "IDEA-000022"
   ],
   "acceptance_criteria": [
-    "Players can assign and prioritize reusable work and transport tasks.",
+    "Players assign and prioritize reusable work and transport activities through civilization priorities, departments, teams and direct individual management, with intervention in autonomous activities.",
     "Humans and dinosaurs cooperate in resource chains.",
     "Resource availability, storage and task capabilities constrain automation.",
     "Automation reduces repetitive micromanagement while exposing meaningful bottlenecks."

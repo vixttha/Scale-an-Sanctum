@@ -1,0 +1,53 @@
+{
+  "document_id": "SAS-RR-002",
+  "revision": 2,
+  "date": "2026-11-30",
+  "authority": "Owner approved nineteen exact replacement criteria and preservation of all identities and frozen decisions, then separately authorized application to Provenistem and native validation; no game implementation.",
+  "reviewed_baseline": "10bf31e45e06140f7d250b008e306c7e0bf40c6b",
+  "application_parent": "67764753177def13af5f15278e9f7eef4df38d27",
+  "game_design_revision": "5001c5417d4b5b1ef8935fde988494470d8a4910",
+  "source_paths": [
+    "context/ideas/IDEA-000018.md",
+    "context/ideas/IDEA-000031.md",
+    "context/archive/SAS-MDR-001/scale-sanctum-master-design-resolution-reconciled-r1.json"
+  ],
+  "counts": {
+    "ideas": 32,
+    "features": 30,
+    "criteria": 101,
+    "unchanged": 82,
+    "revised": 19,
+    "removed": 0,
+    "feature_records_with_criterion_changes": 16
+  },
+  "criterion_receipts": [
+    "criterion-receipt-part-1.json",
+    "criterion-receipt-part-2.json"
+  ],
+  "dispositions": {
+    "R01": "Conflict preserved. Earlier Game-Design records paid Steam/open-source direction; newer accepted SAS-MDR-001 RE-Q07/08 explicitly retains freely playable builds and source access, permits paid convenience/support only by separate approval, and does not commit to a distribution platform. IDEA-000031 unchanged; owner reconciliation required for any change.",
+    "R02": "Refer to accepted SAS-MDR-001 relationship design; do not reopen resolved matters or infer numerical tuning. IDEA-000012 remains exploring; no status promotion.",
+    "R03": "Refer to accepted ED/EI resolutions and F02/F05; initial human-mediated awakening is distinct from later learned independent techniques and partner-required actions. Exact tuning remains open.",
+    "R04": "Accepted F03/F04 covers bounded reservations, persistent resource accounting, identity continuity and exactly-once committed consequences across detail transitions. Exact implementation deferred.",
+    "R05": "Resolved by D10; IDEA/FEAT-000025 summaries synchronized.",
+    "R06": "Single-player 2D first; future 3D deferred, multiplayer parked. RE-Q02 is accepted internal first-playable scope, not public release.",
+    "R07": "Revision 2, original concept and MP-01–20 are frozen planning standards; individual artwork and technical qualification pending."
+  },
+  "preserved": [
+    "D01–D12",
+    "HM-01–HM-06",
+    "MD-01–MD-10",
+    "SAS-MDR-001 all 320 answers and F01–F07 immutable archive",
+    "Art Direction Revision 2",
+    "original approved concept board",
+    "MP-01–MP-20",
+    "all canonical identities, lifecycle, implementation, testing and release fields",
+    "original record wording retained in exact parent revision and before/after receipts",
+    "existing package and derived indexes"
+  ],
+  "validation": {
+    "independent_structural_preflight": "Passed: all 18 modified records against pinned bundled schema constraints and field-level checks. 19 replacements, no criterion deletions. Full native validation not performed.",
+    "native": "NOT_EXECUTED: available connector reads/writes GitHub but cannot execute Python; cloud container cannot resolve GitHub; no existing workflow in pinned tree. Do not claim native qualification.",
+    "gameplay": "Not executed or authorized."
+  }
+}

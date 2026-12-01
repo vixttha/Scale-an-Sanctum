@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "IDEA-000025",
   "title": "Independent headless world simulation",
-  "summary": "While the player mainly manages the rendered home base, the outside world independently develops without requiring full graphical simulation. Model external populations, events, attacks, rival settlements, migration, resources and expeditions. Simulation continues during active play; offline/closed-game progression is not approved.",
+  "summary": "While the player mainly manages the rendered home base, the outside world independently develops without requiring full graphical simulation. Model external populations, events, attacks, rival settlements, migration, resources and expeditions. Simulation continues only during active play, with player-controlled pause and time acceleration. Pausing freezes the world; closing stops simulation; loading resumes saved state. No offline progression or required background service.",
   "kind": "feature",
   "origin": {
     "created_by": "joint",

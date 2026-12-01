@@ -10,10 +10,10 @@
     "IDEA-000030"
   ],
   "acceptance_criteria": [
-    "Players can discover and record distinct dinosaur species and individual variants.",
+    "Players discover and record distinct dinosaur species and individual variants. Essential management information remains accessible, while observation, research, specialists and experimentation reveal deeper knowledge. Preserve accumulated knowledge and do not prohibit experimentation solely because information is unknown.",
     "Bloodlines, traits and specialized breeds remain meaningful collection targets.",
     "Collection and discovery feed breeding, colony growth and exploration.",
-    "Long-term objectives and loss/persistence rules are separately reviewed."
+    "Long-term objectives and detailed persistence rules require design review. Adversity follows understandable conditions with actionable warnings where possible, opportunities for mitigation and recovery, and permanent consequences including death and extinction."
   ],
   "testing": {
     "status": "untested"

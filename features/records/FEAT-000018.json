@@ -12,7 +12,7 @@
   "acceptance_criteria": [
     "Distinct activities such as farming, cooking and crafting can be represented through reusable functional rules.",
     "Humans, dinosaurs and structures can fulfill compatible roles without duplicating activity-specific systems.",
-    "Inputs, outputs, constraints and modifiers compose while preserving meaningful species and profession differences.",
+    "Inputs, outputs, constraints and modifiers compose while preserving meaningful species and profession differences. Activities reuse applicable lifecycle stages from request and eligibility through execution, resolution, consequences and recovery, allowing branching, repetition and supporting tasks.",
     "Module contracts are designed before choosing software architecture."
   ],
   "testing": {
