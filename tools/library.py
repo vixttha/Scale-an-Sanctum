@@ -3780,7 +3780,709 @@ def traceability(argv):
     return 0
 
 
+# Human-readable record pages: Markdown-only, derived from one validated record.
+RECORD_PAGE_MAX_OUTPUT = 4 * 1024 * 1024
+
+
+def record_page_text(value):
+    """Render record prose as data, not Markdown syntax or active destinations."""
+    parts = []
+    for ch in str(value):
+        if ch == "\\":
+            parts.append("&#92;&#92;")
+        elif not ch.isprintable():
+            codepoint = ord(ch)
+            parts.append("&#92;u%04x" % codepoint if codepoint <= 0xffff
+                         else "&#92;U%08x" % codepoint)
+        elif ch.isascii() and not (ch.isalnum() or ch == " "):
+            parts.append("&#%d;" % ord(ch))
+        else:
+            parts.append(ch)
+    return "".join(parts)
+
+
+def record_page_markdown(snapshot, ident):
+    row = snapshot["rows"][ident]
+    idea = ident.startswith("IDEA-")
+    kind = "idea" if idea else "feature"
+    section = kind + "s"
+    path = f"{section}/records/{ident}.json"
+    text = record_page_text
+    lines = [
+        f"# {ident} — {text(row['title'])}", "",
+        "> Derived record page v1. Canonical JSON remains authoritative.",
+        "> Recorded decisions, testing, criteria and evidence are not independent verification or authorization.",
+        "> Links assume the conventional retained page location; no file is written.",
+        "> Record-controlled punctuation is escaped; nonprinting characters are shown as visible escapes.",
+        "", "## Identity and summary", "",
+    ]
+
+    def field(label, value):
+        lines.append(f"- **{label}:** {text(value)}")
+
+    def heading(label):
+        lines.extend(["", "## " + label, ""])
+
+    def collection(label, values):
+        heading(label)
+        if not values:
+            lines.append("None recorded.")
+        else:
+            lines.extend(f"{i}. {text(value)}" for i, value in enumerate(values, 1))
+
+    def relations(label, targets):
+        heading(label)
+        if not targets:
+            lines.append("None recorded.")
+        for target in targets:
+            target_section = "ideas" if target.startswith("IDEA-") else "features"
+            relative = "../records/" if section == target_section else f"../../{target_section}/records/"
+            lines.append(f"- [{target}]({relative}{target}.json) — "
+                         f"{text(snapshot['rows'][target]['title'])}")
+
+    field("Schema version", row["schema_version"])
+    field("Record ID", ident)
+    field("Record type", kind)
+    field("Kind", row["kind"])
+    lines.extend(["", "Summary: " + text(row["summary"])])
+    heading("Recorded status")
+    field("Lifecycle", row["lifecycle_status"])
+    field("Implementation", row["implementation_status"])
+    if row["implementation_status"] == "not_applicable":
+        lines.append("- Implementation is recorded as inapplicable.")
+    if idea:
+        heading("Origin and assessment")
+        field("Created by", row["origin"]["created_by"])
+        field("Source", row["origin"]["source"])
+        field("Importance", row["importance"])
+        field("Complexity", row["complexity"])
+        collection("Categories", row["categories"])
+        collection("Benefits", row["benefits"])
+        collection("Risks", row["risks"])
+        heading("Recorded decision")
+        decision = row.get("decision")
+        if decision is None:
+            lines.append("Not recorded.")
+        else:
+            field("Decided by", decision["decided_by"])
+            field("Decided at", decision["decided_at"])
+            field("Reason", decision["reason"])
+        groups = snapshot["groups"][ident]
+        relations("Directly referenced ideas", groups["referenced_ideas"])
+        relations("Directly referencing ideas", sorted(groups["referencing_ideas"]))
+        relations("Directly associated features", sorted(groups["associated_features"]))
+    else:
+        relations("Direct originating ideas", row["idea_ids"])
+        collection("Recorded acceptance criteria (not fulfillment)", row["acceptance_criteria"])
+    heading("Recorded testing")
+    testing = row["testing"]
+    field("Status", testing["status"])
+    outcome = search_state(testing.get("outcome"))
+    field("Outcome", outcome["value"] if outcome["state"] != "missing" else "Not recorded")
+    collection("Testing references", testing.get("refs", []))
+    heading("Recorded evidence occurrences")
+    if not row["evidence"]:
+        lines.append("None recorded.")
+    evidence_fields = (("relation", "Relation"), ("claim", "Claim"), ("repository", "Repository"),
+                       ("commit", "Commit"), ("path", "Path")) if idea else (
+                       ("kind", "Kind"), ("claim", "Claim"), ("source_sha", "Source SHA"),
+                       ("source_path", "Source path"), ("receipt", "Receipt"))
+    for ordinal, item in enumerate(row["evidence"], 1):
+        lines.extend(["", f"### Occurrence {ordinal}", ""])
+        for key, label in evidence_fields:
+            field(label, item[key])
+    if not idea:
+        heading("Release membership")
+        field("Recorded value", row["release_membership"])
+    heading("Context")
+    dossier = snapshot["dossiers"].get(ident)
+    if dossier is None:
+        lines.append("No contextual dossier recorded.")
+    else:
+        lines.append(f"Available: [Contextual dossier](../../{dossier['path']}). Body not included.")
+    heading("Source and freshness")
+    lines.extend([
+        f"- [Canonical JSON](../records/{ident}.json)",
+        f"- Canonical catalog-relative path: {path}",
+        f"- Conventional retained page: {section}/pages/{ident}.md",
+        f"- Catalog fingerprint algorithm: {snapshot['basis']['algorithm']}",
+        f"- Catalog fingerprint: {snapshot['basis']['digest']}",
+        f"- Normalized record SHA-256: {snapshot['files'][path]}",
+        "- Page format version: 1",
+        "- Only fields applicable to this record type are presented.",
+    ])
+    omitted = len(set(row) - set(COMPARE_STANDARD[kind]["properties"]))
+    if omitted:
+        lines.append(f"- {omitted} host-specific extension field(s) omitted; inspect canonical JSON.")
+    else:
+        lines.append("- No host-specific extension fields omitted.")
+    return "\n".join(lines) + "\n"
+
+
+def record_page(argv):
+    parser = argparse.ArgumentParser(description="Render one derived canonical record page",
+                                     allow_abbrev=False)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--id", required=True)
+    parser.add_argument("--expect-basis")
+    args = parser.parse_args(argv)
+    try:
+        search_identifier(args.id)
+        if args.expect_basis is not None and not re.fullmatch(r"[a-f0-9]{64}", args.expect_basis):
+            raise ValueError("expected catalog fingerprint must be 64 lowercase hexadecimal characters")
+    except ValueError as exc:
+        parser.error(str(exc))
+    try:
+        snapshot = compare_load(args.root.absolute(), "record page", None)
+        if args.expect_basis is not None and args.expect_basis != snapshot["basis"]["digest"]:
+            raise ValueError("catalog fingerprint changed; regenerate from reviewed inputs")
+        if args.id not in snapshot["rows"]:
+            raise ValueError("unknown canonical record ID: " + args.id)
+        result = record_page_markdown(snapshot, args.id)
+        encoded = result.encode("utf-8")
+        if len(encoded) > RECORD_PAGE_MAX_OUTPUT:
+            raise ValueError("record page exceeds 4 MiB; no partial page emitted")
+    except (ValueError, OSError, UnicodeError, RecursionError, TypeError, KeyError,
+            AttributeError, OverflowError, StopIteration) as exc:
+        print("FAIL:", ascii(str(exc))[:4096], file=sys.stderr)
+        return 1
+    if hasattr(sys.stdout, "buffer"):
+        sys.stdout.buffer.write(encoded)
+    else:
+        sys.stdout.write(result)
+    return 0
+
+
+# Category navigation is an additive, unfiltered mode of existing search.
+def category_navigation_request(args):
+    if not args.categories:
+        raise ValueError("--navigation requires --categories")
+    if (any(getattr(args, name) is not None for name in
+            ("id", "term", "phrase", "match", "field", "filter", "sort", "direction", "source_sha"))
+            or args.include_context or args.excerpt):
+        raise ValueError("category navigation accepts only root, format, limit, offset and expected digests")
+    query, offset = search_request(args)
+    # Do not add any fields or defaults to the legacy search request.
+    query["mode"] = "category_navigation"
+    return query, offset
+
+
+def category_navigation_report(snapshot, query, offset):
+    ideas, features = snapshot["ideas"], snapshot["features"]
+    memberships = {}
+    for ident, row in ideas.items():
+        for label in row["categories"]:
+            memberships.setdefault(label, []).append(ident)
+    total = sum(map(len, memberships.values()))
+    limit = query["limit"]
+    results = []
+    position = 0
+    for label in sorted(memberships):
+        ids = memberships[label]
+        count = len(ids)
+        if position + count <= offset:
+            position += count
+            continue
+        if len(results) == limit:
+            break
+        start = max(0, offset - position)
+        for ident in sorted(ids)[start:start + limit - len(results)]:
+            row = ideas[ident]
+            results.append({
+                "category": label, "category_idea_count": count, "idea_id": ident,
+                "title": row["title"], "path": f"ideas/records/{ident}.json",
+                "lifecycle_status": row["lifecycle_status"],
+                "implementation_status": row["implementation_status"],
+                "associated_feature_count": len(snapshot["groups"][ident]["associated_features"]),
+            })
+        position += count
+    more = offset + len(results) < total
+    return {
+        "schema_version": 1, "mode": query["mode"], "basis": snapshot["basis"],
+        "query": query,
+        "query_digest": {"algorithm": SEARCH_QUERY_ALGORITHM, "digest": search_digest(query)},
+        "catalog_counts": {"ideas": len(ideas), "features": len(features)},
+        "category_summary": {"unique_categorized_ideas": len(ideas),
+                             "total_categories": len(memberships),
+                             "total_memberships": total, "absent": 0,
+                             "inapplicable": len(features)},
+        "pagination": {"total_matches": total, "returned": len(results), "offset": offset,
+                       "limit": limit, "has_more": more,
+                       "next_offset": offset + len(results) if more else None},
+        "results": results, "diagnostics": [],
+        "authority": "Derived read-only navigation; canonical Idea categories are authoritative. "
+                     "Feature counts are direct relationship context, not category membership or completion.",
+    }
+
+
+def category_navigation_markdown(report):
+    page = report["pagination"]
+    summary = report["category_summary"]
+    counts = report["catalog_counts"]
+    out = ["# Category navigation (derived)", "", "> " + report["authority"],
+           "> Links resolve from the catalog root; retain only with authorization.",
+           "> Category labels are displayed as quoted JSON strings; exact data is in the structured report.",
+           "",
+           f"Ideas: {counts['ideas']}; Features: {counts['features']}.",
+           f"Categorized Ideas: {summary['unique_categorized_ideas']}; "
+           f"categories: {summary['total_categories']}; memberships: {summary['total_memberships']}.",
+           f"Applicable but absent: {summary['absent']}; Features (not applicable): {summary['inapplicable']}.",
+           "Invalid missing or empty Idea categories fail catalog validation.",
+           f"Memberships: {page['total_matches']}; returned: {page['returned']}; "
+           f"offset: {page['offset']}; limit: {page['limit']}.",
+           f"Next offset: {page['next_offset'] if page['has_more'] else 'None'}.",
+           f"Catalog basis: {report['basis']['digest']}",
+           f"Query digest: {report['query_digest']['digest']}", ""]
+    previous = None
+    for row in report["results"]:
+        label = row["category"]
+        if label != previous:
+            # Quoted, reversible representation distinguishes whitespace and controls.
+            # Encode punctuation before Markdown parsing; visible escapes for all spaces
+            # avoid HTML collapsing distinct category labels into identical headings.
+            display = json.dumps(label, ensure_ascii=True).replace(" ", r"\u0020")
+            out.extend(["", "## Category: " + record_page_text(display).replace("&#92;&#92;", "&#92;"),
+                        f"{row['category_idea_count']} Ideas in this category (complete catalog).", "",
+                        "| Idea | Title | Lifecycle | Implementation | Associated Features |",
+                        "| --- | --- | --- | --- | ---: |"])
+            previous = label
+        ident = row["idea_id"]
+        out.append(f"| [{ident}]({row['path']}) | {record_page_text(row['title'])} | "
+                   f"{record_page_text(row['lifecycle_status'])} | "
+                   f"{record_page_text(row['implementation_status'])} | {row['associated_feature_count']} |")
+    if not report["results"]:
+        out.extend(["", "No matching memberships."])
+    out.extend(["", "Complete structured report (inert data):", ""])
+    out.extend("    " + line for line in json.dumps(report, ensure_ascii=True, indent=2, sort_keys=True).splitlines())
+    return "\n".join(out) + "\n"
+
+
+def category_navigation(root, args, parser):
+    try:
+        query, offset = category_navigation_request(args)
+    except (ValueError, UnicodeError) as exc:
+        parser.error(ascii(str(exc)))
+    try:
+        snapshot = compare_load(root, "category navigation", None)
+        if args.expect_basis is not None and args.expect_basis != snapshot["basis"]["digest"]:
+            raise ValueError("catalog basis changed; restart category navigation")
+        if args.expect_query is not None and args.expect_query != search_digest(query):
+            raise ValueError("query digest changed; restart category navigation")
+        report = category_navigation_report(snapshot, query, offset)
+        result = (json.dumps(report, ensure_ascii=True, indent=2, sort_keys=True) + "\n"
+                  if args.format == "json" else category_navigation_markdown(report))
+        encoded = result.encode("utf-8")
+        if len(encoded) > SEARCH_MAX_OUTPUT:
+            raise ValueError("category navigation response exceeds 4 MiB; use smaller page")
+    except (ValueError, OSError, UnicodeError, RecursionError, TypeError, KeyError,
+            AttributeError, OverflowError, StopIteration) as exc:
+        print("FAIL:", ascii(str(exc))[:4096], file=sys.stderr)
+        return 1
+    if hasattr(sys.stdout, "buffer"):
+        sys.stdout.buffer.write(encoded)
+    else:
+        sys.stdout.write(result)
+    return 0
+
+
+# Offline Project Map v1: a complete, read-only projection of one catalog.
+PROJECT_MAP_MAX_OUTPUT = 16 * 1024 * 1024
+
+
+class ProjectMapBudget:
+    """Count required encoded bytes before retaining a derived contribution."""
+
+    def __init__(self, limit):
+        self.remaining = limit
+
+    def charge(self, count):
+        if count > self.remaining:
+            raise ValueError("complete project map exceeds 16 MiB; no partial map emitted")
+        self.remaining -= count
+
+
+class ProjectMapOutput:
+    """Bounded UTF-8 accumulation; no successful output until complete."""
+
+    def __init__(self, limit):
+        self.budget = ProjectMapBudget(limit)
+        self.data = bytearray()
+
+    def write(self, fragment):
+        encoded = fragment.encode("utf-8")
+        self.budget.charge(len(encoded))
+        self.data.extend(encoded)
+
+    def append(self, fragment):
+        self.write(fragment + "\n")
+
+    def extend(self, fragments):
+        for fragment in fragments:
+            self.append(fragment)
+
+    def finish(self):
+        return self.data.decode("utf-8")
+
+
+def project_map_json(report, limit=None):
+    if limit is None:
+        limit = PROJECT_MAP_MAX_OUTPUT
+    out = ProjectMapOutput(limit)
+    encoder = json.JSONEncoder(ensure_ascii=True, indent=2, sort_keys=True)
+    for fragment in encoder.iterencode(report):
+        out.write(fragment)
+    out.write("\n")
+    return out.finish()
+
+
+def project_map_report(snapshot, limit=None, fmt="html"):
+    if limit is None:
+        limit = PROJECT_MAP_MAX_OUTPUT
+    budget = ProjectMapBudget(limit)
+    # Every charged contribution is a distinct required substring in the
+    # selected output. Omitted markup, indentation and other fields only
+    # increase its size; this is a lower bound, not an estimated memory cap.
+    title_sizes = {}
+
+    def title_size(ident):
+        if ident not in title_sizes:
+            title = snapshot["rows"][ident]["title"]
+            title_sizes[ident] = len(project_map_text(title).encode("utf-8"))
+        return title_sizes[ident]
+
+    def label_size(label):
+        encoded = json.dumps(label, ensure_ascii=True)
+        return len((project_map_escape(encoded) if fmt == "html" else encoded).encode("utf-8"))
+
+    def identifier_size(ident):
+        # JSON includes the quoted identifier; HTML includes both anchor
+        # destination and visible identifier in each navigation reference.
+        return len(ident) + 2 if fmt == "json" else 2 * len(ident)
+
+    def reference_size(ident):
+        return identifier_size(ident) + (title_size(ident) if fmt == "html" else 0)
+
+    records, edges, categories, contexts = [], [], {}, {}
+    no_origin = []
+    incident = set()
+    for ident, row in sorted(snapshot["rows"].items()):
+        idea = ident.startswith("IDEA-")
+        kind = "idea" if idea else "feature"
+        path = f"{kind}s/records/{ident}.json"
+        groups = snapshot["groups"][ident]
+        dossier = snapshot["dossiers"].get(ident)
+        # The record detail contains its identifier, title and summary.
+        budget.charge(len(ident) + sum(len((project_map_text(row[key]) if fmt == "html"
+                                          else json.dumps(row[key], ensure_ascii=True)).encode("utf-8"))
+                                        for key in ("title", "summary")))
+        record = {
+            "id": ident, "record_type": kind, "kind": row["kind"],
+            "title": row["title"], "summary": row["summary"],
+            "lifecycle_status": row["lifecycle_status"],
+            "implementation_status": row["implementation_status"],
+            "testing_status": row["testing"]["status"],
+            "testing_outcome": search_state(row["testing"].get("outcome")),
+            "path": path, "record_digest": snapshot["files"][path],
+            "dossier": {"available": dossier is not None,
+                        "path": dossier["path"] if dossier else None},
+        }
+        if idea:
+            record.update(categories=list(row["categories"]),
+                          referenced_ideas=list(groups["referenced_ideas"]),
+                          referencing_ideas=sorted(groups["referencing_ideas"]),
+                          associated_features=sorted(groups["associated_features"]))
+            for label in row["categories"]:
+                if label not in categories:
+                    budget.charge(label_size(label))
+                budget.charge(reference_size(ident))
+                categories.setdefault(label, []).append(ident)
+            targets, edge_type = row["related_ideas"], "related_idea"
+        else:
+            record.update(originating_ideas=list(row["idea_ids"]),
+                          category_presence="inapplicable",
+                          release_membership=row["release_membership"])
+            targets, edge_type = row["idea_ids"], "originating_idea"
+            if not targets:
+                no_origin.append(ident)
+            for target in targets:
+                for label in snapshot["ideas"][target]["categories"]:
+                    # Charge distinct required origin-context output before
+                    # materializing the category, Feature or origin reference.
+                    if label not in contexts:
+                        budget.charge(label_size(label))
+                    group = contexts.setdefault(label, {})
+                    if ident not in group:
+                        budget.charge(reference_size(ident))
+                    budget.charge(reference_size(target))
+                    group.setdefault(ident, []).append(target)
+        for target in targets:
+            budget.charge(identifier_size(ident) + identifier_size(target) + len(edge_type))
+            edges.append({"source": ident, "type": edge_type, "target": target})
+            incident.update((ident, target))
+        records.append(record)
+    edges.sort(key=lambda edge: (edge["source"], edge["type"], edge["target"]))
+    isolated = sorted(set(snapshot["rows"]) - incident)
+    return {
+        "schema_version": 1,
+        "authority": "Derived read-only snapshot; canonical JSON is authoritative. "
+                     "Recorded states are not verified fulfillment, approval or release authority.",
+        "basis": snapshot["basis"],
+        "counts": {
+            "ideas": len(snapshot["ideas"]), "features": len(snapshot["features"]),
+            "records": len(records), "related_idea_edges": sum(e["type"] == "related_idea" for e in edges),
+            "originating_idea_edges": sum(e["type"] == "originating_idea" for e in edges),
+            "edges": len(edges), "connected_records": len(incident),
+            "disconnected_records": len(isolated), "categories": len(categories),
+            "idea_category_memberships": sum(map(len, categories.values())),
+        },
+        "records": records, "edges": edges,
+        "categories": [{"label": label, "idea_ids": sorted(categories[label])}
+                       for label in sorted(categories)],
+        "feature_origin_context": {
+            "groups": [{"label": label, "features": [
+                {"feature_id": ident, "idea_ids": sorted(origins)}
+                for ident, origins in sorted(contexts[label].items())]}
+                for label in sorted(contexts)],
+            "without_origins": sorted(no_origin),
+        },
+        "disconnected_records": isolated,
+        "diagnostics": [
+            "Feature category metadata is not applicable; origin context is derived, not membership.",
+            "Dossier bodies, evidence bodies, acceptance criteria, decisions and host extensions are excluded.",
+            "Review confidential material before retaining or sharing; no secret scanning or evidence authentication.",
+        ],
+    }
+
+
+def project_map_escape(value):
+    """Escape all five HTML-sensitive characters using the allowed runtime primitives."""
+    return (value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace('"', "&quot;").replace("'", "&#x27;"))
+
+
+def project_map_text(value):
+    """HTML text only; preserve visible distinctions for controls and backslashes."""
+    parts = []
+    for ch in str(value):
+        if ch == "\\":
+            parts.append("\\\\")
+        elif not ch.isprintable() and ch != " ":
+            codepoint = ord(ch)
+            parts.append("\\u%04x" % codepoint if codepoint <= 0xffff
+                         else "\\U%08x" % codepoint)
+        else:
+            parts.append(ch)
+    return project_map_escape("".join(parts))
+
+
+def project_map_html(report, limit=None):
+    """Fixed script-free document. Untrusted text never controls attributes."""
+    if limit is None:
+        limit = PROJECT_MAP_MAX_OUTPUT
+    text = project_map_text
+    records = {record["id"]: record for record in report["records"]}
+    out = ProjectMapOutput(limit)
+    out.append("""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Provenistem — Offline Project Map</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f5f7fa;--ink:#172638;--muted:#46596c;--line:#c7d1db;--blue:#124e80}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{max-width:76rem;margin:auto;padding:clamp(1rem,3vw,2rem)}
+header{border-bottom:1px solid var(--line)} h1,h2,h3,h4{line-height:1.3}
+h1{font-size:clamp(1.8rem,4vw,3rem)} h2{font-size:1.45rem;margin-top:0}
+a{color:var(--blue);text-underline-offset:.18em} a:focus-visible,summary:focus-visible{outline:3px solid #175b96;outline-offset:3px}
+nav ul{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:0;list-style:none}
+section,article{min-width:0;background:white;border:1px solid var(--line);border-radius:.65rem;margin:0 0 1rem;padding:clamp(.8rem,2vw,1.4rem)}
+article{border-left:4px solid var(--blue)}
+:target{outline:3px solid #175b96;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.8rem}
+dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.25rem .75rem;margin:.5rem 0}
+dt{font-weight:650}dd{margin:0;min-width:0}ul{padding-inline-start:1.5rem}
+code,pre{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.value{white-space:pre-wrap;overflow-wrap:anywhere}.muted{color:var(--muted)}
+summary{cursor:pointer;font-weight:650}.skip{display:inline-block;margin-bottom:.5rem}
+@media(max-width:38rem){dl{grid-template-columns:1fr}dd{margin-bottom:.35rem}}
+</style>
+</head>
+<body>
+<header id="top">
+<a class="skip" href="#overview">Skip to overview</a>
+<p class="muted">Provenistem / Derived snapshot</p>
+<h1>Offline Project Map</h1>
+<nav aria-label="Map sections"><ul>
+<li><a href="#overview">Overview</a></li><li><a href="#ideas">Ideas</a></li>
+<li><a href="#categories">Idea categories</a></li><li><a href="#features">Features</a></li>
+<li><a href="#origins">Feature origin context</a></li><li><a href="#disconnected">Disconnected records</a></li>
+<li><a href="#relationships">Directed edges</a></li><li><a href="#records">Record details</a></li>
+</ul></nav></header><main>""")
+
+    def field(label, value):
+        out.append(f'<dt>{text(label)}</dt><dd class="value">{text(value)}</dd>')
+
+    def links(ids):
+        if not ids:
+            out.append("<p>None recorded.</p>")
+            return
+        out.append("<ul>")
+        for ident in ids:
+            out.append(f'<li><a href="#{ident}">{ident}</a> — '
+                       f'<span class="value">{text(records[ident]["title"])}</span></li>')
+        out.append("</ul>")
+
+    def category_label(label):
+        # Quoted escaped JSON representation preserves exact whitespace and code points.
+        return project_map_escape(json.dumps(label, ensure_ascii=True))
+
+    out.extend(['<section id="overview"><h2>Overview</h2>',
+                f'<p>{text(report["authority"])}</p>', '<div class="grid"><dl>'])
+    count_labels = {
+        "ideas": "Ideas", "features": "Features", "records": "Total records",
+        "related_idea_edges": "Idea → Idea edges", "originating_idea_edges": "Feature → Idea edges",
+        "edges": "Total directed edges", "connected_records": "Connected records",
+        "disconnected_records": "Disconnected records", "categories": "Exact category labels",
+        "idea_category_memberships": "Declared Idea category memberships",
+    }
+    for key, label in count_labels.items():
+        field(label, report["counts"][key])
+    out.append("</dl><dl>")
+    field("Map format version", report["schema_version"])
+    field("Catalog fingerprint algorithm", report["basis"]["algorithm"])
+    field("Catalog fingerprint", report["basis"]["digest"])
+    out.append("</dl></div>")
+    for diagnostic in report["diagnostics"]:
+        out.append(f"<p>{text(diagnostic)}</p>")
+    out.append("</section>")
+    out.append('<section id="ideas"><h2>Ideas Library</h2>')
+    links([r["id"] for r in report["records"] if r["record_type"] == "idea"])
+    out.append("</section>")
+    out.append('<section id="categories"><h2>Declared Idea categories</h2>')
+    if not report["categories"]:
+        out.append("<p>No category memberships.</p>")
+    for group in report["categories"]:
+        out.append(f'<h3 class="value">{category_label(group["label"])}</h3>')
+        links(group["idea_ids"])
+    out.append("</section>")
+    out.append('<section id="features"><h2>Features Library</h2><p>Category metadata: not applicable.</p>')
+    links([r["id"] for r in report["records"] if r["record_type"] == "feature"])
+    out.append("</section>")
+    out.append('<section id="origins"><h2>Feature origin context</h2>'
+               '<p>Categories of directly originating Ideas only. No Feature category membership is assigned.</p>')
+    if not report["feature_origin_context"]["groups"]:
+        out.append("<p>No category-associated origin context.</p>")
+    for group in report["feature_origin_context"]["groups"]:
+        out.append(f'<h3 class="value">{category_label(group["label"])}</h3><ul>')
+        for item in group["features"]:
+            ident = item["feature_id"]
+            out.append(f'<li><a href="#{ident}">{ident}</a> — '
+                       f'<span class="value">{text(records[ident]["title"])}</span>'
+                       '<p>Direct originating Ideas in this context:</p>')
+            links(item["idea_ids"])
+            out.append("</li>")
+        out.append("</ul>")
+    out.append("<h3>Features without originating Ideas</h3>")
+    links(report["feature_origin_context"]["without_origins"])
+    out.append("</section>")
+    out.append('<section id="disconnected"><h2>Disconnected records</h2>'
+               '<p>No incoming or outgoing canonical edge.</p>')
+    links(report["disconnected_records"])
+    out.append("</section>")
+    out.append('<section id="relationships"><h2>Directed canonical edges</h2>'
+               '<p>Source → target. Reverse navigation and category references do not add edges.</p>')
+    if report["edges"]:
+        out.append("<ul>")
+        for edge in report["edges"]:
+            source, target = edge["source"], edge["target"]
+            out.append(f'<li><a href="#{source}">{source}</a> → '
+                       f'<a href="#{target}">{target}</a> — {text(edge["type"])}</li>')
+        out.append("</ul>")
+    else:
+        out.append("<p>No canonical edges.</p>")
+    out.append("</section>")
+    out.append('<section id="records"><h2>Record details</h2>')
+    if not report["records"]:
+        out.append("<p>No canonical records.</p>")
+    for record in report["records"]:
+        ident = record["id"]
+        out.append(f'<article id="{ident}"><h3>{ident} — '
+                   f'<span class="value">{text(record["title"])}</span></h3>'
+                   f'<p class="value">{text(record["summary"])}</p><dl>')
+        for key, label in (("record_type", "Record type"), ("kind", "Kind"),
+                           ("lifecycle_status", "Lifecycle"), ("implementation_status", "Implementation"),
+                           ("testing_status", "Testing status")):
+            field(label, record[key])
+        outcome = record["testing_outcome"]
+        field("Testing outcome state", outcome["state"])
+        field("Testing outcome", outcome["value"] if outcome["value"] is not None else "Not recorded")
+        field("Canonical source path", record["path"])
+        field("Normalized record SHA-256", record["record_digest"])
+        field("Dossier availability", "Available" if record["dossier"]["available"] else "Not recorded")
+        if record["dossier"]["available"]:
+            field("Dossier source path", record["dossier"]["path"])
+        if record["record_type"] == "feature":
+            field("Category metadata", "Not applicable")
+            field("Recorded release membership", record["release_membership"])
+        out.append("</dl>")
+        if record["record_type"] == "idea":
+            out.append("<h4>Declared categories</h4><ul>")
+            for label in record["categories"]:
+                out.append(f'<li class="value">{category_label(label)}</li>')
+            out.append("</ul>")
+            for key, label in (("referenced_ideas", "Directly referenced Ideas (outgoing)"),
+                               ("referencing_ideas", "Directly referencing Ideas (incoming)"),
+                               ("associated_features", "Directly associated Features (incoming)")):
+                out.append(f"<h4>{label}</h4>")
+                links(record[key])
+        else:
+            out.append("<h4>Directly originating Ideas (outgoing)</h4>")
+            links(record["originating_ideas"])
+        out.append('<p><a href="#top">Return to map navigation</a></p></article>')
+    out.extend(["</section>", "</main>",
+                '<footer><p>Snapshot only. Regenerate after source changes; retain or share only with authorization.</p></footer>',
+                "</body>", "</html>"])
+    return out.finish()
+
+
+def project_map(argv):
+    parser = argparse.ArgumentParser(description="Render a complete offline project map",
+                                     allow_abbrev=False)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--format", choices=("html", "json"), default="html")
+    parser.add_argument("--expect-basis")
+    args = parser.parse_args(argv)
+    if args.expect_basis is not None and not re.fullmatch(r"[a-f0-9]{64}", args.expect_basis):
+        parser.error("expected catalog fingerprint must be 64 lowercase hexadecimal characters")
+    try:
+        snapshot = compare_load(args.root.absolute(), "project map", None)
+        if args.expect_basis is not None and args.expect_basis != snapshot["basis"]["digest"]:
+            raise ValueError("catalog basis changed; regenerate from reviewed inputs")
+        report = project_map_report(snapshot, PROJECT_MAP_MAX_OUTPUT, args.format)
+        result = (project_map_json(report, PROJECT_MAP_MAX_OUTPUT) if args.format == "json"
+                  else project_map_html(report, PROJECT_MAP_MAX_OUTPUT))
+        encoded = result.encode("utf-8")
+        if len(encoded) > PROJECT_MAP_MAX_OUTPUT:
+            raise ValueError("complete project map exceeds 16 MiB; no partial map emitted")
+    except (ValueError, OSError, UnicodeError, RecursionError, TypeError, KeyError,
+            AttributeError, OverflowError, StopIteration) as exc:
+        print("FAIL:", ascii(str(exc))[:4096], file=sys.stderr)
+        return 1
+    if hasattr(sys.stdout, "buffer"):
+        sys.stdout.buffer.write(encoded)
+    else:
+        sys.stdout.write(result)
+    return 0
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "project-map":
+        raise SystemExit(project_map(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "record-page":
+        raise SystemExit(record_page(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "traceability":
         raise SystemExit(traceability(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "history":
@@ -3809,6 +4511,7 @@ if __name__ == "__main__":
     parser.add_argument("--limit", type=int)
     parser.add_argument("--offset", type=int)
     parser.add_argument("--categories", action="store_true")
+    parser.add_argument("--navigation", action="store_true")
     parser.add_argument("--excerpt", action="store_true")
     parser.add_argument("--source-sha")
     parser.add_argument("--expect-basis")
@@ -3829,6 +4532,8 @@ if __name__ == "__main__":
     parser.add_argument("--expect-after-basis")
     parser.add_argument("--expect-comparison")
     args = parser.parse_args()
+    if args.navigation and args.action != "search":
+        parser.error("--navigation requires search --categories")
     if args.action == "compare":
         if (args.root is not None or args.context or args.title is not None or args.expect_empty or args.basis or
                 any(getattr(args, name) is not None for name in ("term", "phrase", "match", "field", "filter",
@@ -3845,6 +4550,8 @@ if __name__ == "__main__":
     if args.action == "search":
         if args.context or args.title is not None or args.expect_empty or args.basis:
             parser.error("search does not accept --context, --title, --expect-empty or --basis")
+        if args.navigation:
+            raise SystemExit(category_navigation(args.root.absolute(), args, parser))
         raise SystemExit(search(args.root.absolute(), args, parser))
     if (any(getattr(args, name) is not None for name in
             ("term", "phrase", "match", "field", "filter", "sort", "direction", "limit",

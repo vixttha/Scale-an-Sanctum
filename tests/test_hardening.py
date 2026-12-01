@@ -877,5 +877,283 @@ class HardeningTests(unittest.TestCase):
         self.traceability_negative_cli("--format", "json", expected=1)
 
 
+    def test_record_page_invalid_usage_unknown_ids_and_prior_action_isolation(self):
+        for flags in ((), ("--id","../outside"), ("--id","idea-000001"),
+                      ("--id","IDEA-000001","--expect-basis","bad"),
+                      ("--id","IDEA-000001","--format","json"),
+                      ("--id","IDEA-000001","--output","file.md")):
+            with self.subTest(flags=flags):
+                self.traceability_negative_cli(*flags, action="record-page", expected=2)
+        self.traceability_negative_cli("--id","IDEA-999999", action="record-page", expected=1)
+        self.traceability_negative_cli("--id","IDEA-000001","--expect-basis","b"*64,
+                                       action="record-page", expected=1)
+        self.traceability_negative_cli("--id","IDEA-000001","--output","file.md",
+                                       action="search", expected=2)
+
+    def test_record_page_complete_catalog_validation_and_output_refusal(self):
+        row = self.example("idea")
+        self.write("ideas", row)
+        invalid = self.example("feature")
+        invalid["idea_ids"] = ["IDEA-999999"]
+        self.write("features", invalid)
+        self.traceability_negative_cli("--id",row["id"], action="record-page", expected=1)
+        (self.root / "features/records/FEAT-000001.json").unlink()
+        output, diagnostic = io.StringIO(), io.StringIO()
+        with patch.object(library, "RECORD_PAGE_MAX_OUTPUT", 1):
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(diagnostic):
+                self.assertEqual(library.record_page(["--root",str(self.root),"--id",row["id"]]), 1)
+        self.assertEqual(output.getvalue(), "")
+        self.assertIn("4 MiB", diagnostic.getvalue())
+
+    def test_record_page_record_controlled_markdown_is_inert_in_all_contexts(self):
+        import html
+        payload = "A # heading\n- [x] [link](https://evil.invalid) ![image](https://evil.invalid/img) <script> &lt; @user www.evil.invalid a@evil.invalid #123 \u202e \x60code\x60 \\ literal"
+        row = self.example("idea")
+        row["title"] = payload
+        row["summary"] = payload
+        row["origin"]["source"] = payload
+        row["benefits"] = [payload]
+        row["evidence"] = [{"relation":"context","claim":payload,"repository":"example/repo",
+                            "commit":"a"*40,"path":"notes/example.md"}]
+        self.write("ideas", row)
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(library.record_page(["--root",str(self.root),"--id",row["id"]]), 0)
+        page = output.getvalue()
+        for unsafe in ("<script>", "[link](", "![image](", "https://evil.invalid", "@user",
+                       "www.evil.invalid", "a@evil.invalid", "#123", "\u202e", "\n- [x]", "\x60code\x60"):
+            self.assertNotIn(unsafe,page)
+        decoded = html.unescape(page)
+        self.assertIn(r"A # heading\u000a- [x]", decoded)
+        self.assertIn(r"\u202e", decoded)
+        self.assertIn(r"\\ literal", decoded)
+        self.assertIn("[Canonical JSON](../records/IDEA-000001.json)",page)
+
+    def test_record_page_rejects_invalid_unselected_dossier(self):
+        row = self.example("idea")
+        self.write("ideas",row)
+        folder = self.root / "context/features"
+        folder.mkdir(parents=True)
+        (folder / "FEAT-000099.md").write_text("Orphan context",encoding="utf-8")
+        self.traceability_negative_cli("--id",row["id"],action="record-page",expected=1)
+
+
+
+    def test_category_navigation_rejects_conflicting_and_other_action_arguments(self):
+        for flags in (("--navigation",),("--categories","--navigation","--id","IDEA-000001"),
+                      ("--categories","--navigation","--filter","category=x"),
+                      ("--categories","--navigation","--term","x"),
+                      ("--categories","--navigation","--phrase","x"),
+                      ("--categories","--navigation","--match","all"),
+                      ("--categories","--navigation","--field","title"),
+                      ("--categories","--navigation","--include-context"),
+                      ("--categories","--navigation","--sort","id"),
+                      ("--categories","--navigation","--direction","asc"),
+                      ("--categories","--navigation","--excerpt"),
+                      ("--categories","--navigation","--source-sha","a"*40),
+                      ("--categories","--navigation","--context"),
+                      ("--categories","--navigation","--limit","501"),
+                      ("--categories","--navigation","--offset","1"),
+                      ("--categories","--navigation","--expect-basis","bad")):
+            with self.subTest(flags=flags):
+                self.search_negative_cli(*flags,expected=2)
+        for action in ("check","build","reconcile","relationships","prioritize","capture","compare",
+                       "history","traceability","record-page"):
+            with self.subTest(action=action):
+                self.search_negative_cli("--navigation",action=action,expected=2)
+
+    def test_category_navigation_invalid_catalog_metadata_and_unselected_records(self):
+        for bad in (None, [], ["repeat","repeat"], 7, [""]):
+            with self.subTest(bad=bad):
+                row = self.example("idea")
+                if bad is None:
+                    row.pop("categories")
+                else:
+                    row["categories"] = bad
+                self.write("ideas",row)
+                self.search_negative_cli("--categories","--navigation")
+        self.write("ideas",self.example("idea"))
+        f = self.example("feature")
+        f["idea_ids"] = ["IDEA-999999"]
+        self.write("features",f)
+        self.search_negative_cli("--categories","--navigation")
+        (self.root/"features/records/FEAT-000001.json").unlink()
+        folder = self.root/"context/features"
+        folder.mkdir(parents=True)
+        (folder/"FEAT-000099.md").write_text("orphan",encoding="utf-8")
+        self.search_negative_cli("--categories","--navigation")
+
+    def test_category_navigation_safe_rendering_and_output_boundary(self):
+        import argparse
+        payload = "A # heading\n| [link](https://evil.invalid) <script> @user \u202e"
+        row = self.example("idea")
+        row["title"] = payload
+        row["categories"] = [payload]
+        self.write("ideas",row)
+        snapshot = library.compare_load(self.root,"test",None)
+        query = {"mode":"category_navigation","limit":100}
+        report = library.category_navigation_report(snapshot,query,0)
+        page = library.category_navigation_markdown(report)
+        visible = page.split("Complete structured report (inert data):",1)[0]
+        for unsafe in ("<script>","[link](","https://evil.invalid","@user","\u202e","\n| [link]"):
+            self.assertNotIn(unsafe,visible)
+        self.assertIn("[IDEA-000001](ideas/records/IDEA-000001.json)",visible)
+        self.assertEqual(report["results"][0]["category"],payload)
+        args = argparse.Namespace(categories=True,id=None,term=None,phrase=None,match=None,field=None,
+                                  filter=None,sort=None,direction=None,source_sha=None,include_context=False,
+                                  excerpt=False,limit=None,offset=None,expect_basis=None,expect_query=None,format="json")
+        output, diagnostic = io.StringIO(), io.StringIO()
+        with patch.object(library,"SEARCH_MAX_OUTPUT",1):
+            with contextlib.redirect_stdout(output),contextlib.redirect_stderr(diagnostic):
+                self.assertEqual(library.category_navigation(self.root,args,argparse.ArgumentParser()),1)
+        self.assertEqual(output.getvalue(),"")
+        self.assertIn("4 MiB",diagnostic.getvalue())
+
+
+
+    def test_project_map_invalid_usage_and_other_action_isolation(self):
+        for flags in (("--format","markdown"),("--expect-basis","bad"),
+                      ("--output","index.html"),("--id","IDEA-000001"),("--navigation",),
+                      ("--categories",),("--limit","1"),("--source-sha","a"*40),("--context",),
+                      ("--for","json")):
+            with self.subTest(flags=flags):
+                self.search_negative_cli(*flags,action="project-map",expected=2)
+        self.search_negative_cli("--expect-basis","a"*64,action="project-map",expected=1)
+        for action in ("check","build","reconcile","relationships","prioritize","capture","search",
+                       "compare","history","traceability","record-page"):
+            with self.subTest(action=action):
+                self.search_negative_cli("--format","html",action=action,expected=2)
+
+    def test_project_map_rejects_invalid_catalog_and_dossiers(self):
+        row = self.example("idea")
+        row["categories"] = []
+        self.write("ideas",row)
+        self.search_negative_cli(action="project-map")
+        row = self.example("idea")
+        row["related_ideas"] = ["IDEA-999999"]
+        self.write("ideas",row)
+        self.search_negative_cli(action="project-map")
+        self.write("ideas",self.example("idea"))
+        f = self.example("feature")
+        f["idea_ids"] = ["IDEA-999999"]
+        self.write("features",f)
+        self.search_negative_cli(action="project-map")
+        (self.root/"features/records/FEAT-000001.json").unlink()
+        folder = self.root/"context/features"
+        folder.mkdir(parents=True)
+        (folder/"FEAT-000099.md").write_text("orphan",encoding="utf-8")
+        self.search_negative_cli(action="project-map")
+
+    def test_project_map_untrusted_content_inert_and_no_external_resources(self):
+        from html.parser import HTMLParser
+        payload = '"><script src="https://evil.invalid/x"></script><img src=x onerror="alert(1)"><a href="javascript:alert(1)">evil</a>\n\u202e &lt; \\ literal'
+        row = self.example("idea")
+        row.update(title=payload,summary=payload,categories=[payload])
+        self.write("ideas",row)
+        report = library.project_map_report(library.compare_load(self.root,"test",None))
+        page = library.project_map_html(report)
+
+        class Inspect(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.tags,self.attrs,self.data = [],[],[]
+
+            def handle_starttag(self,tag,attrs):
+                self.tags.append(tag)
+                self.attrs.extend(attrs)
+
+            def handle_data(self,data):
+                self.data.append(data)
+
+        parser = Inspect()
+        parser.feed(page)
+        for tag in ("script","img","iframe","form","object","embed","link","svg","base"):
+            self.assertNotIn(tag,parser.tags)
+        for name,value in parser.attrs:
+            self.assertFalse(name.startswith("on") or name in ("src","srcset","action","style"))
+            if name == "href":
+                self.assertTrue(value.startswith("#"))
+        self.assertIn("default-src 'none'; script-src 'none'",page)
+        self.assertNotIn("\u202e",page)
+        self.assertIn(r"\u202e","\n".join(parser.data))
+        self.assertIn("&lt;script",page)
+        self.assertEqual(report["records"][0]["summary"],payload)
+        self.assertEqual(report["categories"][0]["label"],payload)
+
+    def test_project_map_both_formats_refuse_oversized_output(self):
+        self.write("ideas",self.example("idea"))
+        for fmt in ("html","json"):
+            output, diagnostic = io.StringIO(),io.StringIO()
+            with patch.object(library,"PROJECT_MAP_MAX_OUTPUT",1):
+                with contextlib.redirect_stdout(output),contextlib.redirect_stderr(diagnostic):
+                    self.assertEqual(library.project_map(["--root",str(self.root),"--format",fmt]),1)
+            self.assertEqual(output.getvalue(),"")
+            self.assertIn("16 MiB",diagnostic.getvalue())
+
+
+    def test_project_map_budget_exact_bytes_and_early_serialization_refusal(self):
+        row = self.example("idea")
+        row.update(title="Map <&> \u00e9 \u202e", categories=["a", "A", "a|b"])
+        self.write("ideas",row)
+        snapshot = library.compare_load(self.root,"test",None)
+        report = library.project_map_report(snapshot)
+
+        # The original HTML renderer accumulated the same fragments in a list
+        # and joined them with LF, including the final LF.
+        class OriginalFragments:
+            def __init__(self, limit):
+                self.parts = []
+            def append(self, fragment):
+                self.parts.append(fragment)
+            def extend(self, fragments):
+                self.parts.extend(fragments)
+            def finish(self):
+                return "\n".join(self.parts) + "\n"
+
+        with patch.object(library,"ProjectMapOutput",OriginalFragments):
+            old_html = library.project_map_html(report)
+        old_json = json.dumps(report,ensure_ascii=True,indent=2,sort_keys=True) + "\n"
+        for fmt,renderer,old in (("html",library.project_map_html,old_html),
+                                 ("json",library.project_map_json,old_json)):
+            size = len(old.encode("utf-8"))
+            exact = library.project_map_report(snapshot,size,fmt)
+            self.assertEqual(exact,report)
+            self.assertEqual(renderer(exact,size).encode("utf-8"),old.encode("utf-8"))
+            with self.assertRaisesRegex(ValueError,"16 MiB"):
+                renderer(exact,size-1)
+        buffer = library.ProjectMapOutput(5)
+        buffer.write("\u00e9")
+        buffer.append("a")
+        before = bytes(buffer.data)
+        with self.assertRaisesRegex(ValueError,"16 MiB"):
+            buffer.write("\u00e9")
+        self.assertEqual(bytes(buffer.data),before)
+
+    def test_project_map_projection_rejects_dense_origin_expansion_before_render(self):
+        row = self.example("idea")
+        row.update(title="Origin " + "X"*300, categories=["group-%03d"%i for i in range(40)])
+        self.write("ideas",row)
+        for i in range(1,41):
+            feature = self.example("feature")
+            feature.update(id=f"FEAT-{i:06d}",title="Feature " + "Y"*300,idea_ids=[row["id"]])
+            self.write("features",feature)
+        snapshot = library.compare_load(self.root,"test",None)
+        report = library.project_map_report(snapshot)
+        for fmt,renderer in (("html",library.project_map_html),("json",library.project_map_json)):
+            full = renderer(report)
+            size = len(full.encode("utf-8"))
+            self.assertEqual(library.project_map_report(snapshot,size,fmt),report)
+            # The input catalog fits inherited limits; the repeated derived
+            # origin-context references alone exceed this small test budget.
+            output, diagnostic = io.StringIO(),io.StringIO()
+            with patch.object(library,"PROJECT_MAP_MAX_OUTPUT",20000):
+                with patch.object(library,"project_map_html",side_effect=AssertionError("render reached")), \
+                     patch.object(library,"project_map_json",side_effect=AssertionError("render reached")):
+                    with contextlib.redirect_stdout(output),contextlib.redirect_stderr(diagnostic):
+                        self.assertEqual(library.project_map(["--root",str(self.root),"--format",fmt]),1)
+            self.assertEqual(output.getvalue(),"")
+            self.assertIn("16 MiB",diagnostic.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
