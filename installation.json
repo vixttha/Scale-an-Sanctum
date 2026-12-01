@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "system": "Veraphify",
+  "version": "v0.0.9",
+  "source_repository": "vixttha/Veraphify",
+  "source_commit": "add4a029312c958a5e126990fc49e802c0112c27",
+  "target_repository": "vixttha/Scale-an-Sanctum",
+  "target_branch": "Veraphify",
+  "product_baseline": "ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e",
+  "profile": "standalone runtime with vendored helper",
+  "source_files": [
+    {
+      "path": "LICENSE",
+      "blob": "1466aeaa07d9f7fd502ca697353b5feace5f4e5a",
+      "mode": "100644"
+    },
+    {
+      "path": "ENGINEERING-LAWS.md",
+      "blob": "8f1956821ee179334c20e3f4a3d49dae2f5cbaf2",
+      "mode": "100644"
+    },
+    {
+      "path": "veraphifiy.mjs",
+      "blob": "49199c8992a2aaa49d58bff789729269da734421",
+      "mode": "100644"
+    },
+    {
+      "path": "test-vault/LICENSE",
+      "blob": "30e65839065c0ea88ca00a2de47d65de4313e154",
+      "mode": "100644"
+    },
+    {
+      "path": "test-vault/handoff-profile.json",
+      "blob": "d5bf5921531cf4e4558adeb9dead1626ce8f77dc",
+      "mode": "100644"
+    },
+    {
+      "path": "test-vault/javascript/inspect-evidence.mjs",
+      "blob": "951935535ea8566ac266afb9e954945e494211e9",
+      "mode": "100644"
+    }
+  ],
+  "native_validation": "not run"
+}
