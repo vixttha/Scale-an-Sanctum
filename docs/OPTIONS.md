@@ -1,6 +1,6 @@
 # Structure alternatives and trade-offs
 
-All options remain proposals. The accepted design is not a claim of software architecture approval.
+Option E is owner-selected and finalized as the organizational baseline. A–D remain historical alternatives; none is independently approved for implementation. Layout approval is not full software architecture approval.
 
 | Option | Arrangement | Benefits | Costs / risks |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ All options remain proposals. The accepted design is not a claim of software arc
 | D — Feature vertical slices | group code/data/scenes per feature | Easy feature-local navigation and delivery | Risk of duplicated health, logistics, production; shared mechanics ownership becomes less clear |
 | E — Hybrid | Option B with logical domain modules and selective feature-local presentation | Shared rules, modest initial structure, gradual evolution | Requires clear ownership when a path crosses domain boundaries |
 
-Recommended: E, implemented initially as B without additional C# projects unless engineering evidence supports C. Keep shared rules logically engine-independent where practical. Test the headless path before deciding that a pure .NET library is necessary. Avoid committing to many assemblies, plugins, abstractions, submodules or services up front.
+Selected: E, to be materialized only when separately authorized, initially as B without additional C# projects unless engineering evidence supports C. Keep shared rules logically engine-independent where practical. Test the headless path before deciding that a pure .NET library is necessary. Avoid committing to many assemblies, plugins, abstractions, submodules or services up front.
 
 ## Asset layout options
 
@@ -21,7 +21,7 @@ Recommended: E, implemented initially as B without additional C# projects unless
 | External source originals + runtime imports | Controls heavy original art and build footprint | Requires provenance, retrieval and reproducible processing |
 | Large-file tooling | Useful for genuinely large binary files | Quotas, costs and workflow friction; not a default requirement |
 
-Use family directories for runtime assets and retain provenance; defer source-original storage and large-file tooling pending observed sizes, license and workflow constraints.
+Retain family directories for runtime assets as the target layout and retain provenance; defer source-original storage and large-file tooling pending observed sizes, license and workflow constraints.
 
 ## When to revisit
 

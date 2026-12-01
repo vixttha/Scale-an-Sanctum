@@ -2,7 +2,7 @@
 
 ## One authoritative owner per responsibility
 
-| Question | Proposed owner |
+| Question | Accepted organizational owner |
 | --- | --- |
 | What is a capability or valid gameplay outcome? | mechanics/ |
 | Who has that capability or persistent state? | entities/ |
@@ -16,7 +16,7 @@
 | What supports development without runtime dependence? | tools/ |
 | Why was a technical choice made? | docs/ |
 
-Dependencies are proposed rather than implemented: content definitions feed authoritative rules; entities compose capabilities; simulation orchestrates state; world supplies spatial/environment context; presentation reads state and submits commands; persistence snapshots/restores authoritative state. Do not treat this as a strict one-way import graph until architectural contracts are separately approved. Presentation must not independently grant resources, unlock skills, resolve combat or progress time. Physics/animation/UI adapters must not become a second authority.
+The following responsibility boundaries are accepted for placement, but detailed dependency contracts remain proposed and unimplemented: content definitions feed authoritative rules; entities compose capabilities; simulation orchestrates state; world supplies spatial/environment context; presentation reads state and submits commands; persistence snapshots/restores authoritative state. Do not treat this as a strict one-way import graph until architectural contracts are separately approved. Presentation must not independently grant resources, unlock skills, resolve combat or progress time. Physics/animation/UI adapters must not become a second authority.
 
 ## Placement decision flow
 
@@ -42,7 +42,14 @@ These example paths do not authorize file creation or establish exact class name
 
 ## First-playable materialization sequence (proposal only)
 
-Phase 1: owner accepts layout, separately approves architecture/contracts, selects exact supported toolchain and license policy before creating appropriate source/config files. Phase 2: establish minimal clock/state/activities/resources and tests, then home settlement and core economy. Phase 3: compatible Triceratops, trust taming, training and dinosaur-assisted work. Phase 4: bounded Plant cultivation, neighboring headless settlement and persistence/continuity scenarios as specified by RE-Q02. Add presentation and assets alongside each playable increment. Optional features remain optional; no multiplayer, advanced lore or divine-child mechanics. No release or main merge is implied.
+Phase 1: layout is accepted; owner separately approves architecture/contracts, selects exact supported toolchain and license policy before creating appropriate source/config files. Phase 2: establish minimal clock/state/activities/resources and tests, then home settlement and core economy. Phase 3: compatible Triceratops, trust taming, training and dinosaur-assisted work. Phase 4: bounded Plant cultivation, neighboring headless settlement and persistence/continuity scenarios as specified by RE-Q02. Add presentation and assets alongside each playable increment. Optional features remain optional; no multiplayer, advanced lore, spiritual blessing implementation or divine-child birth mechanics. Preserve frozen MT-01–11; reuse activities, elements, progression, knowledge and relationships rather than create a separate mage engine. No release or main merge is implied.
+
+## Placement refinements for Option E
+
+- Use one initial engine-facing C# project. An additional assembly is a future evidenced decision, not a default. Keep shared rules logically independent of presentation; exact reference direction, namespaces, interfaces, data ownership contracts and build tooling belong to technical architecture.
+- For paths under game/, retain existing domain responsibilities. Training rules belong to mechanics/activities/, mechanics/elements/ and mechanics/progression/ according to primary responsibility; technique definitions belong to content/techniques/, state to entities/, recorded knowledge to the knowledge responsibility. This is a placement guide, not a mandate for duplicated files or new modules.
+- Persistent runtime identity and save state are distinct from source definitions and generated artifacts. Real user saves never belong in the source tree. Tests use synthetic fixtures and evidence is distinguished from generated caches.
+- For any newly needed path, record owner, reason, positive and negative consequences and at least one viable alternative. Prefer existing folders and update the placement rationale before moving established responsibilities. Do not add placeholder folders merely to match the target.
 
 ## Acceptance checklist for later changes
 

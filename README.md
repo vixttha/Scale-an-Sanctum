@@ -1,6 +1,6 @@
 # Scale & Sanctum — Repository Structure
 
-**SAS-FS-001 · Draft Revision 1 · planning only**
+**SAS-FS-001 · Finalized Revision 1 · Option E accepted · planning only**
 
 This branch is the dedicated human and LLM-agent reference for organizing the future `main` game source tree. It is not game code, an implementation authorization, a new gameplay catalog, or a replacement for the frozen game design.
 
@@ -9,9 +9,10 @@ This branch is the dedicated human and LLM-agent reference for organizing the fu
 | Document | Use |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Agent navigation, placement and authority rules |
-| [Main layout](docs/MAIN-LAYOUT.md) | Proposed tree and placement rationale, benefits, drawbacks and alternatives for every listed folder/file |
-| [Architecture options](docs/OPTIONS.md) | Compare root/project/module layouts and select the recommended draft |
+| [Main layout](docs/MAIN-LAYOUT.md) | Accepted target tree and placement rationale, benefits, drawbacks and alternatives for every listed folder/file |
+| [Architecture options](docs/OPTIONS.md) | Preserved alternatives and owner-selected Option E |
 | [Placement and change protocol](docs/PLACEMENT.md) | Decision flow, boundaries, onboarding, acceptance checks and phased materialization |
+| [Finalization receipt](docs/FINALIZATION.md) | Owner decision, exact evidence, freeze boundaries and architecture handoff |
 
 ## Branch responsibilities
 
@@ -20,8 +21,9 @@ This branch is the dedicated human and LLM-agent reference for organizing the fu
 | main | Game runtime, game assets, tools, tests and build definitions when authorized | Independent template installations |
 | Provenistem | Ideas/features and accepted master design history | Runtime implementation |
 | Game-Design | Product/gameplay and art planning | New conflicting canonical design decisions |
-| Writing-Universe-Template | Minimal fictional setting; framework installation pending | Game mechanics, elaborate mythology |
-| Repository-Structure | Main source layout rationale, alternatives, placement rules and proposed evolution | Runtime or unrelated governance systems |
+| Writing-Universe-Template | Installed v1.0.0 creator instance, minimal setting and synchronized spiritual affinity direction | Game mechanics, elaborate mythology |
+| Repository-Structure | Accepted main layout rationale, alternatives, placement rules and bounded evolution | Runtime or unrelated governance systems |
+| Code-Stack | Separate technology stewardship workspace; observed v0.0.3.1 foundation candidate | Runtime, automatic technology acceptance or merge authority |
 
 ## Pinned inputs
 
@@ -30,9 +32,14 @@ This branch is the dedicated human and LLM-agent reference for organizing the fu
 - [Frozen mechanical foundations](https://github.com/vixttha/Scale-an-Sanctum/blob/67764753177def13af5f15278e9f7eef4df38d27/context/ideas/IDEA-000018.md)
 - [Product/technology direction](https://github.com/vixttha/Scale-an-Sanctum/blob/5001c5417d4b5b1ef8935fde988494470d8a4910/docs/PRODUCT-DIRECTION.md)
 - [MP-01–MP-20](https://github.com/vixttha/Scale-an-Sanctum/blob/5001c5417d4b5b1ef8935fde988494470d8a4910/docs/MECHANICAL-ASSET-STANDARDS.md)
-- [Minimal setting](https://github.com/vixttha/Scale-an-Sanctum/blob/2b7a8365b29018f0be7f667b07c47224d9ad1656/README.md)
+- [Minimal setting, synchronized amendment](https://github.com/vixttha/Scale-an-Sanctum/blob/be6f095a17426f6cf49ae01c036161e1dcdcb6dc/03-worldbuilding/worlds/earth.md)
+- [Gameplay closure](https://github.com/vixttha/Scale-an-Sanctum/blob/5b778d8a054b969efd33d89e0fe76df78cf2a805/docs/GAMEPLAY-CLOSURE.md)
+- [Spiritual affinity amendment](https://github.com/vixttha/Scale-an-Sanctum/blob/fb8b31eaafd1e5fd81d2b4a3919641df93195be3/context/ideas/IDEA-000013.md)
+- [Accepted mage training](https://github.com/vixttha/Scale-an-Sanctum/blob/fb8b31eaafd1e5fd81d2b4a3919641df93195be3/context/archive/SAS-MTD-001/ACCEPTANCE.md)
+- [Requirements reconciliation](https://github.com/vixttha/Scale-an-Sanctum/blob/fb8b31eaafd1e5fd81d2b4a3919641df93195be3/context/archive/SAS-RR-002/README.md)
+- [Observed Code-Stack candidate](https://github.com/vixttha/Scale-an-Sanctum/blob/20145239759ad34f72243123a73362c5f1d71b73/README.md)
 - [Observed main baseline](https://github.com/vixttha/Scale-an-Sanctum/blob/ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e/README.md)
 
-The current main contains only README.md. The proposed layout does not assert that any runtime folder or file exists. Accepted design constrains future architecture, but does not itself approve this layout. The owner has authorized this documentation branch, not materialization of the proposed tree.
+The current main contains only README.md. The accepted target layout does not assert any runtime folder or file exists. Option E is the approved organizational direction; materialization, exact filenames beyond those planned, dependency contracts, tooling and implementation require separate authorization.
 
-Open issues: exact dependency versions, license and asset rights, testing setup, distribution and price, hardware targets and architectural dependency contracts. Game-Design records a paid Steam direction while the historical design catalog records freely playable open-source direction; preserve both and do not silently resolve compiled-build pricing through folder structure. The original setting remains minimal. Divine children are deferred.
+Open issues: exact dependency versions, license and asset rights, testing setup, distribution and price, hardware targets and architectural dependency contracts. Preserve earlier paid Steam intent and later frozen RE-Q07/08 freely playable builds/source access with conditional separately approved paid convenience/support. Exact distribution, pricing and rights remain undecided. The setting is minimal; Divine Child birth mechanics and blessing implementation are deferred, mage training design is frozen.

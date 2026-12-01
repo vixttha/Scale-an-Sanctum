@@ -1,8 +1,8 @@
-# Proposed main tree — path-by-path rationale
+# Accepted Option E main tree — path-by-path rationale
 
-Status: DRAFT; no game files created. This is a target organization, not a mandate to scaffold all folders immediately. Paths labeled later may be created only when they own real authorized work. Exact file names beyond this table are not decided until implementation planning.
+Status: FINALIZED ORGANIZATIONAL BASELINE, Revision 1; no game files created. This is a target organization, not a mandate to scaffold all folders immediately. Paths labeled later may be created only when they own real authorized work. Exact file names beyond this table are not decided until implementation planning.
 
-## Recommended tree
+## Accepted target tree
 
 ```text
 /
@@ -51,7 +51,7 @@ Status: DRAFT; no game files created. This is a target organization, not a manda
 
 ## Root and runtime
 
-Every row lists the positive, negative and a viable alternative. Alternatives are not approved changes. Keep main buildable and focused on the game.
+Every row retains the positive, negative and a viable alternative. Paths are accepted organizational targets, not approved immediate files or implementation contracts. Alternatives are not approved changes. Keep main buildable and focused on the game.
 
 | Proposed path | Why here / positive | Negative or risk | Alternative |
 | --- | --- | --- | --- |
