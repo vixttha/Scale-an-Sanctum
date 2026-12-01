@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000015",
+  "title": "Elemental temples",
+  "summary": "Temples support discovery, restoration, construction, training and awakening affinity. Candidate sites include volcanic regions, rivers, mountains, peaks, mineral caves, forests, sunlit highlands and shadowed caves. Later colony sanctums may allow local training. Construction and progression details remain open. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000015"
+  ],
+  "acceptance_criteria": [
+    "Each element can have a corresponding temple or sanctum.",
+    "Temple exposure or training can improve the relevant learning or awakening opportunity.",
+    "Exploration and colony development can interact with temples under reviewed access and upgrade rules."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

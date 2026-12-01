@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000006",
+  "title": "Dinosaur species and functional roles",
+  "summary": "Collect recognizable dinosaur species with natural anatomy and capabilities. Preserve transportation, agriculture, defense, hunting and construction as approved functional categories; special dinosaur opportunities complement them. Roles overlap and are not rigid species classes. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000006"
+  ],
+  "acceptance_criteria": [
+    "Dinosaur definitions support the five approved functional roles.",
+    "A dinosaur may perform multiple suitable roles through species, traits, training or equipment.",
+    "Special dinosaur requirements are distinguishable from ordinary species roles."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

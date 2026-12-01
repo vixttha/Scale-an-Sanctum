@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000032",
+  "title": "Future multiplayer battles",
+  "summary": "Potential later multiplayer in which players or their human-dinosaur colonies battle. Not part of current single-player scope. Networking, servers, matchmaking, competitive balancing, trading and online economies are not current development requirements.",
+  "kind": "feature",
+  "origin": {
+    "created_by": "joint",
+    "source": "Scale & Sanctum product brainstorming, 2026-11-30 (public-safe summary of owner discussion; no private transcript or fabricated Git evidence)."
+  },
+  "lifecycle_status": "parked",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "future"
+  ],
+  "benefits": [],
+  "risks": [],
+  "related_ideas": [
+    "IDEA-000029",
+    "IDEA-000031"
+  ],
+  "evidence": [],
+  "decision": {
+    "decided_by": "owner",
+    "decided_at": "2026-11-30T05:00:00Z",
+    "reason": "Owner explicitly deferred multiplayer until later; current game is single-player. Date-only provenance: timestamp is a normalized local-day start marker (America/Detroit), not the actual approval instant. No authority to implement."
+  }
+}

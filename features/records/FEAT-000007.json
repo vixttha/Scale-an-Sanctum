@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000007",
+  "title": "Dinosaur attributes",
+  "summary": "Individual dinosaurs have common statistics and species-specific statistics. Candidate common stats include strength, endurance, agility, vitality, intelligence, perception, temperament, fertility, metabolism, adaptability and loyalty; species-specific examples include horn integrity, tail impact and pack coordination. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000007"
+  ],
+  "acceptance_criteria": [
+    "Dinosaur individuals possess common attributes and supported species-specific attributes.",
+    "Attributes affect relevant capabilities and trade-offs.",
+    "Species-specific values and progression are defined without requiring every dinosaur to share every stat."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

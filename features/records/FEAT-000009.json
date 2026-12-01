@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000009",
+  "title": "Selective breeding and bloodlines",
+  "summary": "Develop personally created dinosaur bloodlines through selective mating, inherited statistics, traits, appearances and elemental compatibility. Dominant/recessive inheritance, mutation, genetic diversity, fertility, incubation and trade-offs are proposed details; exact probabilities and cross-species rules remain open. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000009"
+  ],
+  "acceptance_criteria": [
+    "Offspring have traceable parents and bloodlines.",
+    "Inheritance can affect attributes, traits, appearance and dormant elemental compatibility under reviewed rules.",
+    "Breeding offers meaningful choices and trade-offs rather than guaranteed stat inflation.",
+    "Mutation, fertility, compatibility and diversity rules require separate design acceptance."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

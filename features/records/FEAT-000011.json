@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000011",
+  "title": "Multiple dinosaur taming methods",
+  "summary": "Tame dinosaurs both near the colony and in the simulated outside world. Multiple approaches can apply to a species, with different outcomes. Candidate methods: trust, feeding, rescue, egg raising, tracking, dominance challenge, herd integration, suitable habitat, elemental resonance and specialist bonding. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000011"
+  ],
+  "acceptance_criteria": [
+    "Taming supports more than one method for eligible dinosaurs.",
+    "Method availability depends on the creature and relevant human or environmental conditions.",
+    "Outside expeditions can attempt taming.",
+    "Outcome, risk, loyalty and training effects are defined per reviewed method."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

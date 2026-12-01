@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000025",
+  "title": "Independent headless world simulation",
+  "summary": "While the player mainly manages the rendered home base, the outside world independently develops without requiring full graphical simulation. Model external populations, events, attacks, rival settlements, migration, resources and expeditions. Simulation continues during active play; offline/closed-game progression is not approved. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000025"
+  ],
+  "acceptance_criteria": [
+    "External territories develop while the player manages the home base.",
+    "Outside events can alter populations, settlements, resources or threats without full rendering.",
+    "Expeditions and attacks can emerge from this state.",
+    "Save/pause and offline progression semantics remain for review; no always-online service is implied."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

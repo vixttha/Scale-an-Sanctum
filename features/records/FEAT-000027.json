@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000027",
+  "title": "Expeditions and remote activities",
+  "summary": "Send humans and dinosaurs outside the base for scouting, fighting, looting, resource gathering and taming. Candidate additional activities include rescue, recruitment, trade, research, settlement and migration. Expedition outcomes depend on participants, abilities, environment and threats. Player returns attention to base management while parties operate. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000027"
+  ],
+  "acceptance_criteria": [
+    "Players can dispatch human-dinosaur parties to world locations.",
+    "Scouting, combat, loot recovery and taming are supported activities.",
+    "Party capabilities and region conditions influence outcomes.",
+    "Expedition timing, risks, casualties and return rules require review."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

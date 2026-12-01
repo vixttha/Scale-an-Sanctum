@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000022",
+  "title": "Colony automation and logistics",
+  "summary": "Players establish priorities, assignments and production chains using humans, dinosaurs and structures. A sample chain is woodcutting, dinosaur hauling, storage, crafting, construction transport and expansion. Conditional behavior, scheduling and maintenance mechanics require review. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000022"
+  ],
+  "acceptance_criteria": [
+    "Players can assign and prioritize reusable work and transport tasks.",
+    "Humans and dinosaurs cooperate in resource chains.",
+    "Resource availability, storage and task capabilities constrain automation.",
+    "Automation reduces repetitive micromanagement while exposing meaningful bottlenecks."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

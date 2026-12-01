@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000017",
+  "title": "Elemental pairings and interactions",
+  "summary": "Four approved thematic pairs: Fire/Water, Earth/Air, Metal/Plant, Light/Dark. Pairs are not tiers or moral alignments. Combined abilities are an approved design direction, not a fixed fusion system; examples include mud, accelerated growth, mineral reinforcement and concealed movement. Exact combinations remain unresolved. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000017"
+  ],
+  "acceptance_criteria": [
+    "The four thematic pairings do not impose automatic power rankings.",
+    "Elemental interactions can support complementary or opposing effects.",
+    "Combination rules and eligible participants are separately reviewed; not every pairing must create a new element."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000030",
+  "title": "Collection and replayable progression",
+  "summary": "Persistent discovery and collection of dinosaur species, individuals, rare appearances, genetic traits, mutations, specialized breeds and personally developed bloodlines; human specialists, exploration, automation, elemental mastery and colony expansion reinforce replayability. Encyclopedia and lineage records are proposed views. Endgame, goals, loss, persistence and balance remain open. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000030"
+  ],
+  "acceptance_criteria": [
+    "Players can discover and record distinct dinosaur species and individual variants.",
+    "Bloodlines, traits and specialized breeds remain meaningful collection targets.",
+    "Collection and discovery feed breeding, colony growth and exploration.",
+    "Long-term objectives and loss/persistence rules are separately reviewed."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000008",
+  "title": "Dinosaur procedural appearance",
+  "summary": "Generate recognizable individuals within each species through compatible eye, skin, pattern, horn, scale, feather, plate, claw, tail and body variations. Appearance can be inherited; equipment and acquired scars are separate possibilities. NFT-like individuality means visual combinations, not blockchain ownership. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000008"
+  ],
+  "acceptance_criteria": [
+    "Multiple individuals of the same species can differ visibly in compatible characteristics.",
+    "Species anatomy constrains applicable visual parts.",
+    "Heritable appearance is distinguished from equipped or acquired visual changes; no blockchain required."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

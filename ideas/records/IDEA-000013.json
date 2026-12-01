@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000013",
+  "title": "Human elemental potential and rare affinity",
+  "summary": "Every human can potentially learn elemental powers, while rare individuals possess exceptional natural affinity. Recruitment, training, exposure and temples may improve awakening and mastery. Exact probabilities, affinity inheritance, number of elements and progression limits remain open.",
+  "kind": "feature",
+  "origin": {
+    "created_by": "joint",
+    "source": "Scale & Sanctum product brainstorming, 2026-11-30 (public-safe summary of owner discussion; no private transcript or fabricated Git evidence)."
+  },
+  "lifecycle_status": "adopted",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "elements"
+  ],
+  "benefits": [],
+  "risks": [],
+  "related_ideas": [
+    "IDEA-000002",
+    "IDEA-000004",
+    "IDEA-000014",
+    "IDEA-000015",
+    "IDEA-000016",
+    "IDEA-000017"
+  ],
+  "evidence": [],
+  "decision": {
+    "decided_by": "owner",
+    "decided_at": "2026-11-30T05:00:00Z",
+    "reason": "Owner explicitly selected both universal potential and rare individuals and approved the elemental direction. Date-only provenance: timestamp is a normalized local-day start marker (America/Detroit), not the actual approval instant. No authority to implement."
+  }
+}

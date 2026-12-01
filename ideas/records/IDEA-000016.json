@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000016",
+  "title": "Dormant dinosaur elemental compatibility",
+  "summary": "Locked Option C: dinosaurs are naturally ordinary creatures whose genetics determine which elemental energies they can safely receive. Humans unlock dormant potential through training and bonding. Selective breeding can influence future compatibility. Activation duration, channeling limits and inheritance mechanics remain open.",
+  "kind": "feature",
+  "origin": {
+    "created_by": "joint",
+    "source": "Scale & Sanctum product brainstorming, 2026-11-30 (public-safe summary of owner discussion; no private transcript or fabricated Git evidence)."
+  },
+  "lifecycle_status": "adopted",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "elements"
+  ],
+  "benefits": [],
+  "risks": [],
+  "related_ideas": [
+    "IDEA-000007",
+    "IDEA-000009",
+    "IDEA-000011",
+    "IDEA-000012",
+    "IDEA-000013",
+    "IDEA-000014",
+    "IDEA-000015",
+    "IDEA-000017"
+  ],
+  "evidence": [],
+  "decision": {
+    "decided_by": "owner",
+    "decided_at": "2026-11-30T05:00:00Z",
+    "reason": "Owner explicitly locked Option C and approved the resulting human-dinosaur-genetics relationship. Date-only provenance: timestamp is a normalized local-day start marker (America/Detroit), not the actual approval instant. No authority to implement."
+  }
+}

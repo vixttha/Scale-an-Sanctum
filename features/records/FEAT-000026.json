@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000026",
+  "title": "Biomes territories and scouting map",
+  "summary": "A world map shows colony territory, unknown regions, discoveries and other settlements. Environments have different difficulty categories, resources, wildlife and threats. Scouting reveals territory; fast dinosaurs with trained riders improve exploration. Biome roster, territory rules and map generation are open. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000026"
+  ],
+  "acceptance_criteria": [
+    "Map represents player territory and discovered/undiscovered regions.",
+    "Regions differ in environmental properties and difficulty.",
+    "Scout expeditions reveal information according to capabilities.",
+    "Territorial control and expansion rules are reviewed before implementation."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

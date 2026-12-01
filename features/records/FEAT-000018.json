@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000018",
+  "title": "Reusable mechanical modules",
+  "summary": "Avoid hardcoded systems for every activity. Reusable gameplay modules include producer, extractor, processor, transporter, storage, consumer, controller, distributor and maintenance. Apply common input/process/output, capability, resource, time, efficiency and modifier rules to humans, dinosaurs and buildings; exact technical architecture is not approved. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000018"
+  ],
+  "acceptance_criteria": [
+    "Distinct activities such as farming, cooking and crafting can be represented through reusable functional rules.",
+    "Humans, dinosaurs and structures can fulfill compatible roles without duplicating activity-specific systems.",
+    "Inputs, outputs, constraints and modifiers compose while preserving meaningful species and profession differences.",
+    "Module contracts are designed before choosing software architecture."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

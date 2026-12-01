@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000012",
+  "title": "Human-dinosaur relationships and command",
+  "summary": "Separate taming, colony custody, management, deep personal bond, active riding and command. Proposed: humans can tame multiple dinosaurs, supervise several, ride one at a time and have limited deep bonds; specialists command groups. Numerical limits and exclusivity were discussed but not explicitly locked. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000012"
+  ],
+  "acceptance_criteria": [
+    "Taming, custody, training and personal bonding are distinguishable states.",
+    "A reviewed rule specifies how many dinosaurs a human can tame, bond with, ride or command.",
+    "Bond quality and specialization influence partnership capabilities without implying automatic ownership transfer."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

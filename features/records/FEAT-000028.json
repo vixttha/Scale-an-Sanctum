@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000028",
+  "title": "Other AI civilizations and diplomacy",
+  "summary": "Other human colonies coexist in the independently developing world and may manage dinosaurs. They may grow, trade, recruit, raid and interact with player territory. Diplomacy, alliances, rival bloodline exchange and autonomous relationships are candidate mechanics. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000028"
+  ],
+  "acceptance_criteria": [
+    "Other settlements exist independently of the player.",
+    "Their state can affect encounters, threats or opportunities.",
+    "Interaction and diplomacy rules distinguish hostile, neutral and cooperative possibilities if adopted in detailed design."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

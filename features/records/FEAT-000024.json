@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000024",
+  "title": "Living ecosystem simulation",
+  "summary": "Wild populations reproduce, migrate, hunt, compete and consume natural resources; habitats and vegetation regenerate according to defined rules. Colony activity affects ecological conditions. Predator-prey relationships and environmental feedback are central; mathematical model and difficulty tuning remain open. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000024"
+  ],
+  "acceptance_criteria": [
+    "Wild populations and resources change according to ecological rules.",
+    "Colony activities can influence local conditions.",
+    "Ecological feedback can affect survival, discovery and expeditions without relying solely on scripted events."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

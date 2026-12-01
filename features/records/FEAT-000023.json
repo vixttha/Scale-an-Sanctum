@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000023",
+  "title": "Interconnected progression trees",
+  "summary": "Three mutually supporting progression trees: human development, dinosaur evolution and ecosystem mastery. Candidate branches include professions, construction, elements, genetics, training, resources, agriculture, habitats and territory. Progress in one tree can enable opportunities in another; exact unlocks remain open. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000023"
+  ],
+  "acceptance_criteria": [
+    "Human, dinosaur and ecosystem progression have distinct development paths.",
+    "Defined cross-tree unlocks allow one system to support another.",
+    "Progression does not reduce to a single level or require a large scripted story."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

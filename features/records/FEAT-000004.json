@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000004",
+  "title": "Special human classes",
+  "summary": "Advanced classes and rare specialists qualify through attributes, experience, training or achievements. Some special humans can tame special dinosaurs. Candidate classes include Beastmaster, Herdmaster, Apex Tamer, Elemental Beast Rider, Pathfinder and Master Breeder; names and prerequisites not locked. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000004"
+  ],
+  "acceptance_criteria": [
+    "Special classes have explicit qualifying requirements rather than automatic access for all colonists.",
+    "Some exceptional dinosaur taming opportunities depend on specialist capabilities.",
+    "Class definitions and naming are reviewed before implementation."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

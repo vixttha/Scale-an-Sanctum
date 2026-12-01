@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000013",
+  "title": "Human elemental potential and rare affinity",
+  "summary": "Every human can potentially learn elemental powers, while rare individuals possess exceptional natural affinity. Recruitment, training, exposure and temples may improve awakening and mastery. Exact probabilities, affinity inheritance, number of elements and progression limits remain open. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000013"
+  ],
+  "acceptance_criteria": [
+    "No human is categorically excluded from elemental learning.",
+    "Natural affinity varies among individuals, including rare exceptional affinities.",
+    "Training and elemental locations can influence awakening through reviewed rules."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

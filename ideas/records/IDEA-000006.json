@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000006",
+  "title": "Dinosaur species and functional roles",
+  "summary": "Collect recognizable dinosaur species with natural anatomy and capabilities. Preserve transportation, agriculture, defense, hunting and construction as approved functional categories; special dinosaur opportunities complement them. Roles overlap and are not rigid species classes.",
+  "kind": "feature",
+  "origin": {
+    "created_by": "joint",
+    "source": "Scale & Sanctum product brainstorming, 2026-11-30 (public-safe summary of owner discussion; no private transcript or fabricated Git evidence)."
+  },
+  "lifecycle_status": "adopted",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "dinosaurs"
+  ],
+  "benefits": [],
+  "risks": [],
+  "related_ideas": [
+    "IDEA-000007",
+    "IDEA-000008",
+    "IDEA-000010",
+    "IDEA-000011",
+    "IDEA-000018",
+    "IDEA-000030"
+  ],
+  "evidence": [],
+  "decision": {
+    "decided_by": "owner",
+    "decided_at": "2026-11-30T05:00:00Z",
+    "reason": "Owner approved all five functional categories and requested special dinosaurs. Date-only provenance: timestamp is a normalized local-day start marker (America/Detroit), not the actual approval instant. No authority to implement."
+  }
+}

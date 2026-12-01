@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000002",
+  "title": "Human attributes",
+  "summary": "Humans have attributes such as strength, endurance, wisdom and agility. Candidate additions: intelligence, perception, charisma, willpower, empathy, vitality, dexterity and adaptability. Attribute bounds, inheritance and progression are not yet decided. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000002"
+  ],
+  "acceptance_criteria": [
+    "Each human has individual attributes including strength, endurance, wisdom and agility.",
+    "Attributes influence relevant tasks or capabilities through defined rules.",
+    "Attribute growth, bounds and trade-offs are documented before implementation."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

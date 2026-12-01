@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000005",
+  "title": "Human procedural appearance",
+  "summary": "Modular visual individuality: skin tones, heights, body proportions, faces, arms, hair, clothing, tools and decorations. Occupation, environment and history may affect clothing, equipment and acquired marks; natural appearance must not determine intelligence or job eligibility. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000005"
+  ],
+  "acceptance_criteria": [
+    "Humans display varied body, face, skin and hair characteristics.",
+    "Clothing and visible equipment reflect relevant jobs or context.",
+    "Natural skin tone and facial characteristics do not determine intellectual ability or profession access."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

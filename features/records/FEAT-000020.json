@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000020",
+  "title": "Resource economy",
+  "summary": "Food, water, materials, storage, consumption and scarcity connect humans, dinosaurs and the environment. Replenishment and production depend on natural resources, tasks and automation. Resource roster, transport limits, decay, capacities and exchange values are open. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000020"
+  ],
+  "acceptance_criteria": [
+    "Producers, stores and consumers exchange identifiable resources.",
+    "Human and dinosaur needs affect colony resource demand.",
+    "Scarcity and renewable supply create observable consequences under reviewed rules."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

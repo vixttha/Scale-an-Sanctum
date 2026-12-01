@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000016",
+  "title": "Dormant dinosaur elemental compatibility",
+  "summary": "Locked Option C: dinosaurs are naturally ordinary creatures whose genetics determine which elemental energies they can safely receive. Humans unlock dormant potential through training and bonding. Selective breeding can influence future compatibility. Activation duration, channeling limits and inheritance mechanics remain open. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000016"
+  ],
+  "acceptance_criteria": [
+    "Unawakened dinosaurs do not independently wield elemental powers by default.",
+    "Genetic compatibility constrains which energies a dinosaur can receive.",
+    "Activation requires human elemental capability plus appropriate training and bonding.",
+    "Breeding can affect compatibility; exact activation persistence and limits require design review."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

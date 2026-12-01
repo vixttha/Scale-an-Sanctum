@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000019",
+  "title": "Modular colony construction",
+  "summary": "Build a Stone Age home settlement with modular structures, placement, extensions, storage, defenses and functional work areas. Temples may be constructed as progression permits. Technology stays aligned with primitive fantasy; exact materials, upgrades and building roster are open. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000019"
+  ],
+  "acceptance_criteria": [
+    "Colony structures can expose distinct functional modules and extensions.",
+    "Construction requires applicable resources and capabilities.",
+    "The base supports production, population care and defense without requiring advanced technological ages."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

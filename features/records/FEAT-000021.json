@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000021",
+  "title": "Crafting and modular equipment",
+  "summary": "Develop primitive tools, clothing, weapons, armor, harnesses, cargo platforms and specialized dinosaur equipment. Equipment can change functionality and appearance. Crafting, compatibility slots, durability and elemental enhancement are design candidates. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000021"
+  ],
+  "acceptance_criteria": [
+    "Equipment can be crafted or acquired through defined resource processes.",
+    "Equipment affects applicable human or dinosaur functions.",
+    "Compatibility rules preserve recognizable anatomy and distinguish equipment from genetic traits."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000014",
+  "title": "Eight elemental gods and mastery",
+  "summary": "Eight equally fundamental living natural forces, not humanoid gods or moral alignments: Fire/The Flame, Water/The Tide, Earth/The Stone, Air/The Gale, Metal/The Vein, Plant/The Wild, Light/The Dawn, Dark/The Veil. Each is the element itself. Individual elemental progression and applications support colony work and combat. No elaborate mythology required. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000014"
+  ],
+  "acceptance_criteria": [
+    "The eight named elements and divine titles are preserved.",
+    "Gods are the elemental forces themselves, not separate humanoid characters.",
+    "All eight are fundamental; Light and Dark are not good and evil.",
+    "Each supports a distinct mastery path with colony and dinosaur-relevant applications; exact abilities remain open."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

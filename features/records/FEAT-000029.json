@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000029",
+  "title": "Human and dinosaur combat",
+  "summary": "Single-player conflict involving humans, dinosaurs, mounted or bonded partnerships, wild threats and AI colonies. Warriors and tamers can defend or go on expeditions. Combat controls, resolution, roles, wounds, retreats and elemental balancing remain unresolved; no multiplayer battles now. Draft feature requirements for later owner review; concept acceptance is not implementation authorization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000029"
+  ],
+  "acceptance_criteria": [
+    "Humans and dinosaurs can contribute to defense and expedition conflict.",
+    "AI-controlled opponents can threaten the player colony or parties.",
+    "Elemental partnerships can interact with conflict under reviewed rules.",
+    "Combat resolution and player control mode are not assumed or implemented."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}
