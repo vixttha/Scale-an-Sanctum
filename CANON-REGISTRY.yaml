@@ -1,5 +1,59 @@
 # yaml-language-server: $schema=./schemas/canon-registry.schema.json
 schema_version: "1.0"
 framework_version: "1.0.0"
-storyworld_code: SETME
-entries: {}
+storyworld_code: SAS
+entries:
+  SAS-SW-0001:
+    type: "storyworld"
+    title: "Scale & Sanctum"
+    status: "WORKING"
+    scope:
+      level: storyworld
+      container: null
+    owner_domain: "storyworld_core"
+    owner_path: "01-storyworld-core/storyworld.md"
+    source_of_truth: true
+    version: "0.1.0"
+    dependencies: []
+    variant_of: null
+    supersedes: []
+    superseded_by: null
+    aliases: []
+    tags: []
+    last_reviewed: null
+  SAS-UNIV-0001:
+    type: "universe"
+    title: "Scale & Sanctum — fictional prehistoric universe"
+    status: "WORKING"
+    scope:
+      level: storyworld
+      container: null
+    owner_domain: "continuities"
+    owner_path: "02-continuities/universes/prehistoric-earth.md"
+    source_of_truth: true
+    version: "0.1.0"
+    dependencies: []
+    variant_of: null
+    supersedes: []
+    superseded_by: null
+    aliases: []
+    tags: []
+    last_reviewed: null
+  SAS-WORLD-0001:
+    type: "world"
+    title: "Earth — prehistoric setting"
+    status: "WORKING"
+    scope:
+      level: universe
+      container: SAS-UNIV-0001
+    owner_domain: "worldbuilding"
+    owner_path: "03-worldbuilding/worlds/earth.md"
+    source_of_truth: true
+    version: "0.1.0"
+    dependencies: []
+    variant_of: null
+    supersedes: []
+    superseded_by: null
+    aliases: []
+    tags: []
+    last_reviewed: null

@@ -1,3 +1,7 @@
+# Scale & Sanctum — host scope
+
+This is the isolated Writing-Universe-Template branch of a genuine public game project, not the official template distribution. For setting work, the authoritative instance is this branch, not the game's `main`. Do not merge template files into game source. Follow owner authorization, the frozen Provenistem design and Game-Design visual standards; no independent agent delegation, lore expansion, divine-child development, game implementation or framework release is authorized by this installation. The original template rules below are preserved as framework guidance; source/framework release and canon promotion remain separate gates.
+
 # Agent Rules
 
 These rules apply to every AI/LLM worker.

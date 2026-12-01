@@ -1,3 +1,11 @@
+# Scale & Sanctum — minimal setting
+
+This isolated creator-project branch uses the exact clean Writing Universe Template v1.0.0 staging candidate with owner-authorized public creator-project use. It is not an official released template distribution. The original framework license and notices remain in force; original game content rights are separate.
+
+Start with [CURRENT-STATE.md](CURRENT-STATE.md), [STORYWORLD.yaml](STORYWORLD.yaml) and the [Earth setting](03-worldbuilding/worlds/earth.md). No extensive lore or divine-child design. Game source and mechanics belong to their separate branches.
+
+---
+
 # Writing Universe Template
 
 **A GitHub storyworld template designed first for everyday writers using ChatGPT.com chat.** Build your own original universe, characters and stories through conversation, then save approved canon in GitHub. No coding, PC, local installation, runner, paid API or always-on service is required; a browser-capable phone can be enough. **GitHub read/write integration with ChatGPT is optional and availability varies.** See [Chat-first guide](docs/CHATGPT-CHAT-FIRST-WORKFLOW.md).
