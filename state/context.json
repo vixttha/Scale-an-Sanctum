@@ -1,0 +1,19 @@
+{
+  "goals": [
+    {
+      "component": "game/simulation",
+      "role": "native",
+      "need": "Owner-locked Rust authoritative, headless-capable simulation core. Deterministic state, memory safety, resource conservation and measured latency; C ABI first. https://github.com/vixttha/Scale-an-Sanctum/issues/1"
+    },
+    {
+      "component": "game/presentation",
+      "role": "dotnet",
+      "need": "Owner-approved Godot 4 .NET C# frontend and managed native adapter; specialized GDScript and shaders permitted; no authoritative gameplay. https://github.com/vixttha/Scale-an-Sanctum/issues/1"
+    },
+    {
+      "component": "tools/asset-pipeline",
+      "role": "python",
+      "need": "Owner-approved Python asset processing, validation and development automation. https://github.com/vixttha/Scale-an-Sanctum/issues/1"
+    }
+  ]
+}
