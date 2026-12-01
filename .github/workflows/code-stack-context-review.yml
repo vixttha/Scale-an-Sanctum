@@ -1,0 +1,60 @@
+name: Code Stack v0.0.3.2 context review
+on:
+  push:
+    branches: [Code-Stack]
+    paths:
+      - '.github/workflows/code-stack-context-review.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact installation and target
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/stack"
+          git -C "$RUNNER_TEMP/stack" remote add origin https://github.com/vixttha/Scale-an-Sanctum.git
+          git -C "$RUNNER_TEMP/stack" fetch --depth=1 origin 93f7fe7e053a9820a95a18c2e9632ef0d23356e9
+          git -C "$RUNNER_TEMP/stack" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/stack" rev-parse HEAD)" = "93f7fe7e053a9820a95a18c2e9632ef0d23356e9"
+          git init "$RUNNER_TEMP/product"
+          git -C "$RUNNER_TEMP/product" remote add origin https://github.com/vixttha/Scale-an-Sanctum.git
+          git -C "$RUNNER_TEMP/product" fetch --depth=1 origin ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e
+          git -C "$RUNNER_TEMP/product" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/product" rev-parse HEAD)" = "ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e"
+      - name: Execute reviewed native engine with owner goals
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s\n' '[{"component":"game/simulation","role":"native","language":"Rust","action":"adopt","reason":"Owner locked authoritative Rust simulation backend in Issue #1, https://github.com/vixttha/Scale-an-Sanctum/issues/1; planning only."},{"component":"game/presentation","role":"dotnet","language":"C#","action":"adopt","reason":"Owner approved Godot C# frontend, language strategy D01 in Issue #1; planning only."},{"component":"tools/asset-pipeline","role":"python","language":"Python","action":"adopt","reason":"Owner approved Python asset tooling, language strategy D05 in Issue #1; planning only."}]' > "$RUNNER_TEMP/approvals.json"
+          python3 "$RUNNER_TEMP/stack/tools/stack.py" --repo "$RUNNER_TEMP/product" --ref ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e --project Scale-an-Sanctum --template-commit 5c42f75de16f16070280847dd01cb5983400732b --context "$RUNNER_TEMP/stack/state/context.json" --approve "$RUNNER_TEMP/approvals.json" --out "$RUNNER_TEMP/review"
+          cd "$RUNNER_TEMP/review"
+          cat receipt.json
+          sha256sum REPORT.md code-stack.json
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          r = json.loads(pathlib.Path('receipt.json').read_bytes())
+          d = json.loads(pathlib.Path('code-stack.json').read_bytes())
+          assert r['source_commit'] == 'ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e'
+          assert d['package_version'] == 'v0.0.3.2'
+          assert len(d['approved_decisions']) == 3
+          assert all(x['status'] == 'current' for x in d['approved_decisions'])
+          for name, digest in r['outputs_sha256'].items():
+              assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest() == digest
+          for name in ('REPORT.md','code-stack.json','receipt.json'):
+              data = pathlib.Path(name).read_bytes()
+              assert data.decode('utf-8').encode('utf-8') == data
+              print('STACK_BLOB', name, hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest())
+              for idx in range(0,len(data.decode('utf-8')),1200):
+                  print('STACK_CHUNK',name,idx,json.dumps(data.decode('utf-8')[idx:idx+1200],ensure_ascii=True))
+          print('STACK_SUMMARY',json.dumps({'decisions':d['approved_decisions'],'recommendations':len(d['recommendations']),'technologies':len(d['technology_discovery']['technologies'])}))
+          PY
+      - name: Retain actual review outputs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: code-stack-context-review
+          path: ${{ runner.temp }}/review/
+          retention-days: 7
