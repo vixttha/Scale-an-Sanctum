@@ -1,0 +1,74 @@
+{
+  "authority": "https://github.com/vixttha/Scale-an-Sanctum/issues/1",
+  "candidate": "SAS-P01-001",
+  "files": {
+    "Audit-Receipt.md": {
+      "bytes": 5195,
+      "sha256": "f536a9b30583638367e5a90761365f2f1abae9293ef54d2361ee1b950e7cb22f"
+    },
+    "Correction-Overlay.md": {
+      "bytes": 14158,
+      "sha256": "85818d4bf1e857006b23a8fa967fd9ea4bb806ec5e117fc4cb44f587ae33c127"
+    },
+    "Infrastructure-and-P02-Draft.md": {
+      "bytes": 9778,
+      "sha256": "f02f7d557a5a204b9d62f970f5414b71fd24476d2d978cefb5ec9b150da64d21"
+    },
+    "READ-FIRST.md": {
+      "bytes": 1685,
+      "sha256": "f6f73a9718c9027d39f0f2020721e46b66b4853e9b5ad753c2a0d5a3b6e3d05e"
+    }
+  },
+  "historical_source_refs": {
+    "Code-Stack": "c173a28e836235cad3b126d8c448baa1dbec8af2",
+    "Game-Design": "15ce4dec52f406b7f1e2bb96568291a6fb771021",
+    "Provenistem": "fb8b31eaafd1e5fd81d2b4a3919641df93195be3",
+    "Repository-Structure": "3ffa0b05b50c32bb676cf60879122899f686d8f1",
+    "Writing-Universe-Template": "be6f095a17426f6cf49ae01c036161e1dcdcb6dc",
+    "main": "ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e"
+  },
+  "live_refs": {
+    "Code-Stack": "c173a28e836235cad3b126d8c448baa1dbec8af2",
+    "Game-Design": "15ce4dec52f406b7f1e2bb96568291a6fb771021",
+    "Provenistem": "921f0eccc9b0fde310878d959912a061dbe944dc",
+    "Repository-Structure": "3ffa0b05b50c32bb676cf60879122899f686d8f1",
+    "Veraphify": "cd07887d0730d96c042ce74f65e13aa291737748",
+    "Version-Issues-Hub": "5f416df976d0d8268751f5ec23c2c05153ec93d0",
+    "Voice-Design-Handoff": "c53030d8f8cf4b79bdf35acc67c64e3fc6dcfed4",
+    "Voice-Design-Template": "0e7d7ae583492516e5420267480dbc9a7de463cf",
+    "Writing-Universe-Template": "be6f095a17426f6cf49ae01c036161e1dcdcb6dc",
+    "main": "ed9963c4c4e4ab3bc7367284f63d0ad3feb84e9e"
+  },
+  "material_findings": [
+    "IA-P01-001",
+    "IA-P01-002",
+    "IA-P01-003",
+    "IA-P01-004"
+  ],
+  "overlay_precedence": "Correction-Overlay.md controls only identified clauses upon acceptance; immutable parent R1 retained",
+  "p02_authorized": false,
+  "parent": {
+    "bytes": 80886,
+    "file": "Scale-and-Sanctum-P01-R1.zip",
+    "manifest_sha256": "db7ae038be464713226547c6c25bc33fcdc283c8a0e032af8dfdf0c4d6cd330d",
+    "sha256": "03a556bff8c6fc94247d69148bee57f0c858b6ea5b4348d0e0aec9f50e60299b"
+  },
+  "preserved_counts": {
+    "benchmark_families": 10,
+    "contract_directions": 12,
+    "decisions": 16,
+    "dependency_rows": 32,
+    "feature_positions": 101,
+    "features": 30,
+    "obligations_accounted_for": 28,
+    "performance_targets": 12,
+    "questions": 320,
+    "reliability_targets": 16,
+    "stress_levels": 4
+  },
+  "repository_mutated": false,
+  "revision": 2,
+  "runtime_qualified": false,
+  "source_master_sha256": "ac4521fc33607a17e6a588955c81b116950d501039a34c9d6b3743884f0ad6bb",
+  "status": "proposed_additive_material_correction_pending_owner_acceptance"
+}

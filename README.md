@@ -36,3 +36,7 @@ This documentation branch is intentionally constructed from a fresh file tree, w
 ## Current technology amendment
 
 [Quality-First Full-Stack Language Strategy Revision 2](docs/TECHNOLOGY-STRATEGY-R2.md) — accepted technology amendment; overrides earlier C# simulation direction only.
+
+## Accepted final technical planning
+
+[SAS-P01-001 Revision 2 — owner acceptance and freeze](docs/technical-planning/SAS-P01-001/ACCEPTANCE.md) preserves the exact R2 package and embedded original R1, with four bounded corrections. The accepted language strategy remains controlling. Conditional dependency and runtime feasibility gates remain open; no P02 or game implementation authorized. Read the original technical plan together with the correction overlay.
