@@ -40,3 +40,7 @@ This documentation branch is intentionally constructed from a fresh file tree, w
 ## Accepted final technical planning
 
 [SAS-P01-001 Revision 2 — owner acceptance and freeze](docs/technical-planning/SAS-P01-001/ACCEPTANCE.md) preserves the exact R2 package and embedded original R1, with four bounded corrections. The accepted language strategy remains controlling. Conditional dependency and runtime feasibility gates remain open; no P02 or game implementation authorized. Read the original technical plan together with the correction overlay.
+
+## P02 feasibility approval gate
+
+[Final proposed P02 authorization](docs/technical-planning/SAS-P01-001/P02-AUTHORIZATION.md) records completed read-only infrastructure investigation, remaining blocked qualification environments, and the exact 22-path fixture scope for separate owner approval. P02 remains unexecuted.
