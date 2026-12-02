@@ -47,3 +47,7 @@ Open issues: exact dependency versions, license and asset rights, testing setup,
 ## Current technology amendment
 
 [Language strategy compatibility amendment](docs/LANGUAGE-STRATEGY-COMPATIBILITY.md) — accepted technology constraints and proposed Rust layout adaptation; preserve Option E.
+
+## Accepted P01 layout reference
+
+[Read the P01 Revision 2 layout acceptance reference](docs/P01-LAYOUT-ACCEPTANCE.md). Option E remains the organizational baseline; the independent Rust workspace refinement is governed by the exact accepted technical plan, not a second copy of its contracts. No source materialization authorized.
