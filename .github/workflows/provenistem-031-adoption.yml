@@ -74,16 +74,28 @@ jobs:
           problems,ideas,features = library.validate(root)
           assert not problems, problems
           assert (len(ideas),len(features)) == (32,30)
+          assert library.run(root,"check") == 1
+          preserved = {}
+          for name in sorted(keep):
+              archive = name.replace("/INDEX.md","/LEGACY-INDEX.md")
+              assert not (root/archive).exists()
+              (root/archive).write_bytes(before[name])
+              preserved[name] = archive
+          assert library.run(root,"build") == 0
           assert library.run(root,"check") == 0
+          assert all((root/preserved.get(name,name)).read_bytes() == raw for name,raw in before.items() if name not in changed)
+          stable = {name:(root/name).read_bytes() for name in keep}
+          assert library.run(root,"build") == 0
+          assert all((root/name).read_bytes() == raw for name,raw in stable.items())
           repeat = adopter.verified_plan(src,root,"full",pin)
           assert not repeat["writes"]
           assert all(x["action"] in {"SAME","KEEP_HOST"} for x in repeat["entries"])
           assert not (root/"PROVENISTEM-ADOPTION-RECEIPT.json").exists()
-          receipt = {"source_commit":"e7b82f8bed195b177ee0f447acdda0aee3e2ac37","source_release":"https://github.com/vixttha/Provenistem/releases/tag/v0.0.2.31","manifest_sha256":pin,"profile":"full","predecessor":"921f0eccc9b0fde310878d959912a061dbe944dc","previous_source":"fa6179318342df28f21c87bd8364ebdb246053b7","records":{"ideas":32,"features":30},"record_and_index_bytes_preserved":True,"changed_upstream_paths":sorted(changed)}
+          receipt = {"source_commit":"e7b82f8bed195b177ee0f447acdda0aee3e2ac37","source_release":"https://github.com/vixttha/Provenistem/releases/tag/v0.0.2.31","manifest_sha256":pin,"profile":"full","predecessor":"921f0eccc9b0fde310878d959912a061dbe944dc","previous_source":"fa6179318342df28f21c87bd8364ebdb246053b7","records":{"ideas":32,"features":30},"record_bytes_preserved":True,"original_indexes_archived":preserved,"changed_upstream_paths":sorted(changed)}
           (root/"PROVENISTEM-ADOPTION-RECEIPT.json").write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n",encoding="utf-8")
           subprocess.run(["git","add","-A"],check=True)
           actual = set(subprocess.check_output(["git","diff","--cached","--name-only","-z"]).decode().strip("\0").split("\0"))
-          assert actual == changed|{"PROVENISTEM-ADOPTION-RECEIPT.json"},actual
+          assert actual == changed|set(preserved)|set(preserved.values())|{"PROVENISTEM-ADOPTION-RECEIPT.json"},actual
           print("MANIFEST_RELEASE_ADOPTION_PASS",json.dumps(receipt,sort_keys=True))
           PY
       - name: Commit qualified descendant without changing permanent ref
